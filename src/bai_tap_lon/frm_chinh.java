@@ -57,8 +57,8 @@ public class frm_chinh extends javax.swing.JFrame {
         btnkhenthuong_kyluat = new javax.swing.JButton();
         btntienluong = new javax.swing.JButton();
         btnChamcong = new javax.swing.JButton();
-        btnDangXuat = new javax.swing.JButton();
         btnTaiKhoan = new javax.swing.JButton();
+        btnDangXuat = new javax.swing.JButton();
         pnl_hienthi = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -116,13 +116,13 @@ public class frm_chinh extends javax.swing.JFrame {
         btnChamcong.setBorder(null);
         btnChamcong.addActionListener(this::btnChamcongActionPerformed);
 
-        btnDangXuat.setText("Đăng xuất");
-        btnDangXuat.setBorder(null);
-        btnDangXuat.addActionListener(this::btnDangXuatActionPerformed);
-
         btnTaiKhoan.setText("Tài Khoản");
         btnTaiKhoan.setBorder(null);
         btnTaiKhoan.addActionListener(this::btnTaiKhoanActionPerformed);
+
+        btnDangXuat.setText("Đăng xuất");
+        btnDangXuat.setBorder(null);
+        btnDangXuat.addActionListener(this::btnDangXuatActionPerformed);
 
         javax.swing.GroupLayout pnl_menuLayout = new javax.swing.GroupLayout(pnl_menu);
         pnl_menu.setLayout(pnl_menuLayout);
@@ -137,8 +137,11 @@ public class frm_chinh extends javax.swing.JFrame {
             .addComponent(btntuyendung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(btnthongke, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
             .addComponent(btnChamcong, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btnDangXuat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(btnTaiKhoan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnl_menuLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnDangXuat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnl_menuLayout.setVerticalGroup(
             pnl_menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -172,11 +175,11 @@ public class frm_chinh extends javax.swing.JFrame {
         pnl_hienthi.setLayout(pnl_hienthiLayout);
         pnl_hienthiLayout.setHorizontalGroup(
             pnl_hienthiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1100, Short.MAX_VALUE)
+            .addGap(0, 1159, Short.MAX_VALUE)
         );
         pnl_hienthiLayout.setVerticalGroup(
             pnl_hienthiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 797, Short.MAX_VALUE)
+            .addGap(0, 701, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -187,7 +190,7 @@ public class frm_chinh extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnl_menu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, 1159, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -196,10 +199,11 @@ public class frm_chinh extends javax.swing.JFrame {
                 .addComponent(pnl_header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnl_menu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, 797, Short.MAX_VALUE)
-                        .addContainerGap())
-                    .addComponent(pnl_menu, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)))
+                        .addComponent(pnl_hienthi, javax.swing.GroupLayout.PREFERRED_SIZE, 701, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 39, Short.MAX_VALUE)))
+                .addContainerGap())
         );
 
         pack();
