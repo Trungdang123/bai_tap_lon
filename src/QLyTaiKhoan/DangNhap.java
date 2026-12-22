@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package QLyTaiKhoan;
+import bai_tap_lon.frm_chinh;
 import util.Session;  
 import java.sql.SQLException;  
 import javax.swing.JOptionPane;
@@ -118,7 +119,7 @@ try {
         JOptionPane.showMessageDialog(this, loi);
         return;
     }
-    new Menu().setVisible(true);
+    new frm_chinh().setVisible(true);
     dispose();
 } catch (SQLException e) {
     JOptionPane.showMessageDialog(this, "Lỗi CSDL: " + e.getMessage());
