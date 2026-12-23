@@ -35,6 +35,10 @@ public class frm_chinh extends javax.swing.JFrame {
     pnl_hienthi.revalidate();
     pnl_hienthi.repaint();
 }
+    public static void main(String[] args) {
+        frm_chinh fc = new frm_chinh();
+        fc.setVisible(true);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

@@ -4,6 +4,13 @@
  */
 package bai_tap_lon;
 
+import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
+import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
+import javax.swing.table.*;           // DefaultTableModel
+import java.awt.*;                    // BorderLayout, Color...
+import java.awt.event.*;
+import java.lang.classfile.ClassFile;
+import util.DBConnection;
 /**
  *
  * @author LENOVO
@@ -15,6 +22,46 @@ public class frmnhanvien extends javax.swing.JPanel {
      */
     public frmnhanvien() {
         initComponents();
+        loadTable();
+    }
+
+    
+    public void loadTable(){
+        //tao model ket noi bang
+        DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
+        //xoa dong cu
+        model.setRowCount(0);
+        
+        String sql = "SELECT nhanvien.manv, nhanvien.hoten, nhanvien.gioitinh, nhanvien.ngaysinh,"
+                + "phongban.tenphong, chucvu.tenchucvu, nhanvien.trangthai "
+                + "FROM nhanvien "
+                + "LEFT JOIN phongban ON nhanvien.maphong = phongban.maphong "
+                + "LEFT JOIN chucvu ON nhanvien.machucvu = chucvu.machucvu";
+        
+        try{
+          Connection conn = DBConnection.getConnection();
+          PreparedStatement ps = conn.prepareStatement(sql);
+          ResultSet rs = ps.executeQuery();
+          while(rs.next()){
+              model.addRow(new Object[]{
+                  rs.getObject(1),
+                  rs.getObject(2),
+                  rs.getObject(3),
+                  rs.getObject(4),
+                  rs.getObject(5),
+                  rs.getObject(6),
+                  rs.getObject(7),
+                  "Xem",
+                  "Sửa",
+                  "Xóa"
+              });
+          }
+          rs.close();
+          ps.close();
+          
+        }catch(SQLException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "Lỗi hiển thị" + e.getMessage());
+        };
     }
 
     /**

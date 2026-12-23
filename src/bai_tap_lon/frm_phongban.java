@@ -4,6 +4,13 @@
  */
 package bai_tap_lon;
 
+import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
+import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
+import javax.swing.table.*;           // DefaultTableModel
+import java.awt.*;                    // BorderLayout, Color...
+import java.awt.event.*;
+import java.lang.classfile.ClassFile;
+import util.DBConnection;
 /**
  *
  * @author LENOVO
@@ -15,6 +22,18 @@ public class frm_phongban extends javax.swing.JPanel {
      */
     public frm_phongban() {
         initComponents();
+    }
+    
+    private void loadTable (){
+        // tao model ket noi bang
+        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
+        //cho cac dong ve 0
+        model.setRowCount(0);
+        
+        String sql = "select  "
+                + "from phongban pb "
+                + "left join ";
+        
     }
 
     /**
