@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package QLyTaiKhoan;
+package view;
 import dao.TaiKhoanDAO; 
 import util.Session; 
 import java.sql.SQLException;

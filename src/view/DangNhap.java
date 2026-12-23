@@ -2,8 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package QLyTaiKhoan;
-import bai_tap_lon.frm_chinh;
+package view;
 import util.Session;  
 import java.sql.SQLException;  
 import javax.swing.JOptionPane;

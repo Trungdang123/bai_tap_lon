@@ -2,9 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package bai_tap_lon;
+package view;
 
-import QLyTaiKhoan.TaiKhoanTongPanel;
 import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
 import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
 import javax.swing.table.*;           // DefaultTableModel
