@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
-
+import dao.PhongbanDAO;
+import javax.swing.table.DefaultTableModel;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 /**
  *
  * @author LENOVO
@@ -15,6 +18,19 @@ public class frm_phongban extends javax.swing.JPanel {
      */
     public frm_phongban() {
         initComponents();
+        loadTable();
+    }
+    
+    public void loadTable (){
+        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
+        model.setRowCount(0);
+        
+        try{
+            new PhongbanDAO().laydanhsach(model);
+            
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(this,"Lỗi hiển thị" + e.getMessage());
+        }
     }
 
     /**
@@ -95,17 +111,17 @@ public class frm_phongban extends javax.swing.JPanel {
 
         tblphongban.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, "", null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, "", null, null}
             },
             new String [] {
-                "Mã phòng ban", "Phòng ban", "Mã trưởng phòng", "Trưởng Phòng", "Mô tả", "Xem ", "Sửa ", "Xóa"
+                "Mã phòng ban", "Phòng ban", "Trưởng Phòng", "Mô tả", "Xem ", "Sửa ", "Xóa"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -114,12 +130,13 @@ public class frm_phongban extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblphongban);
         if (tblphongban.getColumnModel().getColumnCount() > 0) {
-            tblphongban.getColumnModel().getColumn(0).setPreferredWidth(30);
-            tblphongban.getColumnModel().getColumn(2).setPreferredWidth(30);
-            tblphongban.getColumnModel().getColumn(4).setPreferredWidth(100);
-            tblphongban.getColumnModel().getColumn(5).setPreferredWidth(5);
-            tblphongban.getColumnModel().getColumn(6).setPreferredWidth(5);
-            tblphongban.getColumnModel().getColumn(7).setPreferredWidth(5);
+            tblphongban.getColumnModel().getColumn(0).setPreferredWidth(50);
+            tblphongban.getColumnModel().getColumn(1).setPreferredWidth(50);
+            tblphongban.getColumnModel().getColumn(2).setPreferredWidth(90);
+            tblphongban.getColumnModel().getColumn(3).setPreferredWidth(350);
+            tblphongban.getColumnModel().getColumn(4).setPreferredWidth(10);
+            tblphongban.getColumnModel().getColumn(5).setPreferredWidth(10);
+            tblphongban.getColumnModel().getColumn(6).setPreferredWidth(10);
         }
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

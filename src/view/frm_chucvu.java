@@ -4,10 +4,15 @@
  */
 package view;
 
+import javax.swing.table.DefaultTableModel;
+import dao.ChucvuDAO;
+
 /**
  *
  * @author LENOVO
  */
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 public class frm_chucvu extends javax.swing.JPanel {
 
     /**
@@ -15,6 +20,18 @@ public class frm_chucvu extends javax.swing.JPanel {
      */
     public frm_chucvu() {
         initComponents();
+        loadtTable();
+    }
+    
+    public void loadtTable() {
+        DefaultTableModel model = (DefaultTableModel) tblChucvu.getModel();
+        model.setRowCount(0);
+        
+        try{
+            new ChucvuDAO().laydanhsach(model);
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(this,"Lỗi thông báo" + e.getMessage());
+        }
     }
 
     /**
@@ -44,7 +61,7 @@ public class frm_chucvu extends javax.swing.JPanel {
         btnluu2 = new javax.swing.JButton();
         btnluu3 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblChucvu = new javax.swing.JTable();
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Chức vụ");
@@ -154,7 +171,7 @@ public class frm_chucvu extends javax.swing.JPanel {
                 .addGap(49, 49, 49))
         );
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblChucvu.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -173,12 +190,12 @@ public class frm_chucvu extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setPreferredWidth(50);
-            jTable1.getColumnModel().getColumn(1).setPreferredWidth(150);
-            jTable1.getColumnModel().getColumn(2).setPreferredWidth(100);
-            jTable1.getColumnModel().getColumn(3).setPreferredWidth(250);
+        jScrollPane1.setViewportView(tblChucvu);
+        if (tblChucvu.getColumnModel().getColumnCount() > 0) {
+            tblChucvu.getColumnModel().getColumn(0).setPreferredWidth(50);
+            tblChucvu.getColumnModel().getColumn(1).setPreferredWidth(150);
+            tblChucvu.getColumnModel().getColumn(2).setPreferredWidth(100);
+            tblChucvu.getColumnModel().getColumn(3).setPreferredWidth(250);
         }
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -215,8 +232,8 @@ public class frm_chucvu extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tblChucvu;
     private javax.swing.JTextField txtmaphongban;
     private javax.swing.JTextField txtmaphongban1;
     private javax.swing.JTextField txtmatruongphong;

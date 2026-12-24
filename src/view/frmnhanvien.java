@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
-
+import javax.swing.table.DefaultTableModel;
+import dao.nhavienDao;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 /**
  *
  * @author LENOVO
@@ -15,6 +18,18 @@ public class frmnhanvien extends javax.swing.JPanel {
      */
     public frmnhanvien() {
         initComponents();
+        loadTable();
+    }
+    
+    public void loadTable(){
+        DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
+        model.setRowCount(0);//dem dong ve 0
+        
+        try{
+            new nhavienDao().laydanhsach(model);
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(this,"Lỗi hiển thị" + e.getLocalizedMessage());
+        }
     }
 
     /**
