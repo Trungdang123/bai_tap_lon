@@ -4,6 +4,11 @@
  */
 package view;
 
+import dao.nhavienDao;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import model.nhanvien;
+
 /**
  *
  * @author LENOVO
@@ -11,12 +16,49 @@ package view;
 public class frm_xem_suanhanvien extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frm_xem_suanhanvien.class.getName());
+    private frmnhanvien parent;
 
     /**
      * Creates new form frm_xem_suanhanvien
      */
-    public frm_xem_suanhanvien() {
+    public frm_xem_suanhanvien(nhanvien nv, boolean sua, frmnhanvien parent) {
+        this.parent = parent;
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        txtmanv.setText(nv.manv);
+        txthoten.setText(nv.hoten);
+        cbogioitinh.setSelectedItem(nv.gioitinh);
+        txtngaysinh.setText(nv.ngaysinh);
+        txtdiachi.setText(nv.diachi);
+        txtsdt.setText(nv.sdt);
+        txtemail.setText(nv.email);
+        txtcccd.setText(nv.cccd);
+        txtngayvaolam.setText(nv.ngayvaolam);
+        txtluongcoban.setText(nv.luongcoban);
+        cbochucvu.setSelectedItem(nv.chucvu);
+        cbophongban.setSelectedItem(nv.phong);
+        cbotrangthai.setSelectedItem(nv.trangthai);
+
+        if (sua == true) {
+            jLabel1.setText("Sửa nhân viên");
+        } else {
+            jLabel1.setText("Xem nhân viên");
+        }
+        btnluu.setVisible(sua);
+        txtmanv.setEditable(false);
+        txthoten.setEditable(sua);
+        cbogioitinh.setEnabled(sua);
+        txtngaysinh.setEditable(sua);
+        txtdiachi.setEditable(sua);
+        txtsdt.setEditable(sua);
+        txtemail.setEditable(sua);
+        txtcccd.setEditable(sua);
+        txtngayvaolam.setEditable(sua);
+        txtluongcoban.setEditable(sua);
+        cbochucvu.setEnabled(sua);
+        cbophongban.setEnabled(sua);
+        cbotrangthai.setEnabled(sua);
     }
 
     /**
@@ -42,10 +84,8 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         txtngaysinh = new javax.swing.JTextField();
-        txtgioitinh = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        txtchucvu = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         txtsdt = new javax.swing.JTextField();
@@ -58,6 +98,8 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
         btnluu = new javax.swing.JButton();
         cbophongban = new javax.swing.JComboBox<>();
         cbotrangthai = new javax.swing.JComboBox<>();
+        cbogioitinh = new javax.swing.JComboBox<>();
+        cbochucvu = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(872, 403));
@@ -96,10 +138,15 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
         btnthoat.addActionListener(this::btnthoatActionPerformed);
 
         btnluu.setText("Lưu");
+        btnluu.addActionListener(this::btnluuActionPerformed);
 
-        cbophongban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Chưa phân công", " " }));
+        cbophongban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Phòng Nhân sự", "Phòng Kế toán", "Phòng Kỹ thuật", "Phòng Kinh doanh", "Phòng Marketing", " " }));
 
-        cbotrangthai.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Chưa phân công", " " }));
+        cbotrangthai.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Đang làm việc", "Đã nghỉ việc" }));
+
+        cbogioitinh.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nam", "Nữ", " ", " " }));
+
+        cbochucvu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Chưa phân công", "Giám đốc", "Trưởng phòng", "Phó phòng ", "Trưởng nhóm", "Nhân viên", "Thực tập sinh", " " }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -127,7 +174,7 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtgioitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cbogioitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -155,7 +202,7 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtchucvu, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cbochucvu, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -187,9 +234,9 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtgioitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtluongcoban, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtluongcoban, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cbogioitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -207,7 +254,7 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
                     .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtsdt, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtchucvu, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cbochucvu))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -246,34 +293,44 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnthoatActionPerformed
 
+    private void btnluuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnluuActionPerformed
+        try {
+            nhanvien nv = new nhanvien();
+            nv.manv = txtmanv.getText().trim();
+            nv.hoten = txthoten.getText().trim();
+            nv.gioitinh = cbogioitinh.getSelectedItem().toString().trim();
+            nv.ngaysinh = txtngaysinh.getText().trim();
+            nv.diachi = txtdiachi.getText().trim();
+            nv.sdt = txtsdt.getText().trim();
+            nv.email = txtemail.getText().trim();
+            nv.cccd = txtcccd.getText().trim();
+            nv.ngayvaolam = txtngayvaolam.getText().trim();
+            nv.luongcoban = txtluongcoban.getText().trim();
+            nv.chucvu = cbochucvu.getSelectedItem().toString().trim();
+            nv.phong = cbophongban.getSelectedItem().toString().trim();
+            nv.trangthai = cbotrangthai.getSelectedItem().toString().trim();
+
+            new nhavienDao().sua(nv);
+            JOptionPane.showMessageDialog(this, "Sửa thành công!");
+            if (parent != null) {
+                parent.loadTable();
+            }
+            this.dispose();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi sửa: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnluuActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new frm_xem_suanhanvien().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnluu;
     private javax.swing.JButton btnthoat;
+    private javax.swing.JComboBox<String> cbochucvu;
+    private javax.swing.JComboBox<String> cbogioitinh;
     private javax.swing.JComboBox<String> cbophongban;
     private javax.swing.JComboBox<String> cbotrangthai;
     private javax.swing.JLabel jLabel1;
@@ -292,10 +349,8 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField txtcccd;
-    private javax.swing.JTextField txtchucvu;
     private javax.swing.JTextField txtdiachi;
     private javax.swing.JTextField txtemail;
-    private javax.swing.JTextField txtgioitinh;
     private javax.swing.JTextField txthoten;
     private javax.swing.JTextField txtluongcoban;
     private javax.swing.JTextField txtmanv;

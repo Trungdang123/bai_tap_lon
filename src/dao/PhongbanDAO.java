@@ -7,23 +7,20 @@ package dao;
 import java.sql.*;
 import javax.swing.table.DefaultTableModel;
 import util.DBConnection;
+import model.phongban;
 /**
  *
  * @author LENOVO
  */
 public class PhongbanDAO {
     public void laydanhsach(DefaultTableModel model) throws SQLException{
-        String sql = "SELECT pb.maphong,  "
-               + "pb.tenphong, tp.hoten AS tentruongphong, "
-               + " pb.mota "
-               + "FROM nhanvien nv "
-               + "LEFT JOIN phongban pb ON nv.maphong = pb.maphong "
-               + "LEFT JOIN chucvu cv ON nv.machucvu = cv.machucvu "
-               + "LEFT JOIN (nhanvien tp "
-               + "    JOIN chucvu cvtp ON tp.machucvu = cvtp.machucvu "
-               + "        AND cvtp.tenchucvu = 'Trưởng phòng') "
-               + "ON tp.maphong = nv.maphong "
-               + "ORDER BY nv.manv";
+        String sql = "SELECT pb.maphong, pb.tenphong, tp.hoten AS tentruongphong, pb.mota "
+        + "FROM phongban pb "
+        + "LEFT JOIN (nhanvien tp "
+        + "    JOIN chucvu cv ON tp.machucvu = cv.machucvu "
+        + "        AND cv.tenchucvu = 'Trưởng phòng') "
+        + "ON tp.maphong = pb.maphong "
+        + "ORDER BY pb.maphong";
         
         Connection conn = DBConnection.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql);
@@ -42,5 +39,27 @@ public class PhongbanDAO {
         rs.close();
         ps.close();
         conn.close();
+    }
+    
+    public void xoa(String maphong) throws SQLException{
+        String sql = "delete from phongban where maphong = ?";
+        try(Connection conn = DBConnection.getConnection();
+               PreparedStatement ps = conn.prepareStatement(sql); ){
+            ps.setString(1, maphong);
+            ps.executeUpdate();
+            ps.close();
+        }
+    }
+    
+    public void them(phongban pb) throws SQLException{
+        String sql = "INSERT INTO phongban (maphong,tenphong,mota) "
+                + "VALUES (?,?,?) ";
+        try(Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);){
+            ps.setString(1, pb.maphong);
+            ps.setString(2,pb.tenphong);
+            ps.setString(3, pb.mota);
+            ps.executeUpdate();
+        }
     }
 }

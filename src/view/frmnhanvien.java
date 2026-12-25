@@ -7,12 +7,13 @@ import javax.swing.table.DefaultTableModel;
 import dao.nhavienDao;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import model.nhanvien;
 /**
  *
  * @author LENOVO
  */
 public class frmnhanvien extends javax.swing.JPanel {
-
+private frmnhanvien parent;
     /**
      * Creates new form frmnhanvien
      */
@@ -27,6 +28,7 @@ public class frmnhanvien extends javax.swing.JPanel {
         
         try{
             new nhavienDao().laydanhsach(model);
+           
         }catch(SQLException e){
             JOptionPane.showMessageDialog(this,"Lỗi hiển thị" + e.getLocalizedMessage());
         }
@@ -130,6 +132,11 @@ public class frmnhanvien extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        tblnhanvien.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblnhanvienMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblnhanvien);
         if (tblnhanvien.getColumnModel().getColumnCount() > 0) {
             tblnhanvien.getColumnModel().getColumn(0).setMaxWidth(150);
@@ -175,10 +182,45 @@ public class frmnhanvien extends javax.swing.JPanel {
 
     private void btnthemnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthemnhanvienActionPerformed
         // TODO add your handling code here:
-        frm_themnhanvien ftnv = new frm_themnhanvien();
+        frm_themnhanvien ftnv = new frm_themnhanvien(this);
         ftnv.setLocationRelativeTo(null); // hiện giữa màn hình
         ftnv.setVisible(true);
+        loadTable();
     }//GEN-LAST:event_btnthemnhanvienActionPerformed
+
+    private void tblnhanvienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblnhanvienMouseClicked
+        int row = tblnhanvien.getSelectedRow();
+        int col = tblnhanvien.getSelectedColumn();
+        if (row >= 0 && (col == 7 || col == 8)) { // cột 7 = Xem, cột 8 = Sửa
+            try {
+                String manv = tblnhanvien.getValueAt(row, 0).toString();
+                nhanvien nv = new nhavienDao().layTheoMa(manv);
+                if (nv == null) {
+                    JOptionPane.showMessageDialog(this, "Không tìm thấy nhân viên!");
+                    return;
+                }
+                frm_xem_suanhanvien f = new frm_xem_suanhanvien(nv, col == 8, this);
+                f.setLocationRelativeTo(null);
+                f.setVisible(true);
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this, "Lỗi: " + e.getMessage());
+            }   
+        }
+        if(row >=0 && col ==9){
+            String manv = tblnhanvien.getValueAt(row, 0).toString();
+            int chon = JOptionPane.showConfirmDialog(this,
+            "Bạn có chắc muốn xóa nhân viên " + manv + " không?",
+            "Xác nhận xóa", JOptionPane.YES_NO_OPTION);
+            if (chon == JOptionPane.YES_OPTION) {
+                    try {
+                        new nhavienDao().xoa(manv);
+                        loadTable();
+                    } catch(SQLException e){
+                        JOptionPane.showMessageDialog(this, "Lỗi: " + e.getMessage());
+                    }
+            }
+        }
+    }//GEN-LAST:event_tblnhanvienMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -3,7 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.table.DefaultTableModel;
+import dao.PhongbanDAO;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import model.phongban;
+import view.frm_phongban;
 /**
  *
  * @author LENOVO
@@ -11,11 +16,12 @@ package view;
 public class frm_themphongban extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frm_themphongban.class.getName());
-
+    private frm_phongban parent;
     /**
      * Creates new form frm_themphongban
      */
-    public frm_themphongban() {
+    public frm_themphongban(frm_phongban parent) {
+        this.parent = parent;
         initComponents();
     }
 
@@ -62,6 +68,7 @@ public class frm_themphongban extends javax.swing.JFrame {
         btnthoat.addActionListener(this::btnthoatActionPerformed);
 
         btnluu.setText("Lưu");
+        btnluu.addActionListener(this::btnluuActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -151,30 +158,26 @@ public class frm_themphongban extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnthoatActionPerformed
 
+    private void btnluuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnluuActionPerformed
+        // TODO add your handling code here:
+        try {
+        phongban pb = new phongban();
+        pb.maphong = txtmaphongban.getText().trim();
+        pb.tenphong = txtphongban.getText().trim();
+        pb.mota = txtmota.getText().trim();
+            new PhongbanDAO().them(pb);
+            parent.loadTable();
+            this.dispose();
+            JOptionPane.showMessageDialog(this,"Thêm phòng thành công");
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,"Lỗi " + e.getMessage());
+        }
+        
+    }//GEN-LAST:event_btnluuActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new frm_themphongban().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnluu;

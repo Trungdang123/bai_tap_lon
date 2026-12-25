@@ -158,7 +158,7 @@ public class frm_phongban extends javax.swing.JPanel {
 
     private void btnthemphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthemphongbanActionPerformed
         // TODO add your handling code here:
-        frm_themphongban ftpb = new frm_themphongban();
+        frm_themphongban ftpb = new frm_themphongban(this);
         ftpb.setLocationRelativeTo(null); // hiện giữa màn hình
         ftpb.setVisible(true);
     }//GEN-LAST:event_btnthemphongbanActionPerformed

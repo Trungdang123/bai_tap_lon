@@ -216,6 +216,7 @@ public class frm_chinh extends javax.swing.JFrame {
         // TODO add your handling code here:
         frmnhanvien fnv = new frmnhanvien();
         hienthi(fnv);
+        
     }//GEN-LAST:event_btnnhanvienActionPerformed
 
     private void btnphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnphongbanActionPerformed

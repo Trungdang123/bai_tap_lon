@@ -5,8 +5,10 @@
 package dao;
 
 import java.sql.*;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import util.DBConnection;
+import model.nhanvien;
 /**
  *
  * @author LENOVO
@@ -44,6 +46,101 @@ public class nhavienDao {
     }
     
 
+    public void them(nhanvien nv) throws SQLException{
+            String sql = "INSERT INTO nhanvien (manv, hoten, gioitinh, ngaysinh, diachi, sdt, "
+               + "email, cccd, ngayvaolam, luongcoban, trangthai, maphong, machucvu) "
+               + "VALUES (?,?,?,?,?,?,?,?,?,?,?, "
+               + "(SELECT maphong FROM phongban WHERE tenphong = ?), "
+               + "(SELECT machucvu FROM chucvu WHERE tenchucvu = ?))";
+            
+            //dung try va connect, ps
+            
+            try(Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)){
+                ps.setString(1, nv.manv);
+                ps.setString(2, nv.hoten);
+                ps.setString(3, nv.gioitinh);
+                ps.setString(4, nv.ngaysinh);
+                ps.setString(5, nv.diachi);
+                ps.setString(6, nv.sdt);
+                ps.setString(7, nv.email);
+                ps.setString(8, nv.cccd);
+                ps.setString(9, nv.ngayvaolam);
+                ps.setString(10, nv.luongcoban);
+                ps.setString(11, nv.trangthai);
+                ps.setString(12, nv.phong);
+                ps.setString(13, nv.chucvu);
+                
+                ps.executeUpdate();
+            }
+    }
+
+    public nhanvien layTheoMa(String manv) throws SQLException {
+        String sql = "SELECT nv.manv, nv.hoten, nv.gioitinh, nv.ngaysinh, nv.diachi, nv.sdt, "
+                   + "nv.email, nv.cccd, nv.ngayvaolam, nv.luongcoban, nv.trangthai, "
+                   + "pb.tenphong, cv.tenchucvu "
+                   + "FROM nhanvien nv "
+                   + "LEFT JOIN phongban pb ON nv.maphong = pb.maphong "
+                   + "LEFT JOIN chucvu cv ON nv.machucvu = cv.machucvu "
+                   + "WHERE nv.manv = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, manv);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) return null;
+                nhanvien nv = new nhanvien();
+                nv.manv = rs.getString(1);
+                nv.hoten = rs.getString(2);
+                nv.gioitinh = rs.getString(3);
+                nv.ngaysinh = rs.getString(4);
+                nv.diachi = rs.getString(5);
+                nv.sdt = rs.getString(6);
+                nv.email = rs.getString(7);
+                nv.cccd = rs.getString(8);
+                nv.ngayvaolam = rs.getString(9);
+                nv.luongcoban = rs.getString(10);
+                nv.trangthai = rs.getString(11);
+                nv.phong = rs.getString(12);
+                nv.chucvu = rs.getString(13);
+                return nv;
+            }
+        }
+    }
+
+    public void sua(nhanvien nv) throws SQLException {
+        String sql = "UPDATE nhanvien SET hoten=?, gioitinh=?, ngaysinh=?, diachi=?, sdt=?, "
+                   + "email=?, cccd=?, ngayvaolam=?, luongcoban=?, trangthai=?, "
+                   + "maphong=(SELECT maphong FROM phongban WHERE tenphong=?), "
+                   + "machucvu=(SELECT machucvu FROM chucvu WHERE tenchucvu=?) "
+                   + "WHERE manv=?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, nv.hoten);
+            ps.setString(2, nv.gioitinh);
+            ps.setString(3, nv.ngaysinh);
+            ps.setString(4, nv.diachi);
+            ps.setString(5, nv.sdt);
+            ps.setString(6, nv.email);
+            ps.setString(7, nv.cccd);
+            ps.setString(8, nv.ngayvaolam);
+            ps.setString(9, nv.luongcoban);
+            ps.setString(10, nv.trangthai);
+            ps.setString(11, nv.phong);
+            ps.setString(12, nv.chucvu);
+            ps.setString(13, nv.manv);
+            ps.executeUpdate();
+            ps.close();
+        }
+    }
     
+    public void xoa(String masv) throws SQLException{
+        String sql = "delete from nhanvien where manv = ?";
+        try(Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql);){
+            ps.setString(1,masv);
+            ps.executeUpdate();
+            ps.close();
+        }
+    }
     
 }

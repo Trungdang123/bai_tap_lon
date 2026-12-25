@@ -9,5 +9,6 @@ package model;
  * @author LENOVO
  */
 public class nhanvien {
-    
+    public String manv, hoten, gioitinh, ngaysinh, diachi, sdt, email,
+                  cccd, ngayvaolam, luongcoban, trangthai, phong, chucvu;
 }

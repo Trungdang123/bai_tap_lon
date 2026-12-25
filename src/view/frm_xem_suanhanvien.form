@@ -84,7 +84,7 @@
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="jLabel8" min="-2" pref="125" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="txtgioitinh" min="-2" pref="269" max="-2" attributes="0"/>
+                          <Component id="cbogioitinh" min="-2" pref="269" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="jLabel6" min="-2" pref="125" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
@@ -115,7 +115,7 @@
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="jLabel11" min="-2" pref="125" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="txtchucvu" min="-2" pref="269" max="-2" attributes="0"/>
+                          <Component id="cbochucvu" min="-2" pref="269" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="jLabel14" min="-2" pref="125" max="-2" attributes="0"/>
@@ -155,9 +155,9 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel8" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
-                      <Component id="txtgioitinh" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
                       <Component id="jLabel6" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
                       <Component id="txtluongcoban" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="cbogioitinh" alignment="3" min="-2" pref="27" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -178,7 +178,7 @@
                       <Component id="jLabel13" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
                       <Component id="txtsdt" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
                       <Component id="jLabel11" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
-                      <Component id="txtchucvu" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                      <Component id="cbochucvu" alignment="3" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -238,8 +238,6 @@
         </Component>
         <Component class="javax.swing.JTextField" name="txtngaysinh">
         </Component>
-        <Component class="javax.swing.JTextField" name="txtgioitinh">
-        </Component>
         <Component class="javax.swing.JLabel" name="jLabel8">
           <Properties>
             <Property name="text" type="java.lang.String" value="Gi&#x1edb;i t&#xed;nh"/>
@@ -249,8 +247,6 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Ng&#xe0;y sinh"/>
           </Properties>
-        </Component>
-        <Component class="javax.swing.JTextField" name="txtchucvu">
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel10">
           <Properties>
@@ -295,13 +291,20 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="L&#x1b0;u"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnluuActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JComboBox" name="cbophongban">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="2">
-                <StringItem index="0" value="Ch&#x1b0;a ph&#xe2;n c&#xf4;ng"/>
-                <StringItem index="1" value=" "/>
+              <StringArray count="6">
+                <StringItem index="0" value="Ph&#xf2;ng Nh&#xe2;n s&#x1ef1;"/>
+                <StringItem index="1" value="Ph&#xf2;ng K&#x1ebf; to&#xe1;n"/>
+                <StringItem index="2" value="Ph&#xf2;ng K&#x1ef9; thu&#x1ead;t"/>
+                <StringItem index="3" value="Ph&#xf2;ng Kinh doanh"/>
+                <StringItem index="4" value="Ph&#xf2;ng Marketing"/>
+                <StringItem index="5" value=" "/>
               </StringArray>
             </Property>
           </Properties>
@@ -313,8 +316,42 @@
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="2">
+                <StringItem index="0" value="&#x110;ang l&#xe0;m vi&#x1ec7;c"/>
+                <StringItem index="1" value="&#x110;&#xe3; ngh&#x1ec9; vi&#x1ec7;c"/>
+              </StringArray>
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="cbogioitinh">
+          <Properties>
+            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+              <StringArray count="4">
+                <StringItem index="0" value="Nam"/>
+                <StringItem index="1" value="N&#x1eef;"/>
+                <StringItem index="2" value=" "/>
+                <StringItem index="3" value=" "/>
+              </StringArray>
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="cbochucvu">
+          <Properties>
+            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+              <StringArray count="8">
                 <StringItem index="0" value="Ch&#x1b0;a ph&#xe2;n c&#xf4;ng"/>
-                <StringItem index="1" value=" "/>
+                <StringItem index="1" value="Gi&#xe1;m &#x111;&#x1ed1;c"/>
+                <StringItem index="2" value="Tr&#x1b0;&#x1edf;ng ph&#xf2;ng"/>
+                <StringItem index="3" value="Ph&#xf3; ph&#xf2;ng "/>
+                <StringItem index="4" value="Tr&#x1b0;&#x1edf;ng nh&#xf3;m"/>
+                <StringItem index="5" value="Nh&#xe2;n vi&#xea;n"/>
+                <StringItem index="6" value="Th&#x1ef1;c t&#x1ead;p sinh"/>
+                <StringItem index="7" value=" "/>
               </StringArray>
             </Property>
           </Properties>
