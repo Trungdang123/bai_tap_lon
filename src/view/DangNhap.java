@@ -119,7 +119,7 @@ try {
         JOptionPane.showMessageDialog(this, loi);
         return;
     }
-    new Menu().setVisible(true);
+    new bai_tap_lon.frm_chinh().setVisible(true);
     dispose();
 } catch (SQLException e) {
     JOptionPane.showMessageDialog(this, "Lỗi CSDL: " + e.getMessage());

@@ -4,6 +4,15 @@
  */
 package bai_tap_lon;
 
+import view.TaiKhoanTongPanel;
+import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
+import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
+import javax.swing.table.*;           // DefaultTableModel
+import java.awt.*;                    // BorderLayout, Color...
+import java.awt.event.*; 
+import util.Session;
+import view.ThongKePanel;
+import view.TuyenDungPanel;
 /**
  *
  * @author LENOVO
@@ -17,6 +26,21 @@ public class frm_chinh extends javax.swing.JFrame {
      */
     public frm_chinh() {
         initComponents();
+    }
+    
+    private void hienthi(JPanel panel) {
+    pnl_hienthi.removeAll();
+
+    pnl_hienthi.setLayout(new BorderLayout());
+
+    pnl_hienthi.add(panel, BorderLayout.CENTER);
+
+    pnl_hienthi.revalidate();
+    pnl_hienthi.repaint();
+}
+    public static void main(String[] args) {
+        frm_chinh fc = new frm_chinh();
+        fc.setVisible(true);
     }
 
     /**
@@ -39,12 +63,13 @@ public class frm_chinh extends javax.swing.JFrame {
         btntuyendung = new javax.swing.JButton();
         btnkhenthuong_kyluat = new javax.swing.JButton();
         btntienluong = new javax.swing.JButton();
-        btnthoat = new javax.swing.JButton();
-        btntk_canhan = new javax.swing.JButton();
-        btntk_nhanvien = new javax.swing.JButton();
+        btnChamcong = new javax.swing.JButton();
+        btnTaiKhoan = new javax.swing.JButton();
+        btnDangXuat = new javax.swing.JButton();
         pnl_hienthi = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(1400, 800));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -54,30 +79,33 @@ public class frm_chinh extends javax.swing.JFrame {
         pnl_header.setLayout(pnl_headerLayout);
         pnl_headerLayout.setHorizontalGroup(
             pnl_headerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnl_headerLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         pnl_headerLayout.setVerticalGroup(
             pnl_headerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        pnl_menu.setPreferredSize(new java.awt.Dimension(300, 740));
+
         btntrangchu.setText("Trang chủ ");
         btntrangchu.setBorder(null);
 
         btnnhanvien.setText("Nhân viên");
         btnnhanvien.setBorder(null);
+        btnnhanvien.addActionListener(this::btnnhanvienActionPerformed);
 
         btnchucvu.setText("Chức vụ");
         btnchucvu.setBorder(null);
+        btnchucvu.addActionListener(this::btnchucvuActionPerformed);
 
         btnphongban.setText("Phòng ban");
         btnphongban.setBorder(null);
+        btnphongban.addActionListener(this::btnphongbanActionPerformed);
 
         btnthongke.setText("Thống kê và báo cáo");
         btnthongke.setBorder(null);
+        btnthongke.addActionListener(this::btnthongkeActionPerformed);
 
         btntuyendung.setText("Tuyển dụng");
         btntuyendung.setBorder(null);
@@ -85,34 +113,42 @@ public class frm_chinh extends javax.swing.JFrame {
 
         btnkhenthuong_kyluat.setText("Khen thưởng và kỷ luật");
         btnkhenthuong_kyluat.setBorder(null);
+        btnkhenthuong_kyluat.addActionListener(this::btnkhenthuong_kyluatActionPerformed);
 
         btntienluong.setText("Tiền lương");
         btntienluong.setBorder(null);
+        btntienluong.addActionListener(this::btntienluongActionPerformed);
 
-        btnthoat.setText("Thoát");
-        btnthoat.setBorder(null);
+        btnChamcong.setText("Chấm công");
+        btnChamcong.setBorder(null);
+        btnChamcong.addActionListener(this::btnChamcongActionPerformed);
 
-        btntk_canhan.setText("Tài khoản cá nhân");
-        btntk_canhan.setBorder(null);
+        btnTaiKhoan.setText("Tài Khoản");
+        btnTaiKhoan.setBorder(null);
+        btnTaiKhoan.addActionListener(this::btnTaiKhoanActionPerformed);
 
-        btntk_nhanvien.setText("Tài khoản nhân viên");
-        btntk_nhanvien.setBorder(null);
+        btnDangXuat.setText("Đăng xuất");
+        btnDangXuat.setBorder(null);
+        btnDangXuat.addActionListener(this::btnDangXuatActionPerformed);
 
         javax.swing.GroupLayout pnl_menuLayout = new javax.swing.GroupLayout(pnl_menu);
         pnl_menu.setLayout(pnl_menuLayout);
         pnl_menuLayout.setHorizontalGroup(
             pnl_menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(btntrangchu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btnnhanvien, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
+            .addComponent(btnnhanvien, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(btnphongban, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btnchucvu, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
+            .addComponent(btnchucvu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(btntienluong, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btnkhenthuong_kyluat, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
+            .addComponent(btnkhenthuong_kyluat, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
             .addComponent(btntuyendung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btnthongke, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
-            .addComponent(btnthoat, javax.swing.GroupLayout.DEFAULT_SIZE, 289, Short.MAX_VALUE)
-            .addComponent(btntk_nhanvien, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(btntk_canhan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(btnthongke, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+            .addComponent(btnChamcong, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(btnTaiKhoan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnl_menuLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnDangXuat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnl_menuLayout.setVerticalGroup(
             pnl_menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -132,24 +168,25 @@ public class frm_chinh extends javax.swing.JFrame {
                 .addComponent(btntuyendung, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnthongke, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
-                .addComponent(btntk_nhanvien, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btntk_canhan, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 155, Short.MAX_VALUE)
-                .addComponent(btnthoat, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(btnTaiKhoan, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnChamcong, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnDangXuat, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
+
+        pnl_hienthi.setPreferredSize(new java.awt.Dimension(1100, 740));
 
         javax.swing.GroupLayout pnl_hienthiLayout = new javax.swing.GroupLayout(pnl_hienthi);
         pnl_hienthi.setLayout(pnl_hienthiLayout);
         pnl_hienthiLayout.setHorizontalGroup(
             pnl_hienthiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1065, Short.MAX_VALUE)
+            .addGap(0, 1159, Short.MAX_VALUE)
         );
         pnl_hienthiLayout.setVerticalGroup(
             pnl_hienthiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 708, Short.MAX_VALUE)
+            .addGap(0, 701, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -160,7 +197,7 @@ public class frm_chinh extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnl_menu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, 1159, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -170,7 +207,9 @@ public class frm_chinh extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnl_menu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnl_hienthi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(pnl_hienthi, javax.swing.GroupLayout.PREFERRED_SIZE, 701, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 39, Short.MAX_VALUE)))
                 .addContainerGap())
         );
 
@@ -178,44 +217,82 @@ public class frm_chinh extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btntuyendungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntuyendungActionPerformed
-        // TODO add your handling code here:
+        if (!Session.duocQuanLyTuyenDung()) {
+            JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Quản lý tuyển dụng");
+            return;
+        }
+        hienthi(new TuyenDungPanel());
     }//GEN-LAST:event_btntuyendungActionPerformed
+
+    private void btnnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnnhanvienActionPerformed
+        // TODO add your handling code here:
+        frmnhanvien fnv = new frmnhanvien();
+        hienthi(fnv);
+    }//GEN-LAST:event_btnnhanvienActionPerformed
+
+    private void btnphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnphongbanActionPerformed
+        // TODO add your handling code here:
+        frm_phongban fpb = new frm_phongban();
+        hienthi(fpb);
+    }//GEN-LAST:event_btnphongbanActionPerformed
+
+    private void btnchucvuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnchucvuActionPerformed
+        // TODO add your handling code here:
+        frm_chucvu fcv = new frm_chucvu();
+        hienthi(fcv);
+    }//GEN-LAST:event_btnchucvuActionPerformed
+    private void btntienluongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntienluongActionPerformed
+        frm_luong fl = new frm_luong();
+        hienthi(fl);
+    }//GEN-LAST:event_btntienluongActionPerformed
+
+    private void btnkhenthuong_kyluatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnkhenthuong_kyluatActionPerformed
+        frm_khenthuongkiluat fk = new frm_khenthuongkiluat();
+        hienthi(fk);
+    }//GEN-LAST:event_btnkhenthuong_kyluatActionPerformed
+
+    private void btnChamcongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChamcongActionPerformed
+       frm_chamcong fc = new frm_chamcong();
+       hienthi(fc);
+    }//GEN-LAST:event_btnChamcongActionPerformed
+
+    private void btnDangXuatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDangXuatActionPerformed
+        Session.xoa();
+        new view.DangNhap().setVisible(true);
+        dispose();
+    }//GEN-LAST:event_btnDangXuatActionPerformed
+
+    private void btnTaiKhoanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTaiKhoanActionPerformed
+        pnl_hienthi.removeAll();
+        pnl_hienthi.add(new TaiKhoanTongPanel());
+        pnl_hienthi.revalidate();
+        pnl_hienthi.repaint();
+    }//GEN-LAST:event_btnTaiKhoanActionPerformed
+
+    private void btnthongkeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthongkeActionPerformed
+        if (!Session.duocXemThongKe()) {
+            JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Thống kê & Báo cáo");
+            return;
+        }
+        hienthi(new ThongKePanel());
+    }//GEN-LAST:event_btnthongkeActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new frm_chinh().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnChamcong;
+    private javax.swing.JButton btnDangXuat;
+    private javax.swing.JButton btnTaiKhoan;
     private javax.swing.JButton btnchucvu;
     private javax.swing.JButton btnkhenthuong_kyluat;
     private javax.swing.JButton btnnhanvien;
     private javax.swing.JButton btnphongban;
-    private javax.swing.JButton btnthoat;
     private javax.swing.JButton btnthongke;
     private javax.swing.JButton btntienluong;
-    private javax.swing.JButton btntk_canhan;
-    private javax.swing.JButton btntk_nhanvien;
     private javax.swing.JButton btntrangchu;
     private javax.swing.JButton btntuyendung;
     private javax.swing.JLabel jLabel1;
