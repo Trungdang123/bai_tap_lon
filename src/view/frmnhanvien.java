@@ -59,7 +59,11 @@ private frmnhanvien parent;
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Nhân viên");
 
+        jTextField1.setForeground(new java.awt.Color(204, 204, 204));
+        jTextField1.setText("Mã nhân viên / Họ và tên");
+
         jButton1.setText("Tìm kiếm");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
 
@@ -221,6 +225,17 @@ private frmnhanvien parent;
             }
         }
     }//GEN-LAST:event_tblnhanvienMouseClicked
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String tukhoa = jTextField1.getText().trim();
+        DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
+        model.setRowCount(0);
+        try {
+            new nhavienDao().timkiem(tukhoa, model);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi tìm kiếm: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
