@@ -2,12 +2,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package bai_tap_lon;
+package view;
+
+import javax.swing.table.DefaultTableModel;
+import dao.ChucvuDAO;
+import model.chucvu;
 
 /**
  *
  * @author LENOVO
  */
+import java.sql.SQLException;
+import javax.swing.*;
+
+
 public class frm_chucvu extends javax.swing.JPanel {
 
     /**
@@ -15,6 +23,29 @@ public class frm_chucvu extends javax.swing.JPanel {
      */
     public frm_chucvu() {
         initComponents();
+        loadtTable();
+    }
+    
+    public void loadtTable() {
+        DefaultTableModel model = (DefaultTableModel) tblChucvu.getModel();
+        model.setRowCount(0);
+        
+        try{
+            new ChucvuDAO().laydanhsach(model);
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(this,"Lỗi hiển thị: " + e.getMessage());
+        }
+    }
+
+    private void lamMoi() {
+        txtmaphongban.setText("");
+        txtmaphongban1.setText("");
+        txtmatruongphong.setText("");
+        txtmatruongphong1.setText("");
+        jTextField1.setText("");
+        txtmaphongban.setEditable(true);
+        tblChucvu.clearSelection();
+        loadtTable();
     }
 
     /**
@@ -29,7 +60,7 @@ public class frm_chucvu extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        btntimkiem = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         txtmaphongban = new javax.swing.JTextField();
@@ -40,16 +71,17 @@ public class frm_chucvu extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
         txtmatruongphong1 = new javax.swing.JTextField();
         btnluu = new javax.swing.JButton();
-        btnluu1 = new javax.swing.JButton();
-        btnluu2 = new javax.swing.JButton();
-        btnluu3 = new javax.swing.JButton();
+        btnsua = new javax.swing.JButton();
+        btnxoa = new javax.swing.JButton();
+        btnlammoi = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblChucvu = new javax.swing.JTable();
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Chức vụ");
 
-        jButton1.setText("Tìm kiếm");
+        btntimkiem.setText("Tìm kiếm");
+        btntimkiem.addActionListener(this::btntimkiemActionPerformed);
 
         jLabel2.setText("Mã chức vụ");
 
@@ -60,12 +92,21 @@ public class frm_chucvu extends javax.swing.JPanel {
         jLabel5.setText("Mô tả");
 
         btnluu.setText("Thêm");
+        btnluu.addActionListener(this::btnluuActionPerformed);
 
-        btnluu1.setText("Sửa");
+        btnsua.setText("Sửa");
+        btnsua.addActionListener(this::btnsuaActionPerformed);
 
-        btnluu2.setText("Xóa");
+        btnxoa.setText("Xóa");
+        btnxoa.addActionListener(this::btnxoaActionPerformed);
 
-        btnluu3.setText("Làm mới");
+        btnlammoi.setText("Làm mới");
+        btnlammoi.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblChucvuMouseClicked(evt);
+            }
+        });
+        btnlammoi.addActionListener(this::btnlammoiActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -96,11 +137,11 @@ public class frm_chucvu extends javax.swing.JPanel {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtmatruongphong1, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(btnluu1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnsua, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnluu2, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnxoa, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnluu3, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(btnlammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(63, 63, 63))
         );
         jPanel2Layout.setVerticalGroup(
@@ -121,9 +162,9 @@ public class frm_chucvu extends javax.swing.JPanel {
                 .addGap(27, 27, 27)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnluu1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnluu2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnluu3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnsua, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnxoa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnlammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(17, Short.MAX_VALUE))
         );
 
@@ -139,7 +180,7 @@ public class frm_chucvu extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(70, 70, 70))
         );
         jPanel1Layout.setVerticalGroup(
@@ -148,13 +189,13 @@ public class frm_chucvu extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(btntimkiem))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(49, 49, 49))
         );
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblChucvu.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -173,12 +214,17 @@ public class frm_chucvu extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setPreferredWidth(50);
-            jTable1.getColumnModel().getColumn(1).setPreferredWidth(150);
-            jTable1.getColumnModel().getColumn(2).setPreferredWidth(100);
-            jTable1.getColumnModel().getColumn(3).setPreferredWidth(250);
+        tblChucvu.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblChucvuMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblChucvu);
+        if (tblChucvu.getColumnModel().getColumnCount() > 0) {
+            tblChucvu.getColumnModel().getColumn(0).setPreferredWidth(50);
+            tblChucvu.getColumnModel().getColumn(1).setPreferredWidth(150);
+            tblChucvu.getColumnModel().getColumn(2).setPreferredWidth(100);
+            tblChucvu.getColumnModel().getColumn(3).setPreferredWidth(250);
         }
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -200,13 +246,99 @@ public class frm_chucvu extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btntimkiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntimkiemActionPerformed
+        String tukhoa = jTextField1.getText().trim();
+        DefaultTableModel model = (DefaultTableModel) tblChucvu.getModel();
+        model.setRowCount(0);
+        try {
+            new ChucvuDAO().timkiem(tukhoa, model);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi tìm kiếm: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btntimkiemActionPerformed
+
+    private void btnluuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnluuActionPerformed
+        chucvu cv = new chucvu();
+        cv.machucvu = txtmaphongban.getText().trim();
+        cv.tenchucvu = txtmaphongban1.getText().trim();
+        cv.phucapchucvu = txtmatruongphong.getText().trim();
+        cv.mota = txtmatruongphong1.getText().trim();
+
+        if (cv.machucvu.isEmpty() || cv.tenchucvu.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhập Mã chức vụ và Tên chức vụ!");
+            return;
+        }
+        try {
+            new ChucvuDAO().them(cv);
+            JOptionPane.showMessageDialog(this, "Thêm chức vụ thành công!");
+            lamMoi();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi thêm chức vụ: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnluuActionPerformed
+
+    private void btnsuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsuaActionPerformed
+        chucvu cv = new chucvu();
+        cv.machucvu = txtmaphongban.getText().trim();
+        cv.tenchucvu = txtmaphongban1.getText().trim();
+        cv.phucapchucvu = txtmatruongphong.getText().trim();
+        cv.mota = txtmatruongphong1.getText().trim();
+
+        if (cv.machucvu.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn chức vụ cần sửa!");
+            return;
+        }
+        try {
+            new ChucvuDAO().sua(cv);
+            JOptionPane.showMessageDialog(this, "Sửa chức vụ thành công!");
+            lamMoi();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi sửa chức vụ: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnsuaActionPerformed
+
+    private void btnxoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnxoaActionPerformed
+        String machucvu = txtmaphongban.getText().trim();
+        if (machucvu.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn chức vụ cần xóa!");
+            return;
+        }
+        int chon = JOptionPane.showConfirmDialog(this,
+                "Bạn có chắc muốn xóa chức vụ " + machucvu + " không?",
+                "Xác nhận xóa", JOptionPane.YES_NO_OPTION);
+        if (chon == JOptionPane.YES_OPTION) {
+            try {
+                new ChucvuDAO().xoa(machucvu);
+                JOptionPane.showMessageDialog(this, "Xóa chức vụ thành công!");
+                lamMoi();
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this, "Lỗi xóa chức vụ: " + e.getMessage());
+            }
+        }
+    }//GEN-LAST:event_btnxoaActionPerformed
+
+    private void btnlammoiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnlammoiActionPerformed
+        lamMoi();
+    }//GEN-LAST:event_btnlammoiActionPerformed
+
+    private void tblChucvuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblChucvuMouseClicked
+        int row = tblChucvu.getSelectedRow();
+        if (row >= 0) {
+            txtmaphongban.setText(String.valueOf(tblChucvu.getValueAt(row, 0)));
+            txtmaphongban1.setText(tblChucvu.getValueAt(row, 1) == null ? "" : tblChucvu.getValueAt(row, 1).toString());
+            txtmatruongphong.setText(tblChucvu.getValueAt(row, 2) == null ? "" : tblChucvu.getValueAt(row, 2).toString());
+            txtmatruongphong1.setText(tblChucvu.getValueAt(row, 3) == null ? "" : tblChucvu.getValueAt(row, 3).toString());
+            txtmaphongban.setEditable(false);
+        }
+    }//GEN-LAST:event_tblChucvuMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnlammoi;
     private javax.swing.JButton btnluu;
-    private javax.swing.JButton btnluu1;
-    private javax.swing.JButton btnluu2;
-    private javax.swing.JButton btnluu3;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnsua;
+    private javax.swing.JButton btntimkiem;
+    private javax.swing.JButton btnxoa;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -215,8 +347,8 @@ public class frm_chucvu extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JTable tblChucvu;
     private javax.swing.JTextField txtmaphongban;
     private javax.swing.JTextField txtmaphongban1;
     private javax.swing.JTextField txtmatruongphong;

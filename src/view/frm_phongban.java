@@ -2,7 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package bai_tap_lon;
+package view;
+import dao.PhongbanDAO;
+import javax.swing.table.DefaultTableModel;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import view.frm_xem_suaphongban;
 
 import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
 import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
@@ -15,53 +20,38 @@ import util.DBConnection;
  *
  * @author LENOVO
  */
-public class frmnhanvien extends javax.swing.JPanel {
+public class frm_phongban extends javax.swing.JPanel {
 
     /**
-     * Creates new form frmnhanvien
+     * Creates new form frm_phongban
      */
-    public frmnhanvien() {
+    public frm_phongban() {
         initComponents();
         loadTable();
     }
-
     
-    public void loadTable(){
-        //tao model ket noi bang
-        DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
-        //xoa dong cu
+    public void loadTable (){
+        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
         model.setRowCount(0);
         
-        String sql = "SELECT nhanvien.manv, nhanvien.hoten, nhanvien.gioitinh, nhanvien.ngaysinh,"
-                + "phongban.tenphong, chucvu.tenchucvu, nhanvien.trangthai "
-                + "FROM nhanvien "
-                + "LEFT JOIN phongban ON nhanvien.maphong = phongban.maphong "
-                + "LEFT JOIN chucvu ON nhanvien.machucvu = chucvu.machucvu";
-        
         try{
-          Connection conn = DBConnection.getConnection();
-          PreparedStatement ps = conn.prepareStatement(sql);
-          ResultSet rs = ps.executeQuery();
-          while(rs.next()){
-              model.addRow(new Object[]{
-                  rs.getObject(1),
-                  rs.getObject(2),
-                  rs.getObject(3),
-                  rs.getObject(4),
-                  rs.getObject(5),
-                  rs.getObject(6),
-                  rs.getObject(7),
-                  "Xem",
-                  "Sửa",
-                  "Xóa"
-              });
-          }
-          rs.close();
-          ps.close();
-          
+            new PhongbanDAO().laydanhsach(model);
+            
         }catch(SQLException e){
-            javax.swing.JOptionPane.showMessageDialog(this, "Lỗi hiển thị" + e.getMessage());
-        };
+            JOptionPane.showMessageDialog(this,"Lỗi hiển thị" + e.getMessage());
+        }
+    }
+    
+    private void loadTable (){
+        // tao model ket noi bang
+        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
+        //cho cac dong ve 0
+        model.setRowCount(0);
+        
+        String sql = "select  "
+                + "from phongban pb "
+                + "left join ";
+        
     }
 
     /**
@@ -76,25 +66,23 @@ public class frmnhanvien extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        tbntimkiem = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
-        btnthemnhanvien = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
+        btnthemphongban = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblnhanvien = new javax.swing.JTable();
-
-        setMinimumSize(new java.awt.Dimension(1065, 708));
+        tblphongban = new javax.swing.JTable();
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setText("Nhân viên");
+        jLabel1.setText("Phòng ban");
 
-        jButton1.setText("Tìm kiếm");
+        tbntimkiem.setText("Tìm kiếm");
+        tbntimkiem.addActionListener(this::tbntimkiemActionPerformed);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
 
-        btnthemnhanvien.setText("Thêm nhân viên");
-        btnthemnhanvien.addActionListener(this::btnthemnhanvienActionPerformed);
+        btnthemphongban.setText("Thêm phong ban");
+        btnthemphongban.addActionListener(this::btnthemphongbanActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -102,14 +90,14 @@ public class frmnhanvien extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnthemnhanvien, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnthemphongban, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(102, 102, 102))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnthemnhanvien, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnthemphongban, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(10, Short.MAX_VALUE))
         );
 
@@ -124,7 +112,7 @@ public class frmnhanvien extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 176, Short.MAX_VALUE)
                         .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(tbntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -136,93 +124,122 @@ public class frmnhanvien extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1)
+                    .addComponent(tbntimkiem)
                     .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        tblnhanvien.setModel(new javax.swing.table.DefaultTableModel(
+        tblphongban.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, "", null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, "", null}
             },
             new String [] {
-                "Mã nv", "Họ tên", "Giới tính", "Ngày sinh", "Phòng ban", "Chức vụ", "Trạng thái", "Xem ", "Sửa ", "Xóa"
+                "Mã phòng ban", "Phòng ban", "Trưởng Phòng", "Mô tả", "Xem ", "Xóa"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                true, false, false, false, false, false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tblnhanvien);
-        if (tblnhanvien.getColumnModel().getColumnCount() > 0) {
-            tblnhanvien.getColumnModel().getColumn(0).setMaxWidth(150);
-            tblnhanvien.getColumnModel().getColumn(2).setMaxWidth(100);
-            tblnhanvien.getColumnModel().getColumn(7).setMaxWidth(50);
-            tblnhanvien.getColumnModel().getColumn(8).setMaxWidth(50);
-            tblnhanvien.getColumnModel().getColumn(9).setMaxWidth(50);
+        tblphongban.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblphongbanMouseClick(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblphongban);
+        if (tblphongban.getColumnModel().getColumnCount() > 0) {
+            tblphongban.getColumnModel().getColumn(0).setPreferredWidth(50);
+            tblphongban.getColumnModel().getColumn(1).setPreferredWidth(50);
+            tblphongban.getColumnModel().getColumn(2).setPreferredWidth(90);
+            tblphongban.getColumnModel().getColumn(3).setPreferredWidth(350);
+            tblphongban.getColumnModel().getColumn(4).setPreferredWidth(10);
+            tblphongban.getColumnModel().getColumn(5).setPreferredWidth(10);
         }
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(jScrollPane1)
-                .addContainerGap())
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 593, Short.MAX_VALUE)
-                .addContainerGap())
-        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jScrollPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 599, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnthemnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthemnhanvienActionPerformed
+    private void btnthemphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthemphongbanActionPerformed
         // TODO add your handling code here:
-        frm_themnhanvien ftnv = new frm_themnhanvien();
-        ftnv.setLocationRelativeTo(null); // hiện giữa màn hình
-        ftnv.setVisible(true);
-    }//GEN-LAST:event_btnthemnhanvienActionPerformed
+        frm_themphongban ftpb = new frm_themphongban(this);
+        ftpb.setLocationRelativeTo(null); // hiện giữa màn hình
+        ftpb.setVisible(true);
+    }//GEN-LAST:event_btnthemphongbanActionPerformed
+
+    private void tblphongbanMouseClick(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblphongbanMouseClick
+        int dong = tblphongban.getSelectedRow();
+        int cot = tblphongban.getSelectedColumn();
+        if(dong >=0 && cot == 5){
+            String maphong = tblphongban.getValueAt(dong, 0).toString();
+            try {
+                int chon = JOptionPane.showConfirmDialog(this,
+                        "Bạn có muốn xóa không",
+                        "Xác nhận ",
+                        JOptionPane.YES_NO_OPTION);
+                if(chon == JOptionPane.YES_OPTION){
+                new PhongbanDAO().xoa(maphong);
+                loadTable();
+                JOptionPane.showMessageDialog(this,"Xóa thành công");
+                }
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,"Xóa không thành công" + e.getMessage());
+            }
+        }
+        
+        if (dong >= 0 && cot == 4) { // cột 4 = Xem
+            String maphong = tblphongban.getValueAt(dong, 0).toString();
+            String tenphong = tblphongban.getValueAt(dong, 1).toString();
+            frm_xem_suaphongban f = new frm_xem_suaphongban(maphong, tenphong, this);
+            f.setLocationRelativeTo(null);
+            f.setVisible(true);
+        }
+        
+    }//GEN-LAST:event_tblphongbanMouseClick
+
+    private void tbntimkiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tbntimkiemActionPerformed
+        String tukhoa = jTextField1.getText().trim();
+        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
+        model.setRowCount(0);
+        try {
+            new PhongbanDAO().timkiem(tukhoa, model);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Lỗi tìm kiếm: " + e.getMessage());
+        }
+    }//GEN-LAST:event_tbntimkiemActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnthemnhanvien;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnthemphongban;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTable tblnhanvien;
+    private javax.swing.JTable tblphongban;
+    private javax.swing.JButton tbntimkiem;
     // End of variables declaration//GEN-END:variables
 }

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package bai_tap_lon;
+package view;
 
 import view.TaiKhoanTongPanel;
 import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
@@ -228,6 +228,7 @@ public class frm_chinh extends javax.swing.JFrame {
         // TODO add your handling code here:
         frmnhanvien fnv = new frmnhanvien();
         hienthi(fnv);
+        
     }//GEN-LAST:event_btnnhanvienActionPerformed
 
     private void btnphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnphongbanActionPerformed

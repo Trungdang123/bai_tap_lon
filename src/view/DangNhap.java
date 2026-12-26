@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import util.Session;  
 import util.UIHelper;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.sql.SQLException;  
