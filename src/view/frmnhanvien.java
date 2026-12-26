@@ -60,7 +60,6 @@ private frmnhanvien parent;
         jLabel1.setText("Nhân viên");
 
         jTextField1.setForeground(new java.awt.Color(204, 204, 204));
-        jTextField1.setText("Mã nhân viên / Họ và tên");
 
         jButton1.setText("Tìm kiếm");
         jButton1.addActionListener(this::jButton1ActionPerformed);
