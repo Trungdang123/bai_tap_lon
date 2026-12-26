@@ -47,7 +47,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         pnlKPI.add(cardUngVien);
         pnlKPI.add(cardLichPV);
         pnlKPI.add(cardKetQua);
-        UIHelper.boTronPanel(12, cardTinTD, cardUngVien, cardLichPV, cardKetQua);
 
         UIHelper.placeholder(txtTimKiem, "Tìm kiếm vị trí, mã tin...");
         UIHelper.boTronText(10, txtTimKiem);
