@@ -142,5 +142,38 @@ public class nhavienDao {
             ps.close();
         }
     }
+
+    public void timkiem(String tukhoa, DefaultTableModel model) throws SQLException {
+        String sql = "SELECT nhanvien.manv, nhanvien.hoten, nhanvien.gioitinh, nhanvien.ngaysinh, "
+                + "phongban.tenphong, chucvu.tenchucvu, nhanvien.trangthai "
+                + "FROM nhanvien "
+                + "LEFT JOIN phongban ON nhanvien.maphong = phongban.maphong "
+                + "LEFT JOIN chucvu ON nhanvien.machucvu = chucvu.machucvu "
+                + "WHERE nhanvien.manv LIKE ? OR nhanvien.hoten LIKE ? "
+                + "ORDER BY nhanvien.manv";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            String key = "%" + tukhoa + "%";
+            for (int i = 1; i <= 2; i++) {
+                ps.setString(i, key);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    model.addRow(new Object[]{
+                        rs.getObject(1),
+                        rs.getObject(2),
+                        rs.getObject(3),
+                        rs.getObject(4),
+                        rs.getObject(5),
+                        rs.getObject(6),
+                        rs.getObject(7),
+                        "Xem",
+                        "Sửa",
+                        "Xóa"
+                    });
+                }
+            }
+        }
+    }
     
 }
