@@ -2,8 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package QLyTaiKhoan;
-import util.Session;  
+package view;
+import util.UIHelper;
+import com.formdev.flatlaf.FlatLightLaf;
 import java.sql.SQLException;  
 import javax.swing.JOptionPane;
 /**
@@ -21,7 +22,9 @@ public class DangNhap extends javax.swing.JFrame {
         initComponents();
         getRootPane().setDefaultButton(btnDangNhap);
         setLocationRelativeTo(null);
-        txtMatKhau.setEchoChar((char) 0);
+        UIHelper.nutChinh(btnDangNhap);
+        UIHelper.placeholder(txtTaiKhoan, "Tài khoản");
+        UIHelper.placeholder(txtMatKhau, "Mật khẩu");
     }
 
     /**
@@ -40,7 +43,6 @@ public class DangNhap extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        txtTaiKhoan.setText("Tài Khoản");
         txtTaiKhoan.setName(""); // NOI18N
         txtTaiKhoan.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
@@ -57,7 +59,6 @@ public class DangNhap extends javax.swing.JFrame {
         chkHien.setText("Hiện Mật Khẩu");
         chkHien.addActionListener(this::chkHienActionPerformed);
 
-        txtMatKhau.setText("Mật Khẩu");
         txtMatKhau.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtMatKhauFocusGained(evt);
@@ -130,30 +131,20 @@ try {
     }//GEN-LAST:event_chkHienActionPerformed
 
     private void txtTaiKhoanFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTaiKhoanFocusGained
-        if(txtTaiKhoan.getText().equals("Tài Khoản")){
-            txtTaiKhoan.setText("");
-        }
+
     }//GEN-LAST:event_txtTaiKhoanFocusGained
 
     private void txtTaiKhoanFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTaiKhoanFocusLost
-        if(txtTaiKhoan.getText().trim().equals("")){
-            txtTaiKhoan.setText("Tài Khoản");
-        }
+
     }//GEN-LAST:event_txtTaiKhoanFocusLost
 
     private void txtMatKhauFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtMatKhauFocusGained
-        if(txtMatKhau.getText().equals("Mật Khẩu")){
-            txtMatKhau.setText("");
-            txtMatKhau.setEchoChar(txtMatKhau.getText().trim().equals("") ?  '•':(char) 0 );
-        }
+
         
     }//GEN-LAST:event_txtMatKhauFocusGained
 
     private void txtMatKhauFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtMatKhauFocusLost
-        if(txtMatKhau.getText().trim().equals("")){
-            txtMatKhau.setText("Mật Khẩu");
-            txtMatKhau.setEchoChar((char) 0);
-        }
+
     }//GEN-LAST:event_txtMatKhauFocusLost
 
     /**
@@ -177,6 +168,7 @@ try {
         }
         //</editor-fold>
 
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new DangNhap().setVisible(true));
     }

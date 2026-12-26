@@ -9,13 +9,17 @@ public class TaiKhoanDAO {
 
     // Trả về null nếu thành công (đã ghi Session), ngược lại trả câu báo lỗi
     public String dangNhap(String ten, String mk) throws SQLException {
-        String sql = "SELECT t.*, n.trangthai AS ttnv FROM taikhoan t "
-                   + "LEFT JOIN nhanvien n ON t.manv = n.manv WHERE t.tendangnhap = ?";
+        String sql = "SELECT t.*, n.trangthai AS ttnv, c.tenchucvu, p.tenphong "
+                   + "FROM taikhoan t "
+                   + "LEFT JOIN nhanvien n ON t.manv = n.manv "
+                   + "LEFT JOIN chucvu c ON n.machucvu = c.machucvu "
+                   + "LEFT JOIN phongban p ON n.maphong = p.maphong "
+                   + "WHERE t.tendangnhap = ?";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, ten);
             try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next() || !MatKhau.kiemTra(mk, rs.getString("matkhau")))
+                if (!rs.next() || !mk.equals(rs.getString("matkhau")))
                     return "Sai tên đăng nhập hoặc mật khẩu";
                 if ("Khóa".equals(rs.getString("trangthai")))
                     return "Tài khoản đã bị khóa";
@@ -24,6 +28,8 @@ public class TaiKhoanDAO {
                     return "Tài khoản không còn hiệu lực";
                 Session.tenDangNhap = rs.getString("tendangnhap");
                 Session.quyen = rs.getString("quyen");
+                Session.chucVu = rs.getString("tenchucvu");
+                Session.phongBan = rs.getString("tenphong");
                 return null;
             }
         }
@@ -33,7 +39,7 @@ public class TaiKhoanDAO {
         List<Object[]> ds = new ArrayList<>();
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(
-                 "SELECT tendangnhap, quyen, manv, trangthai FROM taikhoan");
+                 "SELECT tendangnhap, quyen, manv, trangthai FROM taikhoan ORDER BY tendangnhap");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next())
                 ds.add(new Object[]{rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4)});
@@ -41,19 +47,41 @@ public class TaiKhoanDAO {
         return ds;
     }
 
-    public List<String> layMaNhanVien() throws SQLException {
+    public List<String> layDanhSachNhanVien() throws SQLException {
         List<String> ds = new ArrayList<>();
         try (Connection c = DBConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement("SELECT manv FROM nhanvien ORDER BY manv");
+             PreparedStatement ps = c.prepareStatement(
+                 "SELECT manv, hoten FROM nhanvien ORDER BY manv");
              ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) ds.add(rs.getString(1));
+            while (rs.next()) {
+                String ma = rs.getString("manv");
+                String ten = rs.getString("hoten");
+                ds.add(ten == null || ten.trim().isEmpty() ? ma : ma + " - " + ten);
+            }
+        }
+        return ds;
+    }
+
+    public List<String> layDanhSachNhanVienChuaCoTK() throws SQLException {
+        String sql = "SELECT manv, hoten FROM nhanvien "
+                   + "WHERE manv NOT IN (SELECT manv FROM taikhoan WHERE manv IS NOT NULL) "
+                   + "ORDER BY manv";
+        List<String> ds = new ArrayList<>();
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                String ma = rs.getString("manv");
+                String ten = rs.getString("hoten");
+                ds.add(ten == null || ten.trim().isEmpty() ? ma : ma + " - " + ten);
+            }
         }
         return ds;
     }
 
     public void them(String ten, String mk, String quyen, String manv, String tt) throws SQLException {
         chay("INSERT INTO taikhoan(tendangnhap, matkhau, quyen, manv, trangthai) VALUES(?,?,?,?,?)",
-             ten, MatKhau.bam(mk), quyen, manv, tt);
+             ten,mk, quyen, manv, tt);
     }
 
     public void sua(String ten, String quyen, String manv, String tt) throws SQLException {
@@ -62,7 +90,7 @@ public class TaiKhoanDAO {
     }
 
     public void doiMatKhau(String ten, String mkMoi) throws SQLException {
-        chay("UPDATE taikhoan SET matkhau=? WHERE tendangnhap=?", MatKhau.bam(mkMoi), ten);
+        chay("UPDATE taikhoan SET matkhau=? WHERE tendangnhap=?", mkMoi, ten);
     }
 
     public void xoa(String ten) throws SQLException {
@@ -77,20 +105,32 @@ public class TaiKhoanDAO {
             ps.executeUpdate();
         }
     }
-    public String layThongTin(String ten) throws SQLException {
-        String sql = "SELECT t.quyen, n.hoten, n.email, n.sdt FROM taikhoan t "
-                   + "LEFT JOIN nhanvien n ON t.manv = n.manv WHERE t.tendangnhap = ?";
+    public Map<String, String> layThongTinChiTiet(String ten) throws SQLException {
+        String sql = "SELECT t.tendangnhap, t.quyen, t.trangthai, t.manv, "
+                   + "n.hoten, n.email, n.sdt, p.tenphong, c.tenchucvu "
+                   + "FROM taikhoan t "
+                   + "LEFT JOIN nhanvien n ON t.manv = n.manv "
+                   + "LEFT JOIN phongban p ON n.maphong = p.maphong "
+                   + "LEFT JOIN chucvu c ON n.machucvu = c.machucvu "
+                   + "WHERE t.tendangnhap = ?";
+        Map<String, String> map = new LinkedHashMap<>();
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, ten);
             try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) return "Không tìm thấy tài khoản";
-                return "<html>Tên đăng nhập: " + ten
-                     + "<br>Quyền: " + rs.getString("quyen")
-                     + "<br>Họ tên: " + Objects.toString(rs.getString("hoten"), "-")
-                     + "<br>Email: " + Objects.toString(rs.getString("email"), "-")
-                     + "<br>SĐT: " + Objects.toString(rs.getString("sdt"), "-") + "</html>";
+                if (rs.next()) {
+                    map.put("tendangnhap", rs.getString("tendangnhap"));
+                    map.put("quyen", rs.getString("quyen"));
+                    map.put("trangthai", rs.getString("trangthai"));
+                    map.put("manv", rs.getString("manv"));
+                    map.put("hoten", rs.getString("hoten"));
+                    map.put("tenphong", rs.getString("tenphong"));
+                    map.put("tenchucvu", rs.getString("tenchucvu"));
+                    map.put("sdt", rs.getString("sdt"));
+                    map.put("email", rs.getString("email"));
+                }
             }
-            }
+        }
+        return map;
     }
 }

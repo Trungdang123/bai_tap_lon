@@ -54,7 +54,6 @@
   <SubComponents>
     <Component class="javax.swing.JTextField" name="txtTaiKhoan">
       <Properties>
-        <Property name="text" type="java.lang.String" value="T&#xe0;i Kho&#x1ea3;n"/>
         <Property name="name" type="java.lang.String" value="" noResource="true"/>
       </Properties>
       <AccessibilityProperties>
@@ -82,9 +81,6 @@
       </Events>
     </Component>
     <Component class="javax.swing.JPasswordField" name="txtMatKhau">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="M&#x1ead;t Kh&#x1ea9;u"/>
-      </Properties>
       <Events>
         <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtMatKhauFocusGained"/>
         <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtMatKhauFocusLost"/>
