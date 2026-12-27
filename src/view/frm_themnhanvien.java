@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import model.nhanvien;
 import view.frmnhanvien;
+import util.UIHelper;
 /**
  *
  * @author LENOVO
@@ -24,6 +25,36 @@ public class frm_themnhanvien extends javax.swing.JFrame {
     public frm_themnhanvien(frmnhanvien parent) {
         this.parent = parent; 
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(java.awt.Color.WHITE);
+        jPanel1.setBackground(java.awt.Color.WHITE);
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        for (javax.swing.JLabel lbl : new javax.swing.JLabel[]{
+            jLabel2, jLabel3, jLabel4, jLabel5, jLabel6, jLabel7, jLabel8,
+            jLabel9, jLabel10, jLabel11, jLabel12, jLabel13, jLabel14
+        }) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.boTronText(8, txtmanv, txthoten, txtngaysinh, txtdiachi, txtsdt,
+                txtemail, txtcccd, txtngayvaolam, txtluongcoban);
+        UIHelper.placeholder(txtmanv, "VD: NV001");
+        UIHelper.placeholder(txthoten, "VD: Nguyễn Văn A");
+        UIHelper.placeholder(txtngaysinh, "yyyy-MM-dd (VD: 2000-05-15)");
+        UIHelper.placeholder(txtdiachi, "VD: Hà Nội");
+        UIHelper.placeholder(txtsdt, "VD: 0912345678");
+        UIHelper.placeholder(txtemail, "VD: example@company.com");
+        UIHelper.placeholder(txtcccd, "Nhập 12 số CCCD");
+        UIHelper.placeholder(txtngayvaolam, "yyyy-MM-dd (VD: 2025-01-10)");
+        UIHelper.placeholder(txtluongcoban, "VD: 10000000");
+        UIHelper.boTronO(8, cbogioitinh, cbochucvu, cbophongban, cbotrangthai);
+        UIHelper.nutChinh(btnluu);
+        UIHelper.nutVien(btnthoat, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnluu, btnthoat);
     }
 
     /**
@@ -233,6 +264,37 @@ public class frm_themnhanvien extends javax.swing.JFrame {
                     .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
+
+        txtmanv.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmanv.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtcccd.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtcccd.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtngayvaolam.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtngayvaolam.setPreferredSize(new java.awt.Dimension(269, 34));
+        txthoten.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txthoten.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtluongcoban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtluongcoban.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtngaysinh.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtngaysinh.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtsdt.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtsdt.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtdiachi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtdiachi.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtemail.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtemail.setPreferredSize(new java.awt.Dimension(269, 34));
+        btnthoat.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnthoat.setPreferredSize(new java.awt.Dimension(106, 38));
+        btnluu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnluu.setPreferredSize(new java.awt.Dimension(106, 38));
+        cbochucvu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cbochucvu.setPreferredSize(new java.awt.Dimension(269, 34));
+        cbogioitinh.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cbogioitinh.setPreferredSize(new java.awt.Dimension(269, 34));
+        cbotrangthai.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cbotrangthai.setPreferredSize(new java.awt.Dimension(269, 34));
+        cbophongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cbophongban.setPreferredSize(new java.awt.Dimension(269, 34));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

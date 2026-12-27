@@ -10,7 +10,9 @@ import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
 import javax.swing.table.*;           // DefaultTableModel
 import java.awt.*;                    // BorderLayout, Color...
 import java.awt.event.*; 
+import com.formdev.flatlaf.FlatLightLaf;
 import util.Session;
+import util.UIHelper;
 import view.ThongKePanel;
 import view.TuyenDungPanel;
 /**
@@ -26,6 +28,59 @@ public class frm_chinh extends javax.swing.JFrame {
      */
     public frm_chinh() {
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(UIHelper.MAU_NEN);
+        pnl_header.setBackground(Color.WHITE);
+        pnl_header.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UIHelper.MAU_VIEN));
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        jLabel1.setFont(new Font("Segoe UI", Font.BOLD, 28));
+
+        pnl_menu.setBackground(Color.WHITE);
+        pnl_menu.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, UIHelper.MAU_VIEN));
+        pnl_hienthi.setBackground(UIHelper.MAU_NEN);
+
+        for (JButton btn : cacNutMenu()) {
+            btn.setFont(UIHelper.FONT_DAM);
+            btn.setBackground(Color.WHITE);
+            btn.setForeground(UIHelper.MAU_CHU);
+            btn.setHorizontalAlignment(SwingConstants.LEFT);
+            btn.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 12));
+            btn.setFocusPainted(false);
+            btn.setOpaque(true);
+            btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        btnDangXuat.setFont(UIHelper.FONT_DAM);
+        btnDangXuat.setBackground(Color.WHITE);
+        btnDangXuat.setForeground(UIHelper.MAU_NGUY_HIEM);
+        btnDangXuat.setHorizontalAlignment(SwingConstants.LEFT);
+        btnDangXuat.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 12));
+        btnDangXuat.setFocusPainted(false);
+        btnDangXuat.setOpaque(true);
+        btnDangXuat.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        chonNutMenu(btntrangchu);
+    }
+
+    private JButton[] cacNutMenu() {
+        return new JButton[]{
+            btntrangchu, btnnhanvien, btnphongban, btnchucvu,
+            btntienluong, btnkhenthuong_kyluat, btntuyendung,
+            btnthongke, btnTaiKhoan, btnChamcong
+        };
+    }
+
+    private void chonNutMenu(JButton btnChon) {
+        for (JButton btn : cacNutMenu()) {
+            btn.setBackground(Color.WHITE);
+            btn.setForeground(UIHelper.MAU_CHU);
+        }
+        btnChon.setBackground(UIHelper.MAU_CHON_DONG);
+        btnChon.setForeground(UIHelper.MAU_CHINH);
     }
     
     private void hienthi(JPanel panel) {
@@ -39,6 +94,7 @@ public class frm_chinh extends javax.swing.JFrame {
     pnl_hienthi.repaint();
 }
     public static void main(String[] args) {
+        FlatLightLaf.setup();
         frm_chinh fc = new frm_chinh();
         fc.setVisible(true);
     }
@@ -71,7 +127,11 @@ public class frm_chinh extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1400, 800));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        pnl_header.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_header.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(226, 232, 240)));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Quản lý nhân sự");
 
@@ -86,6 +146,8 @@ public class frm_chinh extends javax.swing.JFrame {
             .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        pnl_menu.setBackground(new java.awt.Color(255, 255, 255));
+        pnl_menu.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 0, 1, new java.awt.Color(226, 232, 240)));
         pnl_menu.setPreferredSize(new java.awt.Dimension(300, 740));
 
         btntrangchu.setText("Trang chủ ");
@@ -127,6 +189,7 @@ public class frm_chinh extends javax.swing.JFrame {
         btnTaiKhoan.setBorder(null);
         btnTaiKhoan.addActionListener(this::btnTaiKhoanActionPerformed);
 
+        btnDangXuat.setForeground(new java.awt.Color(220, 38, 38));
         btnDangXuat.setText("Đăng xuất");
         btnDangXuat.setBorder(null);
         btnDangXuat.addActionListener(this::btnDangXuatActionPerformed);
@@ -176,6 +239,7 @@ public class frm_chinh extends javax.swing.JFrame {
                 .addComponent(btnDangXuat, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
+        pnl_hienthi.setBackground(new java.awt.Color(241, 245, 249));
         pnl_hienthi.setPreferredSize(new java.awt.Dimension(1100, 740));
 
         javax.swing.GroupLayout pnl_hienthiLayout = new javax.swing.GroupLayout(pnl_hienthi);
@@ -221,11 +285,13 @@ public class frm_chinh extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Quản lý tuyển dụng");
             return;
         }
+        chonNutMenu(btntuyendung);
         hienthi(new TuyenDungPanel());
     }//GEN-LAST:event_btntuyendungActionPerformed
 
     private void btnnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnnhanvienActionPerformed
         // TODO add your handling code here:
+        chonNutMenu(btnnhanvien);
         frmnhanvien fnv = new frmnhanvien();
         hienthi(fnv);
         
@@ -233,26 +299,31 @@ public class frm_chinh extends javax.swing.JFrame {
 
     private void btnphongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnphongbanActionPerformed
         // TODO add your handling code here:
+        chonNutMenu(btnphongban);
         frm_phongban fpb = new frm_phongban();
         hienthi(fpb);
     }//GEN-LAST:event_btnphongbanActionPerformed
 
     private void btnchucvuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnchucvuActionPerformed
         // TODO add your handling code here:
+        chonNutMenu(btnchucvu);
         frm_chucvu fcv = new frm_chucvu();
         hienthi(fcv);
     }//GEN-LAST:event_btnchucvuActionPerformed
     private void btntienluongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntienluongActionPerformed
+        chonNutMenu(btntienluong);
         frm_luong fl = new frm_luong();
         hienthi(fl);
     }//GEN-LAST:event_btntienluongActionPerformed
 
     private void btnkhenthuong_kyluatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnkhenthuong_kyluatActionPerformed
+        chonNutMenu(btnkhenthuong_kyluat);
         frm_khenthuongkiluat fk = new frm_khenthuongkiluat();
         hienthi(fk);
     }//GEN-LAST:event_btnkhenthuong_kyluatActionPerformed
 
     private void btnChamcongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChamcongActionPerformed
+       chonNutMenu(btnChamcong);
        frm_chamcong fc = new frm_chamcong();
        hienthi(fc);
     }//GEN-LAST:event_btnChamcongActionPerformed
@@ -264,6 +335,7 @@ public class frm_chinh extends javax.swing.JFrame {
     }//GEN-LAST:event_btnDangXuatActionPerformed
 
     private void btnTaiKhoanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTaiKhoanActionPerformed
+        chonNutMenu(btnTaiKhoan);
         pnl_hienthi.removeAll();
         pnl_hienthi.add(new TaiKhoanTongPanel());
         pnl_hienthi.revalidate();
@@ -275,6 +347,7 @@ public class frm_chinh extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Thống kê & Báo cáo");
             return;
         }
+        chonNutMenu(btnthongke);
         hienthi(new ThongKePanel());
     }//GEN-LAST:event_btnthongkeActionPerformed
 

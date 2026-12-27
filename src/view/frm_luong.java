@@ -4,6 +4,10 @@
  */
 package view;
 
+import java.awt.Color;
+import javax.swing.JLabel;
+import util.UIHelper;
+
 /**
  *
  * @author HOANG VAN TIEN DUNG
@@ -15,6 +19,29 @@ public class frm_luong extends javax.swing.JPanel {
      */
     public frm_luong() {
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setBackground(Color.WHITE);
+        jLabel12.setForeground(UIHelper.MAU_CHU);
+        for (JLabel lbl : new JLabel[]{
+            jLabel1, jLabel2, jLabel3, jLabel4, jLabel5,
+            jLabel6, jLabel7, jLabel8, jLabel9, jLabel10, jLabel11
+        }) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.boTronText(8, txtBangluong, txtManv, txtHoten, txtThang, txtNam,
+                txtSongaycong, txtLuongcoban, txtPhucap, txtThuong, txtKhautru, txtTongluong);
+        UIHelper.nutChinh(btnTinhluong);
+        UIHelper.nutChinh(btnThem);
+        UIHelper.nutVien(btnSua, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnTim, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnXoa, UIHelper.MAU_NGUY_HIEM);
+        UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnTinhluong, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
+        UIHelper.dinhDangBang(jScrollPane1, tblTongluong);
     }
 
     /**
@@ -58,6 +85,7 @@ public class frm_luong extends javax.swing.JPanel {
         tblTongluong = new javax.swing.JTable();
         jLabel12 = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(255, 255, 255));
         setMaximumSize(new java.awt.Dimension(1100, 740));
         setMinimumSize(new java.awt.Dimension(0, 0));
         setPreferredSize(new java.awt.Dimension(1100, 740));
@@ -114,10 +142,46 @@ public class frm_luong extends javax.swing.JPanel {
         jScrollPane1.setViewportView(tblTongluong);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(15, 23, 42));
         jLabel12.setText("Lương");
         jLabel12.setMaximumSize(new java.awt.Dimension(116, 32));
         jLabel12.setMinimumSize(new java.awt.Dimension(116, 32));
         jLabel12.setPreferredSize(new java.awt.Dimension(116, 32));
+
+        txtManv.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtManv.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtBangluong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtBangluong.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtHoten.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtHoten.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtThang.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtThang.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtNam.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtNam.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtSongaycong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtSongaycong.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtPhucap.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtPhucap.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtLuongcoban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtLuongcoban.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtKhautru.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtKhautru.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtThuong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtThuong.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtTongluong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtTongluong.setPreferredSize(new java.awt.Dimension(130, 34));
+        btnTinhluong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnTinhluong.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnThem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnThem.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnSua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnSua.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnXoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnXoa.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnLammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnLammoi.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnTim.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnTim.setPreferredSize(new java.awt.Dimension(180, 36));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -215,12 +279,12 @@ public class frm_luong extends javax.swing.JPanel {
                     .addComponent(txtTongluong, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnTinhluong)
-                    .addComponent(btnThem)
-                    .addComponent(btnSua)
-                    .addComponent(btnXoa)
-                    .addComponent(btnTim)
-                    .addComponent(btnLammoi))
+                    .addComponent(btnTinhluong, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))

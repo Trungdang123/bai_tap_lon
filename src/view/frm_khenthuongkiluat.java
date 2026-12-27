@@ -4,6 +4,10 @@
  */
 package view;
 
+import java.awt.Color;
+import javax.swing.JLabel;
+import util.UIHelper;
+
 /**
  *
  * @author HOANG VAN TIEN DUNG
@@ -15,6 +19,27 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
      */
     public frm_khenthuongkiluat() {
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setBackground(Color.WHITE);
+        jLabel9.setForeground(UIHelper.MAU_CHU);
+        for (JLabel lbl : new JLabel[]{
+            jLabel1, jLabel2, jLabel3, jLabel4, jLabel5, jLabel6, jLabel7, jLabel8
+        }) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.boTronText(8, txtMaqd, txtManv, txtHoten, txtLoai,
+                txtNgayquyetdinh, txtLido, txtHinhthuc, txtSotien);
+        UIHelper.nutChinh(btnThem);
+        UIHelper.nutVien(btnSua, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnTim, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnXoa, UIHelper.MAU_NGUY_HIEM);
+        UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
+        UIHelper.dinhDangBang(jScrollPane1, tblKhen);
     }
 
     /**
@@ -51,6 +76,7 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
         tblKhen = new javax.swing.JTable();
         jLabel9 = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1100, 740));
 
         jLabel1.setText("Mã quyết định");
@@ -93,10 +119,38 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
         jScrollPane1.setViewportView(tblKhen);
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(15, 23, 42));
         jLabel9.setText("Khen thưởng và Kỉ luật");
         jLabel9.setMaximumSize(new java.awt.Dimension(116, 32));
         jLabel9.setMinimumSize(new java.awt.Dimension(116, 32));
         jLabel9.setPreferredSize(new java.awt.Dimension(116, 32));
+
+        txtMaqd.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtMaqd.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtManv.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtManv.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtHoten.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtHoten.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtLoai.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtLoai.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtNgayquyetdinh.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtNgayquyetdinh.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtLido.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtLido.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtHinhthuc.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtHinhthuc.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtSotien.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtSotien.setPreferredSize(new java.awt.Dimension(130, 34));
+        btnThem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnThem.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnSua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnSua.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnXoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnXoa.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnTim.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnTim.setPreferredSize(new java.awt.Dimension(180, 36));
+        btnLammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnLammoi.setPreferredSize(new java.awt.Dimension(105, 36));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -168,10 +222,10 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtMaqd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtManv, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtHoten, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtLoai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtMaqd, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtManv, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHoten, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtLoai, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -180,17 +234,17 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
                     .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNgayquyetdinh, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtLido, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtHinhthuc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtSotien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNgayquyetdinh, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtLido, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHinhthuc, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSotien, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnThem)
-                    .addComponent(btnSua)
-                    .addComponent(btnXoa)
-                    .addComponent(btnTim)
-                    .addComponent(btnLammoi))
+                    .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(215, Short.MAX_VALUE))

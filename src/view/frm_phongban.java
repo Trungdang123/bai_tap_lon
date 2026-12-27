@@ -16,6 +16,7 @@ import java.awt.*;                    // BorderLayout, Color...
 import java.awt.event.*;
 import java.lang.classfile.ClassFile;
 import util.DBConnection;
+import util.UIHelper;
 /**
  *
  * @author LENOVO
@@ -27,7 +28,22 @@ public class frm_phongban extends javax.swing.JPanel {
      */
     public frm_phongban() {
         initComponents();
+        cauHinhGiaoDien();
         loadTable();
+    }
+
+    private void cauHinhGiaoDien() {
+        setBackground(UIHelper.MAU_NEN);
+        jPanel1.setBackground(Color.WHITE);
+        jPanel2.setBackground(Color.WHITE);
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        UIHelper.placeholder(jTextField1, "Tìm kiếm phòng ban...");
+        UIHelper.boTronText(8, jTextField1);
+        UIHelper.boTronO(8, jComboBox1);
+        UIHelper.nutChinh(btnthemphongban);
+        UIHelper.nutVien(tbntimkiem, UIHelper.MAU_CHINH);
+        UIHelper.boTronNut(8, btnthemphongban, tbntimkiem);
+        UIHelper.dinhDangBang(jScrollPane1, tblphongban);
     }
     
     public void loadTable (){
@@ -42,17 +58,6 @@ public class frm_phongban extends javax.swing.JPanel {
         }
     }
     
-    private void loadTable (){
-        // tao model ket noi bang
-        DefaultTableModel model = (DefaultTableModel) tblphongban.getModel();
-        //cho cac dong ve 0
-        model.setRowCount(0);
-        
-        String sql = "select  "
-                + "from phongban pb "
-                + "left join ";
-        
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -73,13 +78,20 @@ public class frm_phongban extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblphongban = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(241, 245, 249));
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Phòng ban");
 
         tbntimkiem.setText("Tìm kiếm");
         tbntimkiem.addActionListener(this::tbntimkiemActionPerformed);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnthemphongban.setText("Thêm phong ban");
         btnthemphongban.addActionListener(this::btnthemphongbanActionPerformed);
@@ -123,9 +135,9 @@ public class frm_phongban extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tbntimkiem)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tbntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -164,6 +176,14 @@ public class frm_phongban extends javax.swing.JPanel {
             tblphongban.getColumnModel().getColumn(4).setPreferredWidth(10);
             tblphongban.getColumnModel().getColumn(5).setPreferredWidth(10);
         }
+
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
+        tbntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tbntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
+        jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jComboBox1.setPreferredSize(new java.awt.Dimension(120, 34));
+        btnthemphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

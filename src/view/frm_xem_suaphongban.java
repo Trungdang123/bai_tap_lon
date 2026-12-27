@@ -8,6 +8,7 @@ import dao.PhongbanDAO;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import util.UIHelper;
 
 /**
  *
@@ -23,15 +24,26 @@ public class frm_xem_suaphongban extends javax.swing.JFrame {
     public frm_xem_suaphongban(frm_phongban parent) {
         this.parent = parent ;
         initComponents();
+        cauHinhGiaoDien();
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
     }
 
     public frm_xem_suaphongban(String maphong, String tenphong, frm_phongban parent) {
         this.parent = parent;
         initComponents();
+        cauHinhGiaoDien();
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         jLabel1.setText("Nhân viên - " + tenphong);
         loadNhanVien(maphong);
+    }
+
+    private void cauHinhGiaoDien() {
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(java.awt.Color.WHITE);
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        UIHelper.nutVien(btnthoat, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnthoat);
+        UIHelper.dinhDangBang(jScrollPane1, tblphongban);
     }
 
     private void loadNhanVien(String maphong) {
@@ -90,6 +102,9 @@ public class frm_xem_suaphongban extends javax.swing.JFrame {
 
         btnthoat.setText("Thoát");
         btnthoat.addActionListener(this::btnthoatActionPerformed);
+
+        btnthoat.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnthoat.setPreferredSize(new java.awt.Dimension(136, 38));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

@@ -60,27 +60,13 @@ public class ThongKePanel extends javax.swing.JPanel {
     }
 
     private void chonTab(JButton btnChon, String tenCard) {
-    JButton[] dsTab = {btnTabNhanSu, btnTabLuong, btnTabChamCong, btnTabKTKL};
-    Color mauXanh = new Color(37, 99, 235);     // #2563EB
-    Color mauXam = new Color(100, 116, 139);    // #64748B
+        JButton[] dsTab = {btnTabNhanSu, btnTabLuong, btnTabChamCong, btnTabKTKL};
+        UIHelper.chonTab(btnChon, dsTab);
 
-    // Reset tất cả nút về chữ xám, không gạch chân
-    for (JButton btn : dsTab) {
-        btn.setForeground(mauXam);
-        btn.setBorder(BorderFactory.createEmptyBorder(10, 5, 10, 5));
-    }
-
-    // Gạch chân xanh dương 2px dưới nút đang chọn
-    btnChon.setForeground(mauXanh);
-    btnChon.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createMatteBorder(0, 0, 2, 0, mauXanh),
-        BorderFactory.createEmptyBorder(10, 5, 8, 5)
-    ));
-
-    // Chuyển bảng tương ứng trong CardLayout
-    this.cardDangChon = tenCard;
-    CardLayout cl = (CardLayout) pnlNoiDungTab.getLayout();
-    cl.show(pnlNoiDungTab, tenCard);
+        // Chuyển bảng tương ứng trong CardLayout
+        this.cardDangChon = tenCard;
+        CardLayout cl = (CardLayout) pnlNoiDungTab.getLayout();
+        cl.show(pnlNoiDungTab, tenCard);
     }
     private void napBoLoc() {
         cboPhongBan.removeAllItems();

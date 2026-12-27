@@ -24,6 +24,8 @@ public class DangNhap extends javax.swing.JFrame {
         getRootPane().setDefaultButton(btnDangNhap);
         setLocationRelativeTo(null);
         UIHelper.nutChinh(btnDangNhap);
+        UIHelper.boTronNut(8, btnDangNhap);
+        UIHelper.boTronText(8, txtTaiKhoan, txtMatKhau);
         UIHelper.placeholder(txtTaiKhoan, "Tài khoản");
         UIHelper.placeholder(txtMatKhau, "Mật khẩu");
     }
@@ -120,7 +122,7 @@ try {
         JOptionPane.showMessageDialog(this, loi);
         return;
     }
-    new bai_tap_lon.frm_chinh().setVisible(true);
+    new frm_chinh().setVisible(true);
     dispose();
 } catch (SQLException e) {
     JOptionPane.showMessageDialog(this, "Lỗi CSDL: " + e.getMessage());

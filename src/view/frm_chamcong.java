@@ -4,6 +4,10 @@
  */
 package view;
 
+import java.awt.Color;
+import javax.swing.JLabel;
+import util.UIHelper;
+
 /**
  *
  * @author HOANG VAN TIEN DUNG
@@ -15,6 +19,24 @@ public class frm_chamcong extends javax.swing.JPanel {
      */
     public frm_chamcong() {
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setBackground(Color.WHITE);
+        jLabel12.setForeground(UIHelper.MAU_CHU);
+        for (JLabel lbl : new JLabel[]{jLabel2, jLabel3, jLabel4, jLabel5, jLabel6, jLabel7, jLabel8, jLabel9}) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.boTronText(8, txtMachamcong, txtManv, txtHoten, txtNgay, txtGiovao, txtGiora, txtTrangthai, txtGhichu);
+        UIHelper.nutChinh(btnThem);
+        UIHelper.nutVien(btnSua, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnTim, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnXoa, UIHelper.MAU_NGUY_HIEM);
+        UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
+        UIHelper.dinhDangBang(jScrollPane1, tblChamcong);
     }
 
     /**
@@ -51,12 +73,14 @@ public class frm_chamcong extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblChamcong = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(255, 255, 255));
         setMaximumSize(new java.awt.Dimension(1100, 740));
         setMinimumSize(new java.awt.Dimension(1100, 740));
 
         jLabel2.setText("Mã chấm công");
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(15, 23, 42));
         jLabel12.setText("Chấm công");
         jLabel12.setMaximumSize(new java.awt.Dimension(116, 32));
         jLabel12.setMinimumSize(new java.awt.Dimension(116, 32));
@@ -103,6 +127,33 @@ public class frm_chamcong extends javax.swing.JPanel {
             }
         ));
         jScrollPane1.setViewportView(tblChamcong);
+
+        txtManv.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtManv.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtMachamcong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtMachamcong.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtHoten.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtHoten.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtNgay.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtNgay.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtGiovao.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtGiovao.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtGiora.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtGiora.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtTrangthai.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtTrangthai.setPreferredSize(new java.awt.Dimension(130, 34));
+        txtGhichu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtGhichu.setPreferredSize(new java.awt.Dimension(130, 34));
+        btnThem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnThem.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnSua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnSua.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnXoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnXoa.setPreferredSize(new java.awt.Dimension(105, 36));
+        btnTim.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnTim.setPreferredSize(new java.awt.Dimension(180, 36));
+        btnLammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnLammoi.setPreferredSize(new java.awt.Dimension(105, 36));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -183,11 +234,11 @@ public class frm_chamcong extends javax.swing.JPanel {
                     .addComponent(txtGhichu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnThem)
-                    .addComponent(btnSua)
-                    .addComponent(btnXoa)
-                    .addComponent(btnTim)
-                    .addComponent(btnLammoi))
+                    .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 461, Short.MAX_VALUE)
                 .addContainerGap())

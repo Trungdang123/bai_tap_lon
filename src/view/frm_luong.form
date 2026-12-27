@@ -1,88 +1,88 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <Properties>
     <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-      <Dimension value="[1100, 740]"/>
+      <Dimension value="[1100, 740]" />
     </Property>
     <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-      <Dimension value="[0, 0]"/>
+      <Dimension value="[0, 0]" />
     </Property>
     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-      <Dimension value="[1100, 740]"/>
+      <Dimension value="[1100, 740]" />
     </Property>
-  </Properties>
+  <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb" /></Property></Properties>
   <AuxValues>
-    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
-    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
-    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
-    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
   </AuxValues>
 
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="jScrollPane1" alignment="0" min="-2" pref="1081" max="-2" attributes="0"/>
+          <Component id="jScrollPane1" alignment="0" min="-2" pref="1081" max="-2" attributes="0" />
           <Group type="102" attributes="0">
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0" />
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabel12" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabel12" alignment="0" min="-2" max="-2" attributes="0" />
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jLabel2" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="txtNam" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                          <Component id="jLabel6" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="txtThuong" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                          <Component id="jLabel11" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="txtBangluong" min="-2" pref="119" max="-2" attributes="0"/>
+                          <Component id="jLabel2" alignment="0" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="txtNam" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                          <Component id="jLabel6" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="txtThuong" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                          <Component id="jLabel11" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="txtBangluong" min="-2" pref="119" max="-2" attributes="0" />
                       </Group>
-                      <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="57" max="-2" attributes="0" />
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="txtManv" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                          <Component id="jLabel1" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="jLabel5" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="txtLuongcoban" min="-2" pref="119" max="-2" attributes="0"/>
-                          <Component id="txtKhautru" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                          <Component id="jLabel9" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
+                          <Component id="txtManv" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                          <Component id="jLabel1" alignment="0" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="jLabel5" alignment="0" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="txtLuongcoban" min="-2" pref="119" max="-2" attributes="0" />
+                          <Component id="txtKhautru" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                          <Component id="jLabel9" alignment="0" min="-2" pref="102" max="-2" attributes="0" />
                       </Group>
-                      <EmptySpace min="-2" pref="79" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="79" max="-2" attributes="0" />
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel4" alignment="0" min="-2" pref="102" max="-2" attributes="0"/>
-                                  <Component id="txtHoten" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                                  <Component id="txtSongaycong" alignment="0" min="-2" pref="119" max="-2" attributes="0"/>
-                                  <Component id="jLabel8" min="-2" pref="102" max="-2" attributes="0"/>
+                                  <Component id="jLabel4" alignment="0" min="-2" pref="102" max="-2" attributes="0" />
+                                  <Component id="txtHoten" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                                  <Component id="txtSongaycong" alignment="0" min="-2" pref="119" max="-2" attributes="0" />
+                                  <Component id="jLabel8" min="-2" pref="102" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="80" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="80" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel7" min="-2" pref="102" max="-2" attributes="0"/>
-                                  <Component id="txtPhucap" min="-2" pref="119" max="-2" attributes="0"/>
-                                  <Component id="jLabel3" min="-2" pref="102" max="-2" attributes="0"/>
-                                  <Component id="txtThang" min="-2" pref="119" max="-2" attributes="0"/>
+                                  <Component id="jLabel7" min="-2" pref="102" max="-2" attributes="0" />
+                                  <Component id="txtPhucap" min="-2" pref="119" max="-2" attributes="0" />
+                                  <Component id="jLabel3" min="-2" pref="102" max="-2" attributes="0" />
+                                  <Component id="txtThang" min="-2" pref="119" max="-2" attributes="0" />
                               </Group>
                           </Group>
-                          <Component id="jLabel10" min="-2" pref="102" max="-2" attributes="0"/>
-                          <Component id="txtTongluong" min="-2" pref="119" max="-2" attributes="0"/>
+                          <Component id="jLabel10" min="-2" pref="102" max="-2" attributes="0" />
+                          <Component id="txtTongluong" min="-2" pref="119" max="-2" attributes="0" />
                       </Group>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <Component id="btnTinhluong" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnThem" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnSua" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnXoa" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnTim" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="btnLammoi" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnTinhluong" min="-2" max="-2" attributes="0" />
+                      <EmptySpace type="separate" max="-2" attributes="0" />
+                      <Component id="btnThem" min="-2" max="-2" attributes="0" />
+                      <EmptySpace type="separate" max="-2" attributes="0" />
+                      <Component id="btnSua" min="-2" max="-2" attributes="0" />
+                      <EmptySpace type="separate" max="-2" attributes="0" />
+                      <Component id="btnXoa" min="-2" max="-2" attributes="0" />
+                      <EmptySpace type="separate" max="-2" attributes="0" />
+                      <Component id="btnTim" min="-2" max="-2" attributes="0" />
+                      <EmptySpace type="separate" max="-2" attributes="0" />
+                      <Component id="btnLammoi" min="-2" max="-2" attributes="0" />
                   </Group>
               </Group>
           </Group>
@@ -91,62 +91,62 @@
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
-              <EmptySpace max="-2" attributes="0"/>
-              <Component id="jLabel12" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0" />
+              <Component id="jLabel12" min="-2" max="-2" attributes="0" />
+              <EmptySpace type="separate" max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="jLabel1" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="jLabel3" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="jLabel4" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="jLabel2" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                  <Component id="jLabel1" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                  <Component id="jLabel3" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                  <Component id="jLabel4" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                  <Component id="jLabel2" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="txtManv" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtHoten" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtThang" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtBangluong" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                  <Component id="txtManv" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtHoten" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtThang" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtBangluong" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
               </Group>
-              <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="28" max="-2" attributes="0" />
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jLabel6" alignment="1" min="-2" pref="29" max="-2" attributes="0"/>
+                  <Component id="jLabel6" alignment="1" min="-2" pref="29" max="-2" attributes="0" />
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jLabel5" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                      <Component id="jLabel7" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                      <Component id="jLabel8" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                      <Component id="jLabel5" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                      <Component id="jLabel7" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                      <Component id="jLabel8" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
                   </Group>
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="txtNam" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtSongaycong" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtPhucap" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtLuongcoban" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                  <Component id="txtNam" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtSongaycong" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtPhucap" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtLuongcoban" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
               </Group>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="jLabel9" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="jLabel10" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="jLabel11" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                  <Component id="jLabel9" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                  <Component id="jLabel10" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
+                  <Component id="jLabel11" alignment="3" min="-2" pref="32" max="-2" attributes="0" />
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="txtKhautru" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtThuong" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
-                  <Component id="txtTongluong" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                  <Component id="txtKhautru" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtThuong" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
+                  <Component id="txtTongluong" alignment="3" min="-2" pref="34" max="-2" attributes="0" />
               </Group>
-              <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="31" max="-2" attributes="0" />
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="btnTinhluong" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnThem" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnSua" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnXoa" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnTim" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnLammoi" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnTinhluong" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
+                  <Component id="btnThem" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
+                  <Component id="btnSua" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
+                  <Component id="btnXoa" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
+                  <Component id="btnTim" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
+                  <Component id="btnLammoi" alignment="3" min="-2" max="-2" attributes="0" pref="36" />
               </Group>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="jScrollPane1" min="-2" pref="284" max="-2" attributes="0"/>
-              <EmptySpace max="32767" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0" />
+              <Component id="jScrollPane1" min="-2" pref="284" max="-2" attributes="0" />
+              <EmptySpace max="32767" attributes="0" />
           </Group>
       </Group>
     </DimensionLayout>
@@ -154,205 +154,205 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="jLabel1">
       <Properties>
-        <Property name="text" type="java.lang.String" value="M&#xe3; nh&#xe2;n vi&#xea;n"/>
+        <Property name="text" type="java.lang.String" value="Mã nhân viên" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtManv">
+    <Component class="javax.swing.JTextField" name="txtManv"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel2">
       <Properties>
-        <Property name="text" type="java.lang.String" value="M&#xe3; b&#x1ea3;ng L&#x1b0;&#x1a1;ng"/>
+        <Property name="text" type="java.lang.String" value="Mã bảng Lương" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtBangluong">
+    <Component class="javax.swing.JTextField" name="txtBangluong"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtHoten">
+    <Component class="javax.swing.JTextField" name="txtHoten"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtHotenActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtHotenActionPerformed" />
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel3">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Th&#xe1;ng"/>
+        <Property name="text" type="java.lang.String" value="Tháng" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel4">
       <Properties>
-        <Property name="text" type="java.lang.String" value="H&#x1ecd; t&#xea;n"/>
+        <Property name="text" type="java.lang.String" value="Họ tên" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtThang">
+    <Component class="javax.swing.JTextField" name="txtThang"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel5">
       <Properties>
-        <Property name="text" type="java.lang.String" value="L&#x1b0;&#x1a1;ng c&#x1a1; b&#x1ea3;n "/>
+        <Property name="text" type="java.lang.String" value="Lương cơ bản " />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtNam">
+    <Component class="javax.swing.JTextField" name="txtNam"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtSongaycong">
+    <Component class="javax.swing.JTextField" name="txtSongaycong"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel6">
       <Properties>
-        <Property name="text" type="java.lang.String" value="N&#x103;m"/>
+        <Property name="text" type="java.lang.String" value="Năm" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel7">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Ph&#x1ee5; c&#x1ea5;p"/>
+        <Property name="text" type="java.lang.String" value="Phụ cấp" />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtPhucap">
+    <Component class="javax.swing.JTextField" name="txtPhucap"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtLuongcoban">
+    <Component class="javax.swing.JTextField" name="txtLuongcoban"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel8">
       <Properties>
-        <Property name="text" type="java.lang.String" value="S&#x1ed1; ng&#xe0;y c&#xf4;ng"/>
+        <Property name="text" type="java.lang.String" value="Số ngày công" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel9">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Kh&#x1ea5;u tr&#x1eeb; "/>
+        <Property name="text" type="java.lang.String" value="Khấu trừ " />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtKhautru">
+    <Component class="javax.swing.JTextField" name="txtKhautru"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtThuong">
+    <Component class="javax.swing.JTextField" name="txtThuong"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel10">
       <Properties>
-        <Property name="text" type="java.lang.String" value="T&#x1ed5;ng l&#x1b0;&#x1a1;ng"/>
+        <Property name="text" type="java.lang.String" value="Tổng lương" />
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel11">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Th&#x1b0;&#x1edf;ng "/>
+        <Property name="text" type="java.lang.String" value="Thưởng " />
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtTongluong">
+    <Component class="javax.swing.JTextField" name="txtTongluong"><Properties><Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[130, 34]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnTinhluong">
       <Properties>
-        <Property name="text" type="java.lang.String" value="T&#xed;nh l&#x1b0;&#x1a1;ng"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Tính lương" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[105, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTinhluongActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTinhluongActionPerformed" />
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnThem">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Th&#xea;m"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Thêm" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[105, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnSua">
       <Properties>
-        <Property name="text" type="java.lang.String" value="S&#x1eed;a"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Sửa" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[105, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnXoa">
       <Properties>
-        <Property name="text" type="java.lang.String" value="X&#xf3;a"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Xóa" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[105, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnLammoi">
       <Properties>
-        <Property name="text" type="java.lang.String" value="L&#xe0;m m&#x1edb;i"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Làm mới" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[105, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnTim">
       <Properties>
-        <Property name="text" type="java.lang.String" value="T&#xec;m theo m&#xe3; nh&#xe2;n vi&#xea;n"/>
-      </Properties>
+        <Property name="text" type="java.lang.String" value="Tìm theo mã nhân viên" />
+      <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor"><Dimension value="[180, 36]" /></Property><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="13" style="0" /></Property></Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTimActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTimActionPerformed" />
       </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>
-        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
       </AuxValues>
 
-      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
       <SubComponents>
         <Component class="javax.swing.JTable" name="tblTongluong">
           <Properties>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="11" rowCount="4">
-                <Column editable="true" title="M&#xe3; b&#x1ea3;ng l&#x1b0;&#x1a1;ng" type="java.lang.Object"/>
-                <Column editable="true" title="M&#xe3; nh&#xe2;n vi&#xea;n" type="java.lang.Object"/>
-                <Column editable="true" title="H&#x1ecd; t&#xea;n" type="java.lang.Object"/>
-                <Column editable="true" title="Th&#xe1;ng" type="java.lang.Object"/>
-                <Column editable="true" title="N&#x103;m" type="java.lang.Object"/>
-                <Column editable="true" title="L&#x1b0;&#x1a1;ng c&#x1a1; b&#x1ea3;n" type="java.lang.Object"/>
-                <Column editable="true" title="S&#x1ed1; ng&#xe0;y c&#xf4;ng" type="java.lang.Object"/>
-                <Column editable="true" title="Ph&#x1ee5; c&#x1ea5;p" type="java.lang.Object"/>
-                <Column editable="true" title="Th&#x1b0;&#x1edf;ng" type="java.lang.Object"/>
-                <Column editable="true" title="Kh&#x1ea5;u tr&#x1eeb; " type="java.lang.Object"/>
-                <Column editable="true" title="T&#x1ed5;ng l&#x1b0;&#x1a1;ng" type="java.lang.Object"/>
+                <Column editable="true" title="Mã bảng lương" type="java.lang.Object" />
+                <Column editable="true" title="Mã nhân viên" type="java.lang.Object" />
+                <Column editable="true" title="Họ tên" type="java.lang.Object" />
+                <Column editable="true" title="Tháng" type="java.lang.Object" />
+                <Column editable="true" title="Năm" type="java.lang.Object" />
+                <Column editable="true" title="Lương cơ bản" type="java.lang.Object" />
+                <Column editable="true" title="Số ngày công" type="java.lang.Object" />
+                <Column editable="true" title="Phụ cấp" type="java.lang.Object" />
+                <Column editable="true" title="Thưởng" type="java.lang.Object" />
+                <Column editable="true" title="Khấu trừ " type="java.lang.Object" />
+                <Column editable="true" title="Tổng lương" type="java.lang.Object" />
               </Table>
             </Property>
             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
               <TableColumnModel selectionModel="0">
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
                 <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                  <Title/>
-                  <Editor/>
-                  <Renderer/>
+                  <Title />
+                  <Editor />
+                  <Renderer />
                 </Column>
               </TableColumnModel>
             </Property>
             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
-              <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
+              <TableHeader reorderingAllowed="true" resizingAllowed="true" />
             </Property>
           </Properties>
         </Component>
@@ -361,19 +361,19 @@
     <Component class="javax.swing.JLabel" name="jLabel12">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Segoe UI" size="24" style="1"/>
+          <Font name="Segoe UI" size="24" style="1" />
         </Property>
-        <Property name="text" type="java.lang.String" value="L&#x1b0;&#x1a1;ng"/>
+        <Property name="text" type="java.lang.String" value="Lương" />
         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[116, 32]"/>
+          <Dimension value="[116, 32]" />
         </Property>
         <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[116, 32]"/>
+          <Dimension value="[116, 32]" />
         </Property>
         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-          <Dimension value="[116, 32]"/>
+          <Dimension value="[116, 32]" />
         </Property>
-      </Properties>
+      <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="2a" green="17" red="0f" type="rgb" /></Property></Properties>
     </Component>
   </SubComponents>
 </Form>

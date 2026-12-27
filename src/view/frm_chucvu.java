@@ -14,6 +14,7 @@ import model.chucvu;
  */
 import java.sql.SQLException;
 import javax.swing.*;
+import util.UIHelper;
 
 
 public class frm_chucvu extends javax.swing.JPanel {
@@ -23,7 +24,28 @@ public class frm_chucvu extends javax.swing.JPanel {
      */
     public frm_chucvu() {
         initComponents();
+        cauHinhGiaoDien();
         loadtTable();
+    }
+
+    private void cauHinhGiaoDien() {
+        setBackground(UIHelper.MAU_NEN);
+        jPanel1.setBackground(java.awt.Color.WHITE);
+        jPanel2.setBackground(java.awt.Color.WHITE);
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        for (JLabel lbl : new JLabel[]{jLabel2, jLabel3, jLabel4, jLabel5}) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.placeholder(jTextField1, "Tìm kiếm chức vụ...");
+        UIHelper.boTronText(8, jTextField1, txtmaphongban, txtmaphongban1, txtmatruongphong, txtmatruongphong1);
+        UIHelper.nutChinh(btnluu);
+        UIHelper.nutVien(btnsua, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btntimkiem, UIHelper.MAU_CHINH);
+        UIHelper.nutVien(btnxoa, UIHelper.MAU_NGUY_HIEM);
+        UIHelper.nutVien(btnlammoi, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnluu, btnsua, btntimkiem, btnxoa, btnlammoi);
+        UIHelper.dinhDangBang(jScrollPane1, tblChucvu);
     }
     
     public void loadtTable() {
@@ -77,11 +99,18 @@ public class frm_chucvu extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblChucvu = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(241, 245, 249));
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Chức vụ");
 
         btntimkiem.setText("Tìm kiếm");
         btntimkiem.addActionListener(this::btntimkiemActionPerformed);
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setText("Mã chức vụ");
 
@@ -188,8 +217,8 @@ public class frm_chucvu extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btntimkiem))
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(49, 49, 49))
@@ -226,6 +255,27 @@ public class frm_chucvu extends javax.swing.JPanel {
             tblChucvu.getColumnModel().getColumn(2).setPreferredWidth(100);
             tblChucvu.getColumnModel().getColumn(3).setPreferredWidth(250);
         }
+
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
+        btntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
+        txtmaphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmaphongban.setPreferredSize(new java.awt.Dimension(120, 34));
+        txtmatruongphong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmatruongphong.setPreferredSize(new java.awt.Dimension(120, 34));
+        txtmaphongban1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmaphongban1.setPreferredSize(new java.awt.Dimension(120, 34));
+        txtmatruongphong1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmatruongphong1.setPreferredSize(new java.awt.Dimension(120, 34));
+        btnluu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnluu.setPreferredSize(new java.awt.Dimension(106, 36));
+        btnsua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnsua.setPreferredSize(new java.awt.Dimension(106, 36));
+        btnxoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnxoa.setPreferredSize(new java.awt.Dimension(106, 36));
+        btnlammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnlammoi.setPreferredSize(new java.awt.Dimension(106, 36));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

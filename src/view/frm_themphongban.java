@@ -9,6 +9,7 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import model.phongban;
 import view.frm_phongban;
+import util.UIHelper;
 /**
  *
  * @author LENOVO
@@ -23,6 +24,27 @@ public class frm_themphongban extends javax.swing.JFrame {
     public frm_themphongban(frm_phongban parent) {
         this.parent = parent;
         initComponents();
+        cauHinhGiaoDien();
+    }
+
+    private void cauHinhGiaoDien() {
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(java.awt.Color.WHITE);
+        jPanel1.setBackground(java.awt.Color.WHITE);
+        jLabel1.setForeground(UIHelper.MAU_CHU);
+        for (javax.swing.JLabel lbl : new javax.swing.JLabel[]{jLabel2, jLabel3, jLabel4, jLabel5, jLabel8}) {
+            lbl.setFont(UIHelper.FONT_DAM);
+            lbl.setForeground(UIHelper.MAU_CHU);
+        }
+        UIHelper.boTronText(8, txtmaphongban, txtphongban, txtmatruongphong, txttruongphong, txtmota);
+        UIHelper.placeholder(txtmaphongban, "VD: PB001");
+        UIHelper.placeholder(txtphongban, "VD: Phòng Nhân sự");
+        UIHelper.placeholder(txtmatruongphong, "VD: NV001");
+        UIHelper.placeholder(txttruongphong, "VD: Nguyễn Văn A");
+        UIHelper.placeholder(txtmota, "Nhập mô tả ngắn về phòng ban");
+        UIHelper.nutChinh(btnluu);
+        UIHelper.nutVien(btnthoat, UIHelper.MAU_CHU_PHU);
+        UIHelper.boTronNut(8, btnluu, btnthoat);
     }
 
     /**
@@ -49,7 +71,7 @@ public class frm_themphongban extends javax.swing.JFrame {
         btnthoat = new javax.swing.JButton();
         btnluu = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Phòng ban");
@@ -130,6 +152,21 @@ public class frm_themphongban extends javax.swing.JFrame {
                     .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
+
+        txtmaphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmaphongban.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtmatruongphong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmatruongphong.setPreferredSize(new java.awt.Dimension(269, 34));
+        txttruongphong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txttruongphong.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtphongban.setPreferredSize(new java.awt.Dimension(269, 34));
+        txtmota.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmota.setPreferredSize(new java.awt.Dimension(269, 34));
+        btnthoat.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnthoat.setPreferredSize(new java.awt.Dimension(106, 38));
+        btnluu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnluu.setPreferredSize(new java.awt.Dimension(106, 38));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
