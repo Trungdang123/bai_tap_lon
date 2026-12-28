@@ -39,7 +39,7 @@ public class frm_phongban extends javax.swing.JPanel {
         jLabel1.setForeground(UIHelper.MAU_CHU);
         UIHelper.placeholder(jTextField1, "Tìm kiếm phòng ban...");
         UIHelper.boTronText(8, jTextField1);
-        UIHelper.boTronO(8, jComboBox1);
+        UIHelper.boTronO(8, cboTimkiemPhongban);
         UIHelper.nutChinh(btnthemphongban);
         UIHelper.nutVien(tbntimkiem, UIHelper.MAU_CHINH);
         UIHelper.boTronNut(8, btnthemphongban, tbntimkiem);
@@ -72,7 +72,7 @@ public class frm_phongban extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         tbntimkiem = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cboTimkiemPhongban = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         btnthemphongban = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -83,17 +83,25 @@ public class frm_phongban extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Phòng ban");
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
+
+        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         tbntimkiem.setText("Tìm kiếm");
+        tbntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
+        tbntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         tbntimkiem.addActionListener(this::tbntimkiemActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
+        cboTimkiemPhongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cboTimkiemPhongban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
+        cboTimkiemPhongban.setPreferredSize(new java.awt.Dimension(120, 34));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnthemphongban.setText("Thêm phong ban");
+        btnthemphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnthemphongban.addActionListener(this::btnthemphongbanActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -126,7 +134,7 @@ public class frm_phongban extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(tbntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cboTimkiemPhongban, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -137,7 +145,7 @@ public class frm_phongban extends javax.swing.JPanel {
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(tbntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cboTimkiemPhongban, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -176,14 +184,6 @@ public class frm_phongban extends javax.swing.JPanel {
             tblphongban.getColumnModel().getColumn(4).setPreferredWidth(10);
             tblphongban.getColumnModel().getColumn(5).setPreferredWidth(10);
         }
-
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
-        tbntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        tbntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
-        jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jComboBox1.setPreferredSize(new java.awt.Dimension(120, 34));
-        btnthemphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -253,7 +253,7 @@ public class frm_phongban extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnthemphongban;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> cboTimkiemPhongban;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

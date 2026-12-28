@@ -25,7 +25,7 @@ public class frm_chucvu extends javax.swing.JPanel {
     public frm_chucvu() {
         initComponents();
         cauHinhGiaoDien();
-        loadtTable();
+        loadTable();
     }
 
     private void cauHinhGiaoDien() {
@@ -37,8 +37,8 @@ public class frm_chucvu extends javax.swing.JPanel {
             lbl.setFont(UIHelper.FONT_DAM);
             lbl.setForeground(UIHelper.MAU_CHU);
         }
-        UIHelper.placeholder(jTextField1, "Tìm kiếm chức vụ...");
-        UIHelper.boTronText(8, jTextField1, txtmaphongban, txtmaphongban1, txtmatruongphong, txtmatruongphong1);
+        UIHelper.placeholder(txttimkiem, "Tìm kiếm chức vụ...");
+        UIHelper.boTronText(8, txttimkiem, txtmaphongban, txttenchucvu, txtphucap, txtmota);
         UIHelper.nutChinh(btnluu);
         UIHelper.nutVien(btnsua, UIHelper.MAU_CHINH);
         UIHelper.nutVien(btntimkiem, UIHelper.MAU_CHINH);
@@ -48,7 +48,7 @@ public class frm_chucvu extends javax.swing.JPanel {
         UIHelper.dinhDangBang(jScrollPane1, tblChucvu);
     }
     
-    public void loadtTable() {
+    public void loadTable() {
         DefaultTableModel model = (DefaultTableModel) tblChucvu.getModel();
         model.setRowCount(0);
         
@@ -61,13 +61,13 @@ public class frm_chucvu extends javax.swing.JPanel {
 
     private void lamMoi() {
         txtmaphongban.setText("");
-        txtmaphongban1.setText("");
-        txtmatruongphong.setText("");
-        txtmatruongphong1.setText("");
-        jTextField1.setText("");
+        txttenchucvu.setText("");
+        txtphucap.setText("");
+        txtmota.setText("");
+        txttimkiem.setText("");
         txtmaphongban.setEditable(true);
         tblChucvu.clearSelection();
-        loadtTable();
+        loadTable();
     }
 
     /**
@@ -81,17 +81,17 @@ public class frm_chucvu extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txttimkiem = new javax.swing.JTextField();
         btntimkiem = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         txtmaphongban = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        txtmatruongphong = new javax.swing.JTextField();
+        txtphucap = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        txtmaphongban1 = new javax.swing.JTextField();
+        txttenchucvu = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        txtmatruongphong1 = new javax.swing.JTextField();
+        txtmota = new javax.swing.JTextField();
         btnluu = new javax.swing.JButton();
         btnsua = new javax.swing.JButton();
         btnxoa = new javax.swing.JButton();
@@ -107,29 +107,54 @@ public class frm_chucvu extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Chức vụ");
 
+        txttimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txttimkiem.setPreferredSize(new java.awt.Dimension(120, 34));
+
+        btntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btntimkiem.setText("Tìm kiếm");
+        btntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
         btntimkiem.addActionListener(this::btntimkiemActionPerformed);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setText("Mã chức vụ");
 
+        txtmaphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmaphongban.setPreferredSize(new java.awt.Dimension(120, 34));
+
         jLabel3.setText("Phụ cấp chức vụ");
+
+        txtphucap.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtphucap.setPreferredSize(new java.awt.Dimension(120, 34));
 
         jLabel4.setText("Tên chức vụ");
 
+        txttenchucvu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txttenchucvu.setPreferredSize(new java.awt.Dimension(120, 34));
+
         jLabel5.setText("Mô tả");
 
+        txtmota.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtmota.setPreferredSize(new java.awt.Dimension(120, 34));
+
+        btnluu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnluu.setText("Thêm");
+        btnluu.setPreferredSize(new java.awt.Dimension(106, 36));
         btnluu.addActionListener(this::btnluuActionPerformed);
 
+        btnsua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnsua.setText("Sửa");
+        btnsua.setPreferredSize(new java.awt.Dimension(106, 36));
         btnsua.addActionListener(this::btnsuaActionPerformed);
 
+        btnxoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnxoa.setText("Xóa");
+        btnxoa.setPreferredSize(new java.awt.Dimension(106, 36));
         btnxoa.addActionListener(this::btnxoaActionPerformed);
 
+        btnlammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnlammoi.setText("Làm mới");
+        btnlammoi.setPreferredSize(new java.awt.Dimension(106, 36));
         btnlammoi.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblChucvuMouseClicked(evt);
@@ -151,20 +176,20 @@ public class frm_chucvu extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtmaphongban1, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(txttenchucvu, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 164, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtmatruongphong, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtphucap, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtmatruongphong1, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtmota, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(btnsua, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -179,21 +204,21 @@ public class frm_chucvu extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtmaphongban, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtmaphongban, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtmatruongphong, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtphucap, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtmaphongban1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txttenchucvu, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtmatruongphong1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtmota, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(27, 27, 27)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnsua, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnxoa, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnlammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnluu, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnsua, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnxoa, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnlammoi, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(17, Short.MAX_VALUE))
         );
 
@@ -207,7 +232,7 @@ public class frm_chucvu extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txttimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(70, 70, 70))
@@ -217,7 +242,7 @@ public class frm_chucvu extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txttimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btntimkiem, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -256,27 +281,6 @@ public class frm_chucvu extends javax.swing.JPanel {
             tblChucvu.getColumnModel().getColumn(3).setPreferredWidth(250);
         }
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
-        btntimkiem.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btntimkiem.setPreferredSize(new java.awt.Dimension(100, 34));
-        txtmaphongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtmaphongban.setPreferredSize(new java.awt.Dimension(120, 34));
-        txtmatruongphong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtmatruongphong.setPreferredSize(new java.awt.Dimension(120, 34));
-        txtmaphongban1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtmaphongban1.setPreferredSize(new java.awt.Dimension(120, 34));
-        txtmatruongphong1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtmatruongphong1.setPreferredSize(new java.awt.Dimension(120, 34));
-        btnluu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btnluu.setPreferredSize(new java.awt.Dimension(106, 36));
-        btnsua.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btnsua.setPreferredSize(new java.awt.Dimension(106, 36));
-        btnxoa.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btnxoa.setPreferredSize(new java.awt.Dimension(106, 36));
-        btnlammoi.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btnlammoi.setPreferredSize(new java.awt.Dimension(106, 36));
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -297,7 +301,7 @@ public class frm_chucvu extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btntimkiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntimkiemActionPerformed
-        String tukhoa = jTextField1.getText().trim();
+        String tukhoa = txttimkiem.getText().trim();
         DefaultTableModel model = (DefaultTableModel) tblChucvu.getModel();
         model.setRowCount(0);
         try {
@@ -310,9 +314,9 @@ public class frm_chucvu extends javax.swing.JPanel {
     private void btnluuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnluuActionPerformed
         chucvu cv = new chucvu();
         cv.machucvu = txtmaphongban.getText().trim();
-        cv.tenchucvu = txtmaphongban1.getText().trim();
-        cv.phucapchucvu = txtmatruongphong.getText().trim();
-        cv.mota = txtmatruongphong1.getText().trim();
+        cv.tenchucvu = txttenchucvu.getText().trim();
+        cv.phucapchucvu = txtphucap.getText().trim();
+        cv.mota = txtmota.getText().trim();
 
         if (cv.machucvu.isEmpty() || cv.tenchucvu.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Vui lòng nhập Mã chức vụ và Tên chức vụ!");
@@ -330,9 +334,9 @@ public class frm_chucvu extends javax.swing.JPanel {
     private void btnsuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsuaActionPerformed
         chucvu cv = new chucvu();
         cv.machucvu = txtmaphongban.getText().trim();
-        cv.tenchucvu = txtmaphongban1.getText().trim();
-        cv.phucapchucvu = txtmatruongphong.getText().trim();
-        cv.mota = txtmatruongphong1.getText().trim();
+        cv.tenchucvu = txttenchucvu.getText().trim();
+        cv.phucapchucvu = txtphucap.getText().trim();
+        cv.mota = txtmota.getText().trim();
 
         if (cv.machucvu.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Vui lòng chọn chức vụ cần sửa!");
@@ -374,10 +378,10 @@ public class frm_chucvu extends javax.swing.JPanel {
     private void tblChucvuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblChucvuMouseClicked
         int row = tblChucvu.getSelectedRow();
         if (row >= 0) {
-            txtmaphongban.setText(String.valueOf(tblChucvu.getValueAt(row, 0)));
-            txtmaphongban1.setText(tblChucvu.getValueAt(row, 1) == null ? "" : tblChucvu.getValueAt(row, 1).toString());
-            txtmatruongphong.setText(tblChucvu.getValueAt(row, 2) == null ? "" : tblChucvu.getValueAt(row, 2).toString());
-            txtmatruongphong1.setText(tblChucvu.getValueAt(row, 3) == null ? "" : tblChucvu.getValueAt(row, 3).toString());
+            txtmaphongban.setText(tblChucvu.getValueAt(row, 0) + "");
+            txttenchucvu.setText(tblChucvu.getValueAt(row, 1) + "");
+            txtphucap.setText(tblChucvu.getValueAt(row, 2) + "");
+            txtmota.setText(tblChucvu.getValueAt(row, 3) + "");
             txtmaphongban.setEditable(false);
         }
     }//GEN-LAST:event_tblChucvuMouseClicked
@@ -397,11 +401,11 @@ public class frm_chucvu extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblChucvu;
     private javax.swing.JTextField txtmaphongban;
-    private javax.swing.JTextField txtmaphongban1;
-    private javax.swing.JTextField txtmatruongphong;
-    private javax.swing.JTextField txtmatruongphong1;
+    private javax.swing.JTextField txtmota;
+    private javax.swing.JTextField txtphucap;
+    private javax.swing.JTextField txttenchucvu;
+    private javax.swing.JTextField txttimkiem;
     // End of variables declaration//GEN-END:variables
 }
