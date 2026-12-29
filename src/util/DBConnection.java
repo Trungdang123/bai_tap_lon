@@ -11,5 +11,5 @@ public class DBConnection {
         return DriverManager.getConnection(URL, "root", "");
     }
     
-    Connection conn;
+
 }

@@ -28,6 +28,19 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
     public frm_khenthuongkiluat() {
         initComponents();
         cauHinhGiaoDien();
+        txtMaqd.setEditable(false); // id tự tăng
+        ((DefaultTableModel) tblKhen.getModel()).setColumnIdentifiers(new String[]{
+            "Mã quyết định", "Mã nhân viên", "Họ tên", "Loại", "Ngày quyết định",
+            "Lí do", "Hình thức", "Số tiền"});
+
+        btnThem.addActionListener(e -> luu(true));
+        btnSua.addActionListener(e -> luu(false));
+        btnXoa.addActionListener(e -> xoa());
+        btnTim.addActionListener(e -> tim());
+        btnLammoi.addActionListener(e -> lamMoi());
+        tblKhen.getSelectionModel().addListSelectionListener(e -> chonDong());
+
+        loadTable(null);
     }
 
     private void cauHinhGiaoDien() {
@@ -48,19 +61,7 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
         UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
         UIHelper.boTronNut(8, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
         UIHelper.dinhDangBang(jScrollPane1, tblKhen);
-        txtMaqd.setEditable(false); // id tự tăng
-        ((DefaultTableModel) tblKhen.getModel()).setColumnIdentifiers(new String[]{
-            "Mã quyết định", "Mã nhân viên", "Họ tên", "Loại", "Ngày quyết định",
-            "Lí do", "Hình thức", "Số tiền"});
-
-        btnThem.addActionListener(e -> luu(true));
-        btnSua.addActionListener(e -> luu(false));
-        btnXoa.addActionListener(e -> xoa());
-        btnTim.addActionListener(e -> tim());
-        btnLammoi.addActionListener(e -> lamMoi());
-        tblKhen.getSelectionModel().addListSelectionListener(e -> chonDong());
-
-        loadTable(null);
+        
     }
     private JTextField[] cacO() {
         return new JTextField[]{txtMaqd, txtManv, txtHoten, txtLoai,

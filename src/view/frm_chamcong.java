@@ -29,6 +29,14 @@ public class frm_chamcong extends javax.swing.JPanel {
     public frm_chamcong() {
         initComponents();
         cauHinhGiaoDien();
+        txtMachamcong.setEditable(false); // id tự tăng
+        ((DefaultTableModel) tblChamcong.getModel()).setColumnIdentifiers(new String[]{
+            "Mã chấm công", "Mã nhân viên", "Họ tên", "Ngày", "Giờ vào",
+            "Giờ ra", "Trạng thái", "Ghi chú"});
+
+        tblChamcong.getSelectionModel().addListSelectionListener(e -> chonDong());
+
+        loadTable(null);
     }
 
     private void cauHinhGiaoDien() {
@@ -46,19 +54,7 @@ public class frm_chamcong extends javax.swing.JPanel {
         UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
         UIHelper.boTronNut(8, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
         UIHelper.dinhDangBang(jScrollPane1, tblChamcong);
-        txtMachamcong.setEditable(false); // id tự tăng
-        ((DefaultTableModel) tblChamcong.getModel()).setColumnIdentifiers(new String[]{
-            "Mã chấm công", "Mã nhân viên", "Họ tên", "Ngày", "Giờ vào",
-            "Giờ ra", "Trạng thái", "Ghi chú"});
-
-        btnThem.addActionListener(e -> luu(true));
-        btnSua.addActionListener(e -> luu(false));
-        btnXoa.addActionListener(e -> xoa());
-        btnTim.addActionListener(e -> tim());
-        btnLammoi.addActionListener(e -> lamMoi());
-        tblChamcong.getSelectionModel().addListSelectionListener(e -> chonDong());
-
-        loadTable(null);
+        
     }
     private JTextField[] cacO() {
         return new JTextField[]{txtMachamcong, txtManv, txtHoten, txtNgay,
@@ -373,23 +369,23 @@ public class frm_chamcong extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
-        // TODO add your handling code here:
+        luu(true);
     }//GEN-LAST:event_btnThemActionPerformed
 
     private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
-        // TODO add your handling code here:
+        luu(false);
     }//GEN-LAST:event_btnSuaActionPerformed
 
     private void btnXoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaActionPerformed
-        // TODO add your handling code here:
+        xoa();
     }//GEN-LAST:event_btnXoaActionPerformed
 
     private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
-        // TODO add your handling code here:
+        tim();
     }//GEN-LAST:event_btnTimActionPerformed
 
     private void btnLammoiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLammoiActionPerformed
-        // TODO add your handling code here:
+        lamMoi();
     }//GEN-LAST:event_btnLammoiActionPerformed
 
 

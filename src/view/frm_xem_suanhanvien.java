@@ -132,7 +132,7 @@ public class frm_xem_suanhanvien extends javax.swing.JFrame {
         cbogioitinh = new javax.swing.JComboBox<>();
         cbochucvu = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(872, 403));
         setResizable(false);
 

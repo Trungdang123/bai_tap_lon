@@ -4,6 +4,9 @@ package util;
 public class Session {
     public static String tenDangNhap;
     public static String quyen;
+    public static String maNV;
+    public static String hoTen;
+    public static String maPhong;
     public static String chucVu;
     public static String phongBan;
 
@@ -21,6 +24,16 @@ public class Session {
                 && phongBan.toLowerCase().contains("nhân sự");
     }
 
+    public static boolean laCapQuanLy() {
+        if (chucVu == null) return false;
+        String cv = chucVu.toLowerCase();
+        return cv.contains("trưởng phòng") || cv.contains("phó phòng") || cv.contains("trưởng nhóm");
+    }
+
+    public static boolean laBanLanhDao() {
+        return laQuanTri() || laGiamDoc();
+    }
+
     public static boolean duocXemThongKe() {
         return laQuanTri() || laGiamDoc();
     }
@@ -32,6 +45,9 @@ public class Session {
     public static void xoa() {
         tenDangNhap = null;
         quyen = null;
+        maNV = null;
+        hoTen = null;
+        maPhong = null;
         chucVu = null;
         phongBan = null;
     }

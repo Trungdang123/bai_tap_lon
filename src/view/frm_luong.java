@@ -27,6 +27,20 @@ public class frm_luong extends javax.swing.JPanel {
     public frm_luong() {
         initComponents();
         cauHinhGiaoDien();
+        txtTongluong.setEditable(false);
+        txtBangluong.setEditable(false); 
+        // Các mức phụ cấp: sửa theo quy định của bạn
+        cboPhucap.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"0", "500000", "1500000", "3000000", "5000000"}));
+        ((DefaultTableModel) tblTongluong.getModel()).setColumnIdentifiers(new String[]{
+            "Mã bảng lương", "Mã nhân viên", "Họ tên", "Tháng", "Năm", "Lương cơ bản",
+            "Số ngày công", "Phụ cấp", "Thưởng", "Khấu trừ", "Tổng lương"});
+        btnThem.addActionListener(e -> luu(true));
+        btnSua.addActionListener(e -> luu(false));
+        btnXoa.addActionListener(e -> xoa());
+        btnLammoi.addActionListener(e -> lamMoi());
+        tblTongluong.getSelectionModel().addListSelectionListener(e -> chonDong());
+        loadTable(null);
     }
 
     private void cauHinhGiaoDien() {
@@ -39,8 +53,9 @@ public class frm_luong extends javax.swing.JPanel {
             lbl.setFont(UIHelper.FONT_DAM);
             lbl.setForeground(UIHelper.MAU_CHU);
         }
+        UIHelper.boTronO(8, cboPhucap);
         UIHelper.boTronText(8, txtBangluong, txtManv, txtHoten, txtThang, txtNam,
-                txtSongaycong, txtLuongcoban, txtPhucap, txtThuong, txtKhautru, txtTongluong);
+                txtSongaycong, txtLuongcoban, txtThuong, txtKhautru, txtTongluong);
         UIHelper.nutChinh(btnTinhluong);
         UIHelper.nutChinh(btnThem);
         UIHelper.nutVien(btnSua, UIHelper.MAU_CHINH);
@@ -49,22 +64,7 @@ public class frm_luong extends javax.swing.JPanel {
         UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
         UIHelper.boTronNut(8, btnTinhluong, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
         UIHelper.dinhDangBang(jScrollPane1, tblTongluong);
-        txtTongluong.setEditable(false);
-        txtBangluong.setEditable(false); 
-        // Các mức phụ cấp: sửa theo quy định của bạn
-        cboPhucap.setModel(new javax.swing.DefaultComboBoxModel<>(
-                new String[]{"0", "500000", "1500000", "3000000", "5000000"}));
-        ((DefaultTableModel) tblTongluong.getModel()).setColumnIdentifiers(new String[]{
-            "Mã bảng lương", "Mã nhân viên", "Họ tên", "Tháng", "Năm", "Lương cơ bản",
-            "Số ngày công", "Phụ cấp", "Thưởng", "Khấu trừ", "Tổng lương"});
-        btnTinhluong.addActionListener(e -> tinhLuong());
-        btnThem.addActionListener(e -> luu(true));
-        btnSua.addActionListener(e -> luu(false));
-        btnXoa.addActionListener(e -> xoa());
-        btnTim.addActionListener(e -> tim());
-        btnLammoi.addActionListener(e -> lamMoi());
-        tblTongluong.getSelectionModel().addListSelectionListener(e -> chonDong());
-        loadTable(null);
+        
     }
      private JTextField[] cacO() {
         return new JTextField[]{txtBangluong, txtManv, txtHoten, txtThang, txtNam,
@@ -336,9 +336,6 @@ public class frm_luong extends javax.swing.JPanel {
         txtNam.setPreferredSize(new java.awt.Dimension(130, 34));
         txtSongaycong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtSongaycong.setPreferredSize(new java.awt.Dimension(130, 34));
-        txtPhucap.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtPhucap.setPreferredSize(new java.awt.Dimension(130, 34));
-        txtLuongcoban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtLuongcoban.setPreferredSize(new java.awt.Dimension(130, 34));
         txtKhautru.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtKhautru.setPreferredSize(new java.awt.Dimension(130, 34));
@@ -475,11 +472,11 @@ public class frm_luong extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnTinhluongActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTinhluongActionPerformed
-
+        tinhLuong();
     }//GEN-LAST:event_btnTinhluongActionPerformed
 
     private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
-        // TODO add your handling code here:
+        tim();
     }//GEN-LAST:event_btnTimActionPerformed
 
     private void txtHotenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHotenActionPerformed

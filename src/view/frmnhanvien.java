@@ -72,24 +72,32 @@ private frmnhanvien parent;
         jScrollPane1 = new javax.swing.JScrollPane();
         tblnhanvien = new javax.swing.JTable();
 
-        setBackground(new java.awt.Color(241, 245, 249));
         setMinimumSize(new java.awt.Dimension(1065, 708));
+        setBackground(new java.awt.Color(241, 245, 249));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Nhân viên");
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
 
-        jTextField1.setForeground(new java.awt.Color(15, 23, 42));
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jTextField1.setForeground(new java.awt.Color(204, 204, 204));
+        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
+        jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jButton1.setText("Tìm kiếm");
+        jButton1.setPreferredSize(new java.awt.Dimension(100, 34));
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
+        jComboBox1.setPreferredSize(new java.awt.Dimension(120, 34));
+        jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
+        btnthemnhanvien.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnthemnhanvien.setText("Thêm nhân viên");
         btnthemnhanvien.addActionListener(this::btnthemnhanvienActionPerformed);
 
@@ -140,6 +148,8 @@ private frmnhanvien parent;
                 .addContainerGap())
         );
 
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+
         tblnhanvien.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
@@ -187,14 +197,6 @@ private frmnhanvien parent;
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 593, Short.MAX_VALUE)
                 .addContainerGap())
         );
-
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jButton1.setPreferredSize(new java.awt.Dimension(100, 34));
-        jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jComboBox1.setPreferredSize(new java.awt.Dimension(120, 34));
-        btnthemnhanvien.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -267,6 +269,10 @@ private frmnhanvien parent;
             JOptionPane.showMessageDialog(this, "Lỗi tìm kiếm: " + e.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

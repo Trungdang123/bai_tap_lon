@@ -97,7 +97,7 @@ public class frm_themnhanvien extends javax.swing.JFrame {
         cbotrangthai = new javax.swing.JComboBox<>();
         cbophongban = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Nhân viên");

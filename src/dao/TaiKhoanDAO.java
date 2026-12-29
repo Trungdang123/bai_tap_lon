@@ -9,7 +9,7 @@ public class TaiKhoanDAO {
 
     // Trả về null nếu thành công (đã ghi Session), ngược lại trả câu báo lỗi
     public String dangNhap(String ten, String mk) throws SQLException {
-        String sql = "SELECT t.*, n.trangthai AS ttnv, c.tenchucvu, p.tenphong "
+        String sql = "SELECT t.*, n.hoten, n.maphong, n.trangthai AS ttnv, c.tenchucvu, p.tenphong "
                    + "FROM taikhoan t "
                    + "LEFT JOIN nhanvien n ON t.manv = n.manv "
                    + "LEFT JOIN chucvu c ON n.machucvu = c.machucvu "
@@ -28,6 +28,9 @@ public class TaiKhoanDAO {
                     return "Tài khoản không còn hiệu lực";
                 Session.tenDangNhap = rs.getString("tendangnhap");
                 Session.quyen = rs.getString("quyen");
+                Session.maNV = rs.getString("manv");
+                Session.hoTen = rs.getString("hoten");
+                Session.maPhong = rs.getString("maphong");
                 Session.chucVu = rs.getString("tenchucvu");
                 Session.phongBan = rs.getString("tenphong");
                 return null;

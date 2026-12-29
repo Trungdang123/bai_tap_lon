@@ -64,6 +64,37 @@ public class frm_chinh extends javax.swing.JFrame {
         btnDangXuat.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         chonNutMenu(btntrangchu);
+        moTrangChu();
+    }
+
+    private void moTrangChu() {
+        chonNutMenu(btntrangchu);
+        hienthi(new TrangChuPanel(this::dieuHuongTuTrangChu));
+    }
+
+    private void dieuHuongTuTrangChu(String dich) {
+        switch (dich) {
+            case "NHANVIEN" -> {
+                chonNutMenu(btnnhanvien);
+                hienthi(new frmnhanvien());
+            }
+            case "CHAMCONG" -> {
+                chonNutMenu(btnChamcong);
+                hienthi(new frm_chamcong());
+            }
+            case "LUONG" -> {
+                chonNutMenu(btntienluong);
+                hienthi(new frm_luong());
+            }
+            case "KTKL" -> {
+                chonNutMenu(btnkhenthuong_kyluat);
+                hienthi(new frm_khenthuongkiluat());
+            }
+            case "TAIKHOAN" -> {
+                chonNutMenu(btnTaiKhoan);
+                hienthi(new TaiKhoanTongPanel());
+            }
+        }
     }
 
     private JButton[] cacNutMenu() {
@@ -152,6 +183,7 @@ public class frm_chinh extends javax.swing.JFrame {
 
         btntrangchu.setText("Trang chủ ");
         btntrangchu.setBorder(null);
+        btntrangchu.addActionListener(this::btntrangchuActionPerformed);
 
         btnnhanvien.setText("Nhân viên");
         btnnhanvien.setBorder(null);
@@ -279,6 +311,10 @@ public class frm_chinh extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btntrangchuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntrangchuActionPerformed
+        moTrangChu();
+    }//GEN-LAST:event_btntrangchuActionPerformed
 
     private void btntuyendungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntuyendungActionPerformed
         if (!Session.duocQuanLyTuyenDung()) {
