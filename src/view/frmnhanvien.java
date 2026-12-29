@@ -4,11 +4,12 @@
  */
 package view;
 import javax.swing.table.DefaultTableModel;
-import dao.nhavienDao;
+import dao.*;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-import model.nhanvien;
+import model.*;
 import util.UIHelper;
+import java.util.*;
 /**
  *
  * @author LENOVO
@@ -22,6 +23,7 @@ private frmnhanvien parent;
         initComponents();
         cauHinhGiaoDien();
         loadTable();
+        load_cbo_phongban();
     }
 
     private void cauHinhGiaoDien() {
@@ -31,7 +33,7 @@ private frmnhanvien parent;
         jPanel3.setBackground(java.awt.Color.WHITE);
         jLabel1.setForeground(UIHelper.MAU_CHU);
         jTextField1.setForeground(UIHelper.MAU_CHU);
-        UIHelper.placeholder(jTextField1, "Tìm kiếm nhân viên...");
+        UIHelper.placeholder(jTextField1, "Tìm kiếm tên / mã nhân viên...");
         UIHelper.boTronText(8, jTextField1);
         UIHelper.boTronO(8, cboTimkiemPhongban);
         UIHelper.nutChinh(btnthemnhanvien);
@@ -49,6 +51,18 @@ private frmnhanvien parent;
            
         }catch(SQLException e){
             JOptionPane.showMessageDialog(this,"Lỗi hiển thị" + e.getLocalizedMessage());
+        }
+    }
+    
+    public void load_cbo_phongban(){
+        try{
+            List<String> ds = new PhongbanDAO().timkiemphongban();
+            for(int i =0 ; i < ds.size(); i++){
+                //String ten = ds.get(i);
+                cboTimkiemPhongban.addItem(ds.get(i));
+            }
+        }catch (SQLException e ){
+            JOptionPane.showMessageDialog(this,"loi hien thi" + e);
         }
     }
 
@@ -78,26 +92,27 @@ private frmnhanvien parent;
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setText("Nhân viên");
         jLabel1.setForeground(new java.awt.Color(15, 23, 42));
+        jLabel1.setText("Nhân viên");
 
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(204, 204, 204));
         jTextField1.setPreferredSize(new java.awt.Dimension(120, 34));
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
 
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jButton1.setText("Tìm kiếm");
         jButton1.setPreferredSize(new java.awt.Dimension(100, 34));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         cboTimkiemPhongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cboTimkiemPhongban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
         cboTimkiemPhongban.setPreferredSize(new java.awt.Dimension(120, 34));
+        cboTimkiemPhongban.addActionListener(this::cboTimkiemPhongbanActionPerformed);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnthemnhanvien.setText("Thêm nhân viên");
         btnthemnhanvien.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnthemnhanvien.setText("Thêm nhân viên");
         btnthemnhanvien.addActionListener(this::btnthemnhanvienActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -269,6 +284,24 @@ private frmnhanvien parent;
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void cboTimkiemPhongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboTimkiemPhongbanActionPerformed
+        // TODO add your handling code here:
+        String tenphong = cboTimkiemPhongban.getSelectedItem().toString();
+        if(tenphong.equals("Tất cả phòng ban")){
+            loadTable();
+        }else{
+            DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
+            model.setRowCount(0);
+            try{
+                new PhongbanDAO().layNhanVienTheoPhong(tenphong, model);
+            }catch (SQLException e){
+                JOptionPane.showMessageDialog(this,"Loi hien thi" + e);
+            }
+        }
+        
+    }//GEN-LAST:event_cboTimkiemPhongbanActionPerformed
+
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnthemnhanvien;
@@ -282,4 +315,6 @@ private frmnhanvien parent;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTable tblnhanvien;
     // End of variables declaration//GEN-END:variables
+
+    
 }

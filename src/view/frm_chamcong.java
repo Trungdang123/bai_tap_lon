@@ -8,6 +8,15 @@ import java.awt.Color;
 import javax.swing.JLabel;
 import util.UIHelper;
 
+import dao.ChamcongDAO;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author HOANG VAN TIEN DUNG
@@ -20,6 +29,24 @@ public class frm_chamcong extends javax.swing.JPanel {
     public frm_chamcong() {
         initComponents();
         cauHinhGiaoDien();
+        txtMachamcong.setEditable(false); // id tự tăng
+        ((DefaultTableModel) tblChamcong.getModel()).setColumnIdentifiers(new String[]{
+            "Mã chấm công", "Mã nhân viên", "Họ tên", "Ngày", "Giờ vào",
+            "Giờ ra", "Trạng thái", "Ghi chú"});
+
+        btnThem.addActionListener(e -> luu(true));
+        btnSua.addActionListener(e -> luu(false));
+        btnXoa.addActionListener(e -> xoa());
+        btnTim.addActionListener(e -> tim());
+        btnLammoi.addActionListener(e -> lamMoi());
+        tblChamcong.getSelectionModel().addListSelectionListener(e -> chonDong());
+
+        loadTable(null);
+    }
+    private JTextField[] cacO() {
+        return new JTextField[]{txtMachamcong, txtManv, txtHoten, txtNgay,
+            txtGiovao, txtGiora, txtTrangthai, txtGhichu};
+
     }
 
     private void cauHinhGiaoDien() {
@@ -37,8 +64,110 @@ public class frm_chamcong extends javax.swing.JPanel {
         UIHelper.nutVien(btnLammoi, UIHelper.MAU_CHU_PHU);
         UIHelper.boTronNut(8, btnThem, btnSua, btnTim, btnXoa, btnLammoi);
         UIHelper.dinhDangBang(jScrollPane1, tblChamcong);
+        UIHelper.placeholder(txtMachamcong, "Tự động thêm ");
     }
 
+    public void loadTable(String maNV) {
+        DefaultTableModel model = (DefaultTableModel) tblChamcong.getModel();
+        model.setRowCount(0);
+        try {
+            new ChamcongDAO().laydanhsach(model, maNV);
+        } catch (SQLException e) {
+            bao("Lỗi hiển thị: " + e.getMessage());
+        }
+    }
+
+    private void chonDong() {
+        int r = tblChamcong.getSelectedRow();
+        if (r < 0) return;
+        JTextField[] o = cacO();
+        for (int i = 0; i < o.length; i++) {
+            Object v = tblChamcong.getModel().getValueAt(
+                    tblChamcong.convertRowIndexToModel(r), i);
+            o[i].setText(v == null ? "" : v.toString());
+        }
+    }
+
+    // Để trống = không có giờ (dùng cho ngày nghỉ)
+    private String gio(JTextField t) {
+        String s = t.getText().trim();
+        if (s.isEmpty()) return null;
+        return LocalTime.parse(s, DateTimeFormatter.ofPattern("H:mm[:ss]")).toString();
+    }
+
+    private void luu(boolean laThem) {
+        String id = txtMachamcong.getText().trim();
+        String maNV = txtManv.getText().trim();
+        String trangThai = txtTrangthai.getText().trim();
+        if (!laThem && id.isEmpty()) {
+            bao("Hãy chọn dòng cần sửa.");
+            return;
+        }
+        if (maNV.isEmpty() || trangThai.isEmpty()) {
+            bao("Hãy nhập mã nhân viên và trạng thái.");
+            return;
+        }
+
+        String ngay, vao, ra;
+        try {
+            ngay = LocalDate.parse(txtNgay.getText().trim()).toString();
+            vao = gio(txtGiovao);
+            ra = gio(txtGiora);
+        } catch (DateTimeParseException e) {
+            bao("Ngày nhập dạng 2026-12-26, giờ nhập dạng 08:00.");
+            return;
+        }
+
+        String[] d = {maNV, ngay, vao, ra, trangThai, txtGhichu.getText().trim()};
+        try {
+            int kq = laThem ? new ChamcongDAO().them(d, txtHoten.getText().trim())
+                            : new ChamcongDAO().sua(id, d);
+            if (kq == 0) {
+                bao("Không tìm thấy dòng này.");
+                return;
+            }
+            bao(laThem ? "Thêm thành công!" : "Sửa thành công!");
+            lamMoi();
+        } catch (SQLException e) {
+            bao("Lỗi lưu: " + e.getMessage());
+        }
+    }
+
+    private void xoa() {
+        String id = txtMachamcong.getText().trim();
+        if (id.isEmpty()) {
+            bao("Hãy chọn dòng cần xóa.");
+            return;
+        }
+        if (JOptionPane.showConfirmDialog(this, "Xóa chấm công " + id + "?", "Xác nhận",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+        try {
+            bao(new ChamcongDAO().xoa(id) > 0 ? "Xóa thành công!" : "Không tìm thấy mã này.");
+            lamMoi();
+        } catch (SQLException e) {
+            bao("Lỗi xóa: " + e.getMessage());
+        }
+    }
+
+    private void tim() {
+        String maNV = txtManv.getText().trim();
+        if (maNV.isEmpty()) {
+            bao("Hãy nhập mã nhân viên cần tìm.");
+            return;
+        }
+        loadTable(maNV);
+        if (tblChamcong.getRowCount() == 0) bao("Nhân viên này chưa có chấm công.");
+    }
+
+    private void lamMoi() {
+        tblChamcong.clearSelection();
+        for (JTextField t : cacO()) t.setText("");
+        loadTable(null);
+    }
+
+    private void bao(String s) {
+        JOptionPane.showMessageDialog(this, s);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

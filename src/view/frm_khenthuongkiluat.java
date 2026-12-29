@@ -7,6 +7,14 @@ package view;
 import java.awt.Color;
 import javax.swing.JLabel;
 import util.UIHelper;
+import dao.KhenthuongkiluatDAO;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+import java.sql.SQLException;
 
 /**
  *
@@ -20,6 +28,24 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
     public frm_khenthuongkiluat() {
         initComponents();
         cauHinhGiaoDien();
+        txtMaqd.setEditable(false); // id tự tăng
+        ((DefaultTableModel) tblKhen.getModel()).setColumnIdentifiers(new String[]{
+            "Mã quyết định", "Mã nhân viên", "Họ tên", "Loại", "Ngày quyết định",
+            "Lí do", "Hình thức", "Số tiền"});
+
+        btnThem.addActionListener(e -> luu(true));
+        btnSua.addActionListener(e -> luu(false));
+        btnXoa.addActionListener(e -> xoa());
+        btnTim.addActionListener(e -> tim());
+        btnLammoi.addActionListener(e -> lamMoi());
+        tblKhen.getSelectionModel().addListSelectionListener(e -> chonDong());
+
+        loadTable(null);
+    }
+    private JTextField[] cacO() {
+        return new JTextField[]{txtMaqd, txtManv, txtHoten, txtLoai,
+            txtNgayquyetdinh, txtLido, txtHinhthuc, txtSotien};
+        
     }
 
     private void cauHinhGiaoDien() {
@@ -42,6 +68,108 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
         UIHelper.dinhDangBang(jScrollPane1, tblKhen);
     }
 
+    public void loadTable(String maNV) {
+        DefaultTableModel model = (DefaultTableModel) tblKhen.getModel();
+        model.setRowCount(0);
+        try {
+            new KhenthuongkiluatDAO().laydanhsach(model, maNV);
+        } catch (SQLException e) {
+            bao("Lỗi hiển thị: " + e.getMessage());
+        }
+    }
+
+    private void chonDong() {
+        int r = tblKhen.getSelectedRow();
+        if (r < 0) return;
+        JTextField[] o = cacO();
+        for (int i = 0; i < o.length; i++) {
+            Object v = tblKhen.getModel().getValueAt(
+                    tblKhen.convertRowIndexToModel(r), i);
+            o[i].setText(v == null ? "" : v.toString());
+        }
+    }
+
+    private void luu(boolean laThem) {
+        String id = txtMaqd.getText().trim();
+        String maNV = txtManv.getText().trim();
+        String loai = txtLoai.getText().trim();
+        if (!laThem && id.isEmpty()) {
+            bao("Hãy chọn dòng cần sửa.");
+            return;
+        }
+        if (maNV.isEmpty() || loai.isEmpty()) {
+            bao("Hãy nhập mã nhân viên và loại.");
+            return;
+        }
+
+        String ngay;
+        try {
+            ngay = LocalDate.parse(txtNgayquyetdinh.getText().trim()).toString();
+        } catch (DateTimeParseException e) {
+            bao("Ngày phải có dạng năm-tháng-ngày, ví dụ 2026-12-26.");
+            return;
+        }
+
+        String tien = txtSotien.getText().replaceAll("[.,\\s]", "");
+        if (tien.isEmpty()) tien = "0";
+        try {
+            if (new BigDecimal(tien).signum() < 0) throw new NumberFormatException();
+        } catch (NumberFormatException e) {
+            bao("Số tiền không hợp lệ.");
+            return;
+        }
+
+        String[] d = {maNV, loai, ngay, txtLido.getText().trim(),
+            txtHinhthuc.getText().trim(), tien};
+        try {
+            int kq = laThem ? new KhenthuongkiluatDAO().them(d, txtHoten.getText().trim())
+                            : new KhenthuongkiluatDAO().sua(id, d);
+            if (kq == 0) {
+                bao("Không tìm thấy dòng này.");
+                return;
+            }
+            bao(laThem ? "Thêm thành công!" : "Sửa thành công!");
+            lamMoi();
+        } catch (SQLException e) {
+            bao("Lỗi lưu: " + e.getMessage());
+        }
+    }
+
+    private void xoa() {
+        String id = txtMaqd.getText().trim();
+        if (id.isEmpty()) {
+            bao("Hãy chọn dòng cần xóa.");
+            return;
+        }
+        if (JOptionPane.showConfirmDialog(this, "Xóa quyết định " + id + "?", "Xác nhận",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+        try {
+            bao(new KhenthuongkiluatDAO().xoa(id) > 0 ? "Xóa thành công!" : "Không tìm thấy mã này.");
+            lamMoi();
+        } catch (SQLException e) {
+            bao("Lỗi xóa: " + e.getMessage());
+        }
+    }
+
+    private void tim() {
+        String maNV = txtManv.getText().trim();
+        if (maNV.isEmpty()) {
+            bao("Hãy nhập mã nhân viên cần tìm.");
+            return;
+        }
+        loadTable(maNV);
+        if (tblKhen.getRowCount() == 0) bao("Nhân viên này chưa có quyết định nào.");
+    }
+
+    private void lamMoi() {
+        tblKhen.clearSelection();
+        for (JTextField t : cacO()) t.setText("");
+        loadTable(null);
+    }
+
+    private void bao(String s) {
+        JOptionPane.showMessageDialog(this, s);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

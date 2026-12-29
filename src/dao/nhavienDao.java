@@ -16,11 +16,11 @@ import model.nhanvien;
 public class nhavienDao {
     
     public void laydanhsach(DefaultTableModel model) throws SQLException {
-        String sql = "SELECT nhanvien.manv, nhanvien.hoten, nhanvien.gioitinh, nhanvien.ngaysinh, "
-                + "phongban.tenphong, chucvu.tenchucvu, nhanvien.trangthai "
-                + "FROM nhanvien "
-                + "LEFT JOIN phongban ON nhanvien.maphong = phongban.maphong "
-                + "LEFT JOIN chucvu ON nhanvien.machucvu = chucvu.machucvu";
+        String sql = "SELECT nv.manv, nv.hoten, nv.gioitinh, nv.ngaysinh, "
+                + "pb.tenphong, cv.tenchucvu, nv.trangthai "
+                + "FROM nhanvien nv "
+                + "LEFT JOIN phongban pb ON nv.maphong = pb.maphong "
+                + "LEFT JOIN chucvu cv ON nv.machucvu = cv.machucvu";
         
         Connection conn = DBConnection.getConnection();
         PreparedStatement ps = conn.prepareStatement(sql);
@@ -175,5 +175,7 @@ public class nhavienDao {
             }
         }
     }
+    
+    
     
 }
