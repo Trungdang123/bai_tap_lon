@@ -27,17 +27,11 @@ import javax.swing.JTable;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.TableModel;
 
-/**
- * Tiện ích xuất dữ liệu JTable ra file CSV (mở chuẩn tiếng Việt bằng Excel) và in báo cáo.
- */
 public final class BaoCaoHelper {
 
     private BaoCaoHelper() {
     }
 
-    /**
-     * Xuất dữ liệu từ JTable ra file CSV (UTF-8 BOM) để Excel mở không bị lỗi font tiếng Việt.
-     */
     public static void xuatExcelCSV(Component parent, JTable table, String tenMacDinh) {
         if (table == null || table.getRowCount() == 0) {
             JOptionPane.showMessageDialog(parent, "Không có dữ liệu để xuất!", "Thông báo", JOptionPane.WARNING_MESSAGE);
@@ -62,14 +56,14 @@ public final class BaoCaoHelper {
              OutputStreamWriter osw = new OutputStreamWriter(fos, StandardCharsets.UTF_8);
              BufferedWriter writer = new BufferedWriter(osw)) {
 
-            // Ghi UTF-8 BOM để Microsoft Excel nhận diện đúng tiếng Việt
+            
             writer.write('\uFEFF');
 
             TableModel model = table.getModel();
             int colCount = model.getColumnCount();
             int rowCount = model.getRowCount();
 
-            // Tiêu đề cột
+            
             for (int c = 0; c < colCount; c++) {
                 writer.write(escapeCSV(model.getColumnName(c)));
                 if (c < colCount - 1) {
@@ -78,7 +72,7 @@ public final class BaoCaoHelper {
             }
             writer.newLine();
 
-            // Dữ liệu từng dòng
+            
             for (int r = 0; r < rowCount; r++) {
                 for (int c = 0; c < colCount; c++) {
                     Object val = model.getValueAt(r, c);
@@ -106,9 +100,6 @@ public final class BaoCaoHelper {
         }
     }
 
-    /**
-     * Xuất JTable ra file PDF (dùng OpenPDF), gồm: Tiêu đề, Bộ lọc, Bảng dữ liệu và Ngày xuất.
-     */
     public static void xuatPDF(
             Component parent,
             JTable table,
@@ -121,7 +112,7 @@ public final class BaoCaoHelper {
             return;
         }
 
-        // Bước 1: Chọn nơi lưu file .pdf
+        
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Chọn nơi lưu file PDF");
         chooser.setFileFilter(new FileNameExtensionFilter("PDF (*.pdf)", "pdf"));
@@ -138,18 +129,18 @@ public final class BaoCaoHelper {
 
         Document doc = new Document(PageSize.A4, 30, 30, 30, 30);
         try {
-            // Bước 2: Mở luồng ghi PDF
+            
             PdfWriter.getInstance(doc, new FileOutputStream(file));
             doc.open();
 
-            // Bước 3: Nạp font Arial của Windows để hiển thị tiếng Việt có dấu
+            
             BaseFont bf = taoFontTiengViet();
-            Font fontTieuDe = new Font(bf, 16, Font.BOLD, new Color(15, 23, 42));
-            Font fontPhu    = new Font(bf, 10, Font.ITALIC, new Color(100, 116, 139));
-            Font fontHeader = new Font(bf, 10, Font.BOLD, new Color(30, 41, 59));
-            Font fontO      = new Font(bf, 10, Font.NORMAL, new Color(15, 23, 42));
+            Font fontTieuDe = new Font(bf, 16, Font.BOLD, UIHelper.MAU_CHU);
+            Font fontPhu    = new Font(bf, 10, Font.ITALIC, UIHelper.MAU_CHU_PHU);
+            Font fontHeader = new Font(bf, 10, Font.BOLD, UIHelper.MAU_CHU);
+            Font fontO      = new Font(bf, 10, Font.NORMAL, UIHelper.MAU_CHU);
 
-            // Bước 4: Ghi tiêu đề & thông tin lọc
+            
             Paragraph pTieuDe = new Paragraph(tieuDe.toUpperCase(), fontTieuDe);
             pTieuDe.setAlignment(Element.ALIGN_CENTER);
             pTieuDe.setSpacingAfter(6);
@@ -160,7 +151,7 @@ public final class BaoCaoHelper {
             pLoc.setSpacingAfter(14);
             doc.add(pLoc);
 
-            // Bước 5: Tạo bảng PDF có số cột bằng JTable
+            
             TableModel model = table.getModel();
             int soCot = model.getColumnCount();
             int soDong = model.getRowCount();
@@ -169,15 +160,15 @@ public final class BaoCaoHelper {
             pdfTable.setWidthPercentage(100);
             pdfTable.setHeaderRows(1);
 
-            // Ghi dòng tiêu đề cột
+            
             for (int c = 0; c < soCot; c++) {
                 PdfPCell cell = new PdfPCell(new Phrase(model.getColumnName(c), fontHeader));
-                cell.setBackgroundColor(new Color(241, 245, 249));
+                cell.setBackgroundColor(UIHelper.MAU_NEN);
                 cell.setPadding(6);
                 pdfTable.addCell(cell);
             }
 
-            // Ghi dữ liệu từng dòng
+            
             for (int r = 0; r < soDong; r++) {
                 for (int c = 0; c < soCot; c++) {
                     Object val = model.getValueAt(r, c);
@@ -188,7 +179,7 @@ public final class BaoCaoHelper {
             }
             doc.add(pdfTable);
 
-            // Bước 6: Ghi ngày xuất báo cáo ở cuối trang
+            
             String ngayXuat = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
             Paragraph pNgay = new Paragraph("Ngày xuất báo cáo: " + ngayXuat, fontPhu);
             pNgay.setAlignment(Element.ALIGN_RIGHT);

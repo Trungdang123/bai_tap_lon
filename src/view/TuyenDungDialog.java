@@ -9,9 +9,6 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import util.UIHelper;
 
-/**
- * Dialog Thêm / Sửa Tin tuyển dụng (có .form kéo-thả NetBeans).
- */
 public class TuyenDungDialog extends javax.swing.JDialog {
 
     private final TuyenDungDAO dao = new TuyenDungDAO();

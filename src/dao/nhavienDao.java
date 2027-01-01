@@ -53,7 +53,7 @@ public class nhavienDao {
                + "(SELECT maphong FROM phongban WHERE tenphong = ?), "
                + "(SELECT machucvu FROM chucvu WHERE tenchucvu = ?))";
             
-            //dung try va connect, ps
+            
             
             try(Connection conn = DBConnection.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)){

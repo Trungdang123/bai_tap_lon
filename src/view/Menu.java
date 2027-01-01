@@ -309,7 +309,7 @@ public class Menu extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        FlatLightLaf.setup();
+        //FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Menu().setVisible(true));
     }

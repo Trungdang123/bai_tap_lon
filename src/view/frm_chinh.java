@@ -5,10 +5,10 @@
 package view;
 
 import view.TaiKhoanTongPanel;
-import java.sql.*;                    // Connection, DriverManager, PreparedStatement, ResultSet, SQLException
-import javax.swing.*;                 // JFrame, JPanel, JOptionPane, JTable...
-import javax.swing.table.*;           // DefaultTableModel
-import java.awt.*;                    // BorderLayout, Color...
+import java.sql.*;
+import javax.swing.*;
+import javax.swing.table.*;
+import java.awt.*;
 import java.awt.event.*; 
 import com.formdev.flatlaf.FlatLightLaf;
 import util.Session;
@@ -63,8 +63,14 @@ public class frm_chinh extends javax.swing.JFrame {
         btnDangXuat.setOpaque(true);
         btnDangXuat.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
+        phanQuyenMenu();
         chonNutMenu(btntrangchu);
         moTrangChu();
+    }
+
+    private void phanQuyenMenu() {
+        btnthongke.setVisible(Session.duocXemThongKe());
+        btntuyendung.setVisible(Session.duocQuanLyTuyenDung());
     }
 
     private void moTrangChu() {
@@ -318,7 +324,6 @@ public class frm_chinh extends javax.swing.JFrame {
 
     private void btntuyendungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntuyendungActionPerformed
         if (!Session.duocQuanLyTuyenDung()) {
-            JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Quản lý tuyển dụng");
             return;
         }
         chonNutMenu(btntuyendung);
@@ -380,7 +385,6 @@ public class frm_chinh extends javax.swing.JFrame {
 
     private void btnthongkeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthongkeActionPerformed
         if (!Session.duocXemThongKe()) {
-            JOptionPane.showMessageDialog(this, "Bạn không có quyền truy cập Thống kê & Báo cáo");
             return;
         }
         chonNutMenu(btnthongke);

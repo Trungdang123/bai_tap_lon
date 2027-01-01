@@ -11,7 +11,6 @@ import java.awt.Frame;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.BorderFactory;
-import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -22,18 +21,9 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import util.UIHelper;
 
-/**
- * Màn hình Quản lý Tuyển dụng & Ứng viên (có .form kéo-thả NetBeans + dùng KpiCardPanel + FlatLaf).
- */
 public class TuyenDungPanel extends javax.swing.JPanel {
 
     private final TuyenDungDAO dao = new TuyenDungDAO();
-
-    // Tái sử dụng 4 thẻ KpiCardPanel
-    private final KpiCardPanel cardTinTD    = new KpiCardPanel("Tin tuyển dụng", "0 vị trí", "");
-    private final KpiCardPanel cardUngVien  = new KpiCardPanel("Hồ sơ ứng viên", "0 ứng viên", "");
-    private final KpiCardPanel cardLichPV   = new KpiCardPanel("Lịch phỏng vấn", "0 ứng viên", "Chờ phỏng vấn");
-    private final KpiCardPanel cardKetQua   = new KpiCardPanel("Kết quả đạt", "0 đạt", "Tỷ lệ đạt: 0%");
 
     public TuyenDungPanel() {
         initComponents();
@@ -43,11 +33,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
     }
 
     private void cauHinhGiaoDien() {
-        pnlKPI.add(cardTinTD);
-        pnlKPI.add(cardUngVien);
-        pnlKPI.add(cardLichPV);
-        pnlKPI.add(cardKetQua);
-
         UIHelper.placeholder(txtTimKiem, "Tìm kiếm vị trí, mã tin...");
         UIHelper.boTronText(10, txtTimKiem);
         UIHelper.boTronO(10, cboPhongBan, cboTrangThai);
@@ -67,10 +52,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         UIHelper.dinhDangBang(spLichPV, tblLichPV);
         UIHelper.dinhDangBang(spKetQuaPV, tblKetQuaPV);
 
-        lstUngVienMoi.setFont(UIHelper.FONT_THUONG);
-        lstUngVienMoi.setFixedCellHeight(28);
-
-        // Lọc tự động khi đổi combobox hoặc nhấn Enter trong ô tìm kiếm
         cboPhongBan.addActionListener(e -> taiBangTheoBoLoc());
         cboTrangThai.addActionListener(e -> taiBangTheoBoLoc());
         txtTimKiem.addActionListener(e -> taiBangTheoBoLoc());
@@ -91,7 +72,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
     private void taiTatCaDuLieu() {
         taiKPI();
         taiBangTheoBoLoc();
-        taiDanhSachMoiNop();
     }
 
     private void taiKPI() {
@@ -99,19 +79,23 @@ public class TuyenDungPanel extends javax.swing.JPanel {
             int tongTin = dao.demTinTuyenDung(null);
             int dangTuyen = dao.demTinTuyenDung("Đang tuyển");
             int daDong = dao.demTinTuyenDung("Đã đóng");
-            cardTinTD.setGiaTri(tongTin + " vị trí", dangTuyen + " đang tuyển | " + daDong + " đã đóng");
+            lblSoTin.setText(tongTin + " vị trí");
+            lblChuThichTin.setText(dangTuyen + " đang tuyển | " + daDong + " đã đóng");
 
             int tongUV = dao.demTongUngVien();
             int trongThang = dao.demUngVienTrongThang();
-            cardUngVien.setGiaTri(tongUV + " ứng viên", "Nộp trong tháng: " + trongThang);
+            lblSoUV.setText(tongUV + " ứng viên");
+            lblChuThichUV.setText("Nộp trong tháng: " + trongThang);
 
             int choPV = dao.demKetQuaPhongVan("Chưa phỏng vấn");
-            cardLichPV.setGiaTri(choPV + " ứng viên", "Chờ phỏng vấn");
+            lblSoPV.setText(choPV + " ứng viên");
+            lblChuThichPV.setText("Chờ phỏng vấn");
 
             int dat = dao.demKetQuaPhongVan("Đạt");
             int tongPV = dao.demTongPhongVan();
             int tyLe = tongPV == 0 ? 0 : (int) Math.round(dat * 100.0 / tongPV);
-            cardKetQua.setGiaTri(dat + " đạt", "Tỷ lệ đạt: " + tyLe + "%");
+            lblSoKQ.setText(dat + " đạt");
+            lblChuThichKQ.setText("Tỷ lệ đạt: " + tyLe + "%");
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải số liệu KPI: " + e.getMessage());
         }
@@ -148,18 +132,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         }
     }
 
-    private void taiDanhSachMoiNop() {
-        DefaultListModel<String> model = new DefaultListModel<>();
-        try {
-            for (String item : dao.dsUngVienMoiNop(8)) {
-                model.addElement(item);
-            }
-            lstUngVienMoi.setModel(model);
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Lỗi tải ứng viên mới: " + e.getMessage());
-        }
-    }
-
     private void doBang(JTable tbl, String[] cot, List<Object[]> ds) {
         DefaultTableModel m = new DefaultTableModel(cot, 0) {
             @Override
@@ -190,13 +162,13 @@ public class TuyenDungPanel extends javax.swing.JPanel {
                 lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
                 if (!isSelected) {
                     if ("Đang tuyển".equals(text) || "Đạt".equals(text)) {
-                        lbl.setForeground(new Color(22, 163, 74));
+                        lbl.setForeground(UIHelper.MAU_THANH_CONG);
                     } else if ("Không đạt".equals(text)) {
-                        lbl.setForeground(new Color(220, 38, 38));
+                        lbl.setForeground(UIHelper.MAU_NGUY_HIEM);
                     } else if ("Chưa phỏng vấn".equals(text)) {
-                        lbl.setForeground(new Color(217, 119, 6));
+                        lbl.setForeground(UIHelper.MAU_CANH_BAO);
                     } else {
-                        lbl.setForeground(new Color(100, 116, 139));
+                        lbl.setForeground(UIHelper.MAU_CHU_PHU);
                     }
                 }
                 return lbl;
@@ -223,6 +195,22 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         btnSua = new javax.swing.JButton();
         btnXoa = new javax.swing.JButton();
         pnlKPI = new javax.swing.JPanel();
+        pnlKpiTin = new javax.swing.JPanel();
+        lblTieuDeTin = new javax.swing.JLabel();
+        lblSoTin = new javax.swing.JLabel();
+        lblChuThichTin = new javax.swing.JLabel();
+        pnlKpiUV = new javax.swing.JPanel();
+        lblTieuDeUV = new javax.swing.JLabel();
+        lblSoUV = new javax.swing.JLabel();
+        lblChuThichUV = new javax.swing.JLabel();
+        pnlKpiPV = new javax.swing.JPanel();
+        lblTieuDePV = new javax.swing.JLabel();
+        lblSoPV = new javax.swing.JLabel();
+        lblChuThichPV = new javax.swing.JLabel();
+        pnlKpiKQ = new javax.swing.JPanel();
+        lblTieuDeKQ = new javax.swing.JLabel();
+        lblSoKQ = new javax.swing.JLabel();
+        lblChuThichKQ = new javax.swing.JLabel();
         pnlNoiDung = new javax.swing.JPanel();
         tabChinh = new javax.swing.JTabbedPane();
         spTuyenDung = new javax.swing.JScrollPane();
@@ -233,10 +221,6 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         tblLichPV = new javax.swing.JTable();
         spKetQuaPV = new javax.swing.JScrollPane();
         tblKetQuaPV = new javax.swing.JTable();
-        pnlPhu = new javax.swing.JPanel();
-        lblTieuDePhu = new javax.swing.JLabel();
-        spPhu = new javax.swing.JScrollPane();
-        lstUngVienMoi = new javax.swing.JList<>();
 
         setBackground(new java.awt.Color(241, 245, 249));
         setPreferredSize(new java.awt.Dimension(1100, 740));
@@ -252,6 +236,7 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         jLabel2.setText("Trạng thái:");
 
         cboTrangThai.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả", "Đang tuyển", "Đã đóng" }));
+        cboTrangThai.addActionListener(this::cboTrangThaiActionPerformed);
 
         btnThem.setBackground(new java.awt.Color(37, 99, 235));
         btnThem.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -318,53 +303,143 @@ public class TuyenDungPanel extends javax.swing.JPanel {
         pnlKPI.setBackground(new java.awt.Color(241, 245, 249));
         pnlKPI.setLayout(new java.awt.GridLayout(1, 4, 15, 0));
 
+        pnlKpiTin.setBackground(new java.awt.Color(255, 255, 255));
+        pnlKpiTin.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)), javax.swing.BorderFactory.createEmptyBorder(10, 18, 10, 14)));
+        pnlKpiTin.setLayout(new java.awt.GridLayout(3, 1, 0, 2));
+
+        lblTieuDeTin.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTieuDeTin.setForeground(new java.awt.Color(15, 23, 42));
+        lblTieuDeTin.setText("Tin tuyển dụng");
+        pnlKpiTin.add(lblTieuDeTin);
+
+        lblSoTin.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblSoTin.setForeground(new java.awt.Color(15, 23, 42));
+        lblSoTin.setText("0 vị trí");
+        pnlKpiTin.add(lblSoTin);
+
+        lblChuThichTin.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblChuThichTin.setForeground(new java.awt.Color(100, 116, 139));
+        lblChuThichTin.setText("0 đang tuyển | 0 đã đóng");
+        pnlKpiTin.add(lblChuThichTin);
+
+        pnlKPI.add(pnlKpiTin);
+
+        pnlKpiUV.setBackground(new java.awt.Color(255, 255, 255));
+        pnlKpiUV.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)), javax.swing.BorderFactory.createEmptyBorder(10, 18, 10, 14)));
+        pnlKpiUV.setLayout(new java.awt.GridLayout(3, 1, 0, 2));
+
+        lblTieuDeUV.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTieuDeUV.setForeground(new java.awt.Color(15, 23, 42));
+        lblTieuDeUV.setText("Hồ sơ ứng viên");
+        pnlKpiUV.add(lblTieuDeUV);
+
+        lblSoUV.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblSoUV.setForeground(new java.awt.Color(15, 23, 42));
+        lblSoUV.setText("0 ứng viên");
+        pnlKpiUV.add(lblSoUV);
+
+        lblChuThichUV.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblChuThichUV.setForeground(new java.awt.Color(100, 116, 139));
+        lblChuThichUV.setText("Nộp trong tháng: 0");
+        pnlKpiUV.add(lblChuThichUV);
+
+        pnlKPI.add(pnlKpiUV);
+
+        pnlKpiPV.setBackground(new java.awt.Color(255, 255, 255));
+        pnlKpiPV.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)), javax.swing.BorderFactory.createEmptyBorder(10, 18, 10, 14)));
+        pnlKpiPV.setLayout(new java.awt.GridLayout(3, 1, 0, 2));
+
+        lblTieuDePV.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTieuDePV.setForeground(new java.awt.Color(15, 23, 42));
+        lblTieuDePV.setText("Lịch phỏng vấn");
+        pnlKpiPV.add(lblTieuDePV);
+
+        lblSoPV.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblSoPV.setForeground(new java.awt.Color(15, 23, 42));
+        lblSoPV.setText("0 ứng viên");
+        pnlKpiPV.add(lblSoPV);
+
+        lblChuThichPV.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblChuThichPV.setForeground(new java.awt.Color(100, 116, 139));
+        lblChuThichPV.setText("Chờ phỏng vấn");
+        pnlKpiPV.add(lblChuThichPV);
+
+        pnlKPI.add(pnlKpiPV);
+
+        pnlKpiKQ.setBackground(new java.awt.Color(255, 255, 255));
+        pnlKpiKQ.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)), javax.swing.BorderFactory.createEmptyBorder(10, 18, 10, 14)));
+        pnlKpiKQ.setLayout(new java.awt.GridLayout(3, 1, 0, 2));
+
+        lblTieuDeKQ.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTieuDeKQ.setForeground(new java.awt.Color(15, 23, 42));
+        lblTieuDeKQ.setText("Kết quả đạt");
+        pnlKpiKQ.add(lblTieuDeKQ);
+
+        lblSoKQ.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblSoKQ.setForeground(new java.awt.Color(15, 23, 42));
+        lblSoKQ.setText("0 đạt");
+        pnlKpiKQ.add(lblSoKQ);
+
+        lblChuThichKQ.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblChuThichKQ.setForeground(new java.awt.Color(100, 116, 139));
+        lblChuThichKQ.setText("Tỷ lệ đạt: 0%");
+        pnlKpiKQ.add(lblChuThichKQ);
+
+        pnlKPI.add(pnlKpiKQ);
+
         pnlNoiDung.setBackground(new java.awt.Color(255, 255, 255));
         pnlNoiDung.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
         pnlNoiDung.setLayout(new java.awt.BorderLayout());
 
+        spTuyenDung.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblTuyenDung.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblTuyenDung.setForeground(new java.awt.Color(15, 23, 42));
+        tblTuyenDung.setGridColor(new java.awt.Color(226, 232, 240));
+        tblTuyenDung.setRowHeight(32);
+        tblTuyenDung.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblTuyenDung.setSelectionForeground(new java.awt.Color(15, 23, 42));
         spTuyenDung.setViewportView(tblTuyenDung);
+
         tabChinh.addTab("Tin tuyển dụng", spTuyenDung);
 
+        spUngVien.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblUngVien.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblUngVien.setForeground(new java.awt.Color(15, 23, 42));
+        tblUngVien.setGridColor(new java.awt.Color(226, 232, 240));
+        tblUngVien.setRowHeight(32);
+        tblUngVien.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblUngVien.setSelectionForeground(new java.awt.Color(15, 23, 42));
         spUngVien.setViewportView(tblUngVien);
+
         tabChinh.addTab("Hồ sơ ứng viên", spUngVien);
 
+        spLichPV.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblLichPV.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblLichPV.setForeground(new java.awt.Color(15, 23, 42));
+        tblLichPV.setGridColor(new java.awt.Color(226, 232, 240));
+        tblLichPV.setRowHeight(32);
+        tblLichPV.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblLichPV.setSelectionForeground(new java.awt.Color(15, 23, 42));
         spLichPV.setViewportView(tblLichPV);
+
         tabChinh.addTab("Lịch phỏng vấn", spLichPV);
 
+        spKetQuaPV.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblKetQuaPV.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblKetQuaPV.setForeground(new java.awt.Color(15, 23, 42));
+        tblKetQuaPV.setGridColor(new java.awt.Color(226, 232, 240));
+        tblKetQuaPV.setRowHeight(32);
+        tblKetQuaPV.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblKetQuaPV.setSelectionForeground(new java.awt.Color(15, 23, 42));
         spKetQuaPV.setViewportView(tblKetQuaPV);
+
         tabChinh.addTab("Kết quả phỏng vấn", spKetQuaPV);
 
         pnlNoiDung.add(tabChinh, java.awt.BorderLayout.CENTER);
-
-        pnlPhu.setBackground(new java.awt.Color(255, 255, 255));
-        pnlPhu.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
-
-        lblTieuDePhu.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        lblTieuDePhu.setText("<html>Thông tin nhanh &amp; Ứng<br>viên mới nộp</html>");
-
-        spPhu.setBorder(null);
-        spPhu.setViewportView(lstUngVienMoi);
-
-        javax.swing.GroupLayout pnlPhuLayout = new javax.swing.GroupLayout(pnlPhu);
-        pnlPhu.setLayout(pnlPhuLayout);
-        pnlPhuLayout.setHorizontalGroup(
-            pnlPhuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPhuLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addGroup(pnlPhuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTieuDePhu, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
-                    .addComponent(spPhu, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addGap(12, 12, 12))
-        );
-        pnlPhuLayout.setVerticalGroup(
-            pnlPhuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPhuLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(lblTieuDePhu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(8, 8, 8)
-                .addComponent(spPhu)
-                .addGap(12, 12, 12))
-        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -375,10 +450,7 @@ public class TuyenDungPanel extends javax.swing.JPanel {
                 .addGap(16, 16, 16)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlKPI, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnlNoiDung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(12, 12, 12)
-                        .addComponent(pnlPhu, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(pnlNoiDung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(16, 16, 16))
         );
         layout.setVerticalGroup(
@@ -388,12 +460,14 @@ public class TuyenDungPanel extends javax.swing.JPanel {
                 .addGap(12, 12, 12)
                 .addComponent(pnlKPI, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlNoiDung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlPhu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(pnlNoiDung, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(14, 14, 14))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cboTrangThaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboTrangThaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cboTrangThaiActionPerformed
 
     private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {
         int tab = tabChinh.getSelectedIndex();
@@ -491,16 +565,28 @@ public class TuyenDungPanel extends javax.swing.JPanel {
     private javax.swing.JComboBox<String> cboTrangThai;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel lblChuThichKQ;
+    private javax.swing.JLabel lblChuThichPV;
+    private javax.swing.JLabel lblChuThichTin;
+    private javax.swing.JLabel lblChuThichUV;
+    private javax.swing.JLabel lblSoKQ;
+    private javax.swing.JLabel lblSoPV;
+    private javax.swing.JLabel lblSoTin;
+    private javax.swing.JLabel lblSoUV;
     private javax.swing.JLabel lblTieuDe;
-    private javax.swing.JLabel lblTieuDePhu;
-    private javax.swing.JList<String> lstUngVienMoi;
+    private javax.swing.JLabel lblTieuDeKQ;
+    private javax.swing.JLabel lblTieuDePV;
+    private javax.swing.JLabel lblTieuDeTin;
+    private javax.swing.JLabel lblTieuDeUV;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlKPI;
+    private javax.swing.JPanel pnlKpiKQ;
+    private javax.swing.JPanel pnlKpiPV;
+    private javax.swing.JPanel pnlKpiTin;
+    private javax.swing.JPanel pnlKpiUV;
     private javax.swing.JPanel pnlNoiDung;
-    private javax.swing.JPanel pnlPhu;
     private javax.swing.JScrollPane spKetQuaPV;
     private javax.swing.JScrollPane spLichPV;
-    private javax.swing.JScrollPane spPhu;
     private javax.swing.JScrollPane spTuyenDung;
     private javax.swing.JScrollPane spUngVien;
     private javax.swing.JTabbedPane tabChinh;

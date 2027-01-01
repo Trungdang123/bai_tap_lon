@@ -8,7 +8,6 @@ import util.DBConnection;
 
 public class KhenthuongkiluatDAO {
 
-    // maNV = null thì lấy tất cả
     public void laydanhsach(DefaultTableModel model, String maNV) throws SQLException {
         String sql = "SELECT k.id, k.manv, n.hoten, k.loai, k.ngayquyetdinh, k.lydo, "
                 + "k.hinhthuc, k.sotien FROM khenthuong_kyluat k "
@@ -31,7 +30,6 @@ public class KhenthuongkiluatDAO {
         }
     }
 
-    // d: manv, loai, ngayquyetdinh, lydo, hinhthuc, sotien
     public int them(String[] d, String hoTen) throws SQLException {
         try (Connection c = DBConnection.getConnection()) {
             c.setAutoCommit(false);
@@ -44,7 +42,7 @@ public class KhenthuongkiluatDAO {
                         daCo = rs.next();
                     }
                 }
-                if (!daCo) { // nhân viên mới thì tạo trước
+                if (!daCo) {
                     if (hoTen.isEmpty()) {
                         throw new SQLException("Nhân viên mới, hãy nhập họ tên.");
                     }

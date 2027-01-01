@@ -16,13 +16,6 @@ import javax.swing.table.DefaultTableModel;
 import util.Session;
 import util.UIHelper;
 
-/**
- * Trang chủ thích ứng theo 4 vai trò bằng 1 form duy nhất:
- * - Ban lãnh đạo (Quản trị viên / Giám đốc)
- * - Trưởng phòng Nhân sự
- * - Cấp quản lý phòng ban (Trưởng/Phó phòng, Trưởng nhóm)
- * - Cá nhân (Nhân viên / Thực tập sinh)
- */
 public class TrangChuPanel extends javax.swing.JPanel {
 
     private final TrangChuDAO dao = new TrangChuDAO();
@@ -41,17 +34,10 @@ public class TrangChuPanel extends javax.swing.JPanel {
     }
 
     private void cauHinhGiaoDien() {
-        UIHelper.nutVien(btnLamMoi, UIHelper.MAU_CHINH);
-        UIHelper.boTronNut(8, btnLamMoi);
-        for (JButton b : new JButton[]{btnQ1, btnQ2, btnQ3, btnQ4, btnQ5, btnQ6}) {
-            UIHelper.nutVien(b, UIHelper.MAU_CHU);
-            UIHelper.boTronNut(8, b);
-        }
+        UIHelper.boTronNut(8, btnLamMoi, btnQ1, btnQ2, btnQ3, btnQ4, btnQ5, btnQ6);
         UIHelper.dinhDangBang(spBang1, tblBang1);
         UIHelper.dinhDangBang(spBang2, tblBang2);
-        spPhai1.setBorder(javax.swing.BorderFactory.createEmptyBorder());
         spPhai1.getViewport().setBackground(Color.WHITE);
-        lstPhai1.setFixedCellHeight(34);
     }
 
     private String tenHienThi() {
@@ -153,19 +139,22 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblTomTat.setText(nv + " nhân viên đang làm việc  •  " + tin + " vị trí đang tuyển  •  " + uvCho + " ứng viên chờ phỏng vấn");
 
         lblBang1.setText("LỊCH PHỎNG VẤN HÔM NAY");
-        doBang(tblBang1, new String[]{"Giờ", "Ứng viên", "Vị trí tuyển", "Trạng thái"}, dao.lichPhongVanHomNay());
+        napBangPhongVanHomNay(tblBang1);
 
         pnlBang2.setVisible(true);
         lblBang2.setText("DANH SÁCH ỨNG VIÊN MỚI NỘP HỒ SƠ");
-        doBang(tblBang2, new String[]{"Họ tên", "Vị trí ứng tuyển", "Ngày nộp"}, dao.ungVienMoiNop());
+        List<Object[]> uvRows = new java.util.ArrayList<>();
+        for (Object[] r : dao.ungVienMoiNop()) {
+            uvRows.add(new Object[]{chu(r[0]), chu(r[1]), dinhDangNgay(r[2])});
+        }
+        doBang(tblBang2, new String[]{"Họ tên", "Vị trí ứng tuyển", "Ngày nộp"}, uvRows);
 
         lblPhai1.setText("TIN ĐĂNG TUYỂN DỤNG ĐANG MỞ (" + tin + ")");
-        DefaultListModel<String> lm = new DefaultListModel<>();
+        List<String> dsTin = new java.util.ArrayList<>();
         for (Object[] r : dao.tinTuyenDungDangMo()) {
-            lm.addElement(r[0] + " (" + r[1] + ") - SL: " + r[2] + " • Hạn: " + r[3]);
+            dsTin.add(chu(r[0]) + " (" + chu(r[1]) + ") - SL: " + r[2] + " • Hạn: " + dinhDangNgay(r[3]));
         }
-        if (lm.isEmpty()) lm.addElement("Chưa có tin tuyển dụng đang mở");
-        lstPhai1.setModel(lm);
+        doDanhSach(dsTin, "Chưa có tin tuyển dụng đang mở");
 
         lblPhai2.setText("NHẮC NHỞ CÔNG VIỆC NHÂN SỰ");
         int chuaXep = dao.demUngVienChuaXepLich();
@@ -189,20 +178,18 @@ public class TrangChuPanel extends javax.swing.JPanel {
                 + "  •  " + tin + " tin đang mở  •  " + uvCho + " ứng viên chờ PV");
 
         lblBang1.setText("NHÂN SỰ " + tenPhong.toUpperCase() + " HÔM NAY (" + cc + "/" + nv + ")");
-        doBang(tblBang1, new String[]{"Mã NV", "Họ và tên", "Chức vụ", "Giờ vào", "Trạng thái"},
-                dao.chamCongPhongHomNay(maPhong));
+        napBangChamCongPhong(maPhong);
 
         pnlBang2.setVisible(true);
         lblBang2.setText("LỊCH PHỎNG VẤN HÔM NAY");
-        doBang(tblBang2, new String[]{"Giờ", "Ứng viên", "Vị trí tuyển", "Trạng thái"}, dao.lichPhongVanHomNay());
+        napBangPhongVanHomNay(tblBang2);
 
         lblPhai1.setText("TIN ĐĂNG TUYỂN DỤNG ĐANG MỞ (" + tin + ")");
-        DefaultListModel<String> lm = new DefaultListModel<>();
+        List<String> dsTin = new java.util.ArrayList<>();
         for (Object[] r : dao.tinTuyenDungDangMo()) {
-            lm.addElement(r[0] + " - SL: " + r[2] + " • Hạn: " + r[3]);
+            dsTin.add(chu(r[0]) + " - SL: " + r[2] + " • Hạn: " + dinhDangNgay(r[3]));
         }
-        if (lm.isEmpty()) lm.addElement("Chưa có tin tuyển dụng đang mở");
-        lstPhai1.setModel(lm);
+        doDanhSach(dsTin, "Chưa có tin tuyển dụng đang mở");
 
         lblPhai2.setText("NHẮC NHỞ CÔNG VIỆC PHÒNG BAN");
         int chuaXep = dao.demUngVienChuaXepLich();
@@ -224,21 +211,22 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblTomTat.setText(tenPhong + ": " + nv + " nhân sự  •  Hôm nay: " + cc + " đã chấm công  •  " + chuaCC + " chưa chấm công");
 
         lblBang1.setText("TÌNH TRẠNG CHẤM CÔNG " + tenPhong.toUpperCase() + " HÔM NAY (" + cc + "/" + nv + ")");
-        doBang(tblBang1, new String[]{"Mã NV", "Họ và tên", "Chức vụ", "Giờ vào", "Trạng thái"},
-                dao.chamCongPhongHomNay(maPhong));
+        napBangChamCongPhong(maPhong);
 
         pnlBang2.setVisible(true);
         lblBang2.setText("DANH SÁCH NHÂN SỰ " + tenPhong.toUpperCase());
-        doBang(tblBang2, new String[]{"Mã NV - Họ tên", "Chức vụ", "Ngày vào làm"},
-                dao.nhanVienPhongBan(maPhong));
+        List<Object[]> nvRows = new java.util.ArrayList<>();
+        for (Object[] r : dao.nhanVienPhongBan(maPhong)) {
+            nvRows.add(new Object[]{chu(r[0]) + " - " + chu(r[1]), chu(r[2]), dinhDangNgay(r[3])});
+        }
+        doBang(tblBang2, new String[]{"Mã NV - Họ tên", "Chức vụ", "Ngày vào làm"}, nvRows);
 
         lblPhai1.setText("KHEN THƯỞNG & KỶ LUẬT GẦN ĐÂY");
-        DefaultListModel<String> lm = new DefaultListModel<>();
+        List<String> dsKT = new java.util.ArrayList<>();
         for (Object[] r : dao.khenThuongPhongBan(maPhong)) {
-            lm.addElement(r[0] + " - " + r[1] + " (" + r[2] + "): " + r[3] + " (" + r[4] + "đ)");
+            dsKT.add(chu(r[0]) + " - " + chu(r[1]) + " (" + chu(r[2]) + "): " + chu(r[3]) + " (" + chu(r[4]) + "đ)");
         }
-        if (lm.isEmpty()) lm.addElement("Chưa có quyết định gần đây");
-        lstPhai1.setModel(lm);
+        doDanhSach(dsKT, "Chưa có quyết định gần đây");
 
         lblPhai2.setText("NHẮC NHỞ CÔNG VIỆC PHÒNG BAN");
         lblNhacNho.setText("<html>• <b>" + chuaCC + "</b> nhân viên chưa chấm công hôm nay"
@@ -253,28 +241,85 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblChao.setText("Xin chào, " + tenHienThi() + "! (" + chucVu + " - " + tenPhong + ")");
 
         int ngayCong = dao.demNgayCongThang(maNV);
-        String ttHomNay = dao.trangThaiChamCongHomNay(maNV);
+        String[] ccHomNay = dao.chamCongHomNayCuaNV(maNV);
+        String ttHomNay = ccHomNay == null
+                ? "Chưa chấm công hôm nay"
+                : "Đã chấm công lúc " + (ccHomNay[0] == null ? "--:--" : ccHomNay[0])
+                + (ccHomNay[1] == null ? "" : " (" + ccHomNay[1] + ")");
         int kt = dao.demKhenThuongThang(maNV);
         lblTomTat.setText("Tháng này: " + ngayCong + " ngày công  •  " + ttHomNay + "  •  " + kt + " khen thưởng tháng này");
 
         lblBang1.setText("LỊCH SỬ CHẤM CÔNG GẦN ĐÂY (7 NGÀY QUA)");
-        doBang(tblBang1, new String[]{"Ngày", "Giờ vào", "Giờ ra", "Trạng thái"},
-                dao.chamCongCaNhanGanDay(maNV));
+        List<Object[]> ccCaNhan = new java.util.ArrayList<>();
+        for (Object[] r : dao.chamCongCaNhanGanDay(maNV)) {
+            ccCaNhan.add(new Object[]{dinhDangNgay(r[0]), chu(r[1]), chu(r[2]), chu(r[3])});
+        }
+        doBang(tblBang1, new String[]{"Ngày", "Giờ vào", "Giờ ra", "Trạng thái"}, ccCaNhan);
 
         pnlBang2.setVisible(false);
 
         lblPhai1.setText("KHEN THƯỞNG & KỶ LUẬT CỦA TÔI");
-        DefaultListModel<String> lm = new DefaultListModel<>();
+        List<String> dsKT = new java.util.ArrayList<>();
         for (Object[] r : dao.khenThuongCaNhan(maNV)) {
-            lm.addElement(r[0] + " (" + r[3] + "): " + r[1] + " (" + r[2] + "đ)");
+            dsKT.add(chu(r[0]) + " (" + dinhDangNgay(r[3]) + "): " + chu(r[1]) + " (" + chu(r[2]) + "đ)");
         }
-        if (lm.isEmpty()) lm.addElement("Chưa có quyết định khen thưởng / kỷ luật");
-        lstPhai1.setModel(lm);
+        doDanhSach(dsKT, "Chưa có quyết định khen thưởng / kỷ luật");
 
         lblPhai2.setText("THÔNG BÁO & NHẮC NHỞ CÁ NHÂN");
         lblNhacNho.setText("<html>• Trạng thái hôm nay: <b>" + ttHomNay + "</b>"
                 + "<br><br>• Tổng số ngày công tháng này: <b>" + ngayCong + "</b> ngày"
                 + "<br><br>• Khen thưởng trong tháng: <b>" + kt + "</b> quyết định</html>");
+    }
+
+    private String chu(Object o) {
+        if (o == null) return "-";
+        String s = o.toString().trim();
+        return s.isEmpty() ? "-" : s;
+    }
+
+    private String dinhDangNgay(Object o) {
+        if (o == null) return "-";
+        String s = o.toString();
+        if (s.length() >= 10 && s.charAt(4) == '-' && s.charAt(7) == '-') {
+            return s.substring(8, 10) + "/" + s.substring(5, 7) + "/" + s.substring(0, 4);
+        }
+        return s;
+    }
+
+    private String dinhDangGio(Object o) {
+        if (o == null) return "-";
+        String s = o.toString();
+        if (s.length() >= 16) {
+            return s.substring(11, 16);
+        }
+        return s;
+    }
+
+    private void doDanhSach(List<String> ds, String khiTrong) {
+        DefaultListModel<String> lm = new DefaultListModel<>();
+        for (String s : ds) {
+            lm.addElement(s);
+        }
+        if (lm.isEmpty()) {
+            lm.addElement(khiTrong);
+        }
+        lstPhai1.setModel(lm);
+    }
+
+    private void napBangPhongVanHomNay(javax.swing.JTable tbl) throws SQLException {
+        List<Object[]> rows = new java.util.ArrayList<>();
+        for (Object[] r : dao.lichPhongVanHomNay()) {
+            rows.add(new Object[]{dinhDangGio(r[0]), chu(r[1]), chu(r[2]), chu(r[3])});
+        }
+        doBang(tbl, new String[]{"Giờ", "Ứng viên", "Vị trí tuyển", "Trạng thái"}, rows);
+    }
+
+    private void napBangChamCongPhong(String maPhong) throws SQLException {
+        List<Object[]> rows = new java.util.ArrayList<>();
+        for (Object[] r : dao.chamCongPhongHomNay(maPhong)) {
+            rows.add(new Object[]{chu(r[0]), chu(r[1]), chu(r[2]), chu(r[3]), r[4] == null ? "Chưa chấm công" : r[4]});
+        }
+        doBang(tblBang1, new String[]{"Mã NV", "Họ và tên", "Chức vụ", "Giờ vào", "Trạng thái"}, rows);
     }
 
     private void doBang(javax.swing.JTable tbl, String[] cot, List<Object[]> ds) {
@@ -353,8 +398,11 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblNgayGio.setForeground(new java.awt.Color(255, 255, 255));
         lblNgayGio.setText("Hôm nay");
 
+        btnLamMoi.setBackground(new java.awt.Color(255, 255, 255));
         btnLamMoi.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnLamMoi.setForeground(new java.awt.Color(37, 99, 235));
         btnLamMoi.setText("Làm mới");
+        btnLamMoi.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLamMoi.addActionListener(this::btnLamMoiActionPerformed);
 
         javax.swing.GroupLayout pnlBannerLayout = new javax.swing.GroupLayout(pnlBanner);
@@ -396,28 +444,46 @@ public class TrangChuPanel extends javax.swing.JPanel {
         pnlQuick.setOpaque(false);
         pnlQuick.setLayout(new java.awt.GridLayout(1, 6, 10, 0));
 
+        btnQ1.setBackground(new java.awt.Color(255, 255, 255));
         btnQ1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ1.setForeground(new java.awt.Color(15, 23, 42));
         btnQ1.setText("Thêm nhân viên mới");
+        btnQ1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ1);
 
+        btnQ2.setBackground(new java.awt.Color(255, 255, 255));
         btnQ2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ2.setForeground(new java.awt.Color(15, 23, 42));
         btnQ2.setText("Ghi nhận chấm công");
+        btnQ2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ2);
 
+        btnQ3.setBackground(new java.awt.Color(255, 255, 255));
         btnQ3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ3.setForeground(new java.awt.Color(15, 23, 42));
         btnQ3.setText("Đăng tin tuyển dụng");
+        btnQ3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ3);
 
+        btnQ4.setBackground(new java.awt.Color(255, 255, 255));
         btnQ4.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ4.setForeground(new java.awt.Color(15, 23, 42));
         btnQ4.setText("Thêm ứng viên mới");
+        btnQ4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ4);
 
+        btnQ5.setBackground(new java.awt.Color(255, 255, 255));
         btnQ5.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ5.setForeground(new java.awt.Color(15, 23, 42));
         btnQ5.setText("Khen thưởng & Kỷ luật");
+        btnQ5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ5);
 
+        btnQ6.setBackground(new java.awt.Color(255, 255, 255));
         btnQ6.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnQ6.setForeground(new java.awt.Color(15, 23, 42));
         btnQ6.setText("Đổi mật khẩu");
+        btnQ6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         pnlQuick.add(btnQ6);
 
         pnlCotTrai.setOpaque(false);
@@ -433,6 +499,10 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblBang1.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 14, 8, 14));
         pnlBang1.add(lblBang1, java.awt.BorderLayout.NORTH);
 
+        spBang1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblBang1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblBang1.setForeground(new java.awt.Color(15, 23, 42));
         tblBang1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -449,6 +519,11 @@ public class TrangChuPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        tblBang1.setGridColor(new java.awt.Color(226, 232, 240));
+        tblBang1.setRowHeight(32);
+        tblBang1.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblBang1.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblBang1.setShowVerticalLines(false);
         spBang1.setViewportView(tblBang1);
 
         pnlBang1.add(spBang1, java.awt.BorderLayout.CENTER);
@@ -465,6 +540,10 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblBang2.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 14, 8, 14));
         pnlBang2.add(lblBang2, java.awt.BorderLayout.NORTH);
 
+        spBang2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblBang2.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblBang2.setForeground(new java.awt.Color(15, 23, 42));
         tblBang2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -481,6 +560,11 @@ public class TrangChuPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        tblBang2.setGridColor(new java.awt.Color(226, 232, 240));
+        tblBang2.setRowHeight(32);
+        tblBang2.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblBang2.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblBang2.setShowVerticalLines(false);
         spBang2.setViewportView(tblBang2);
 
         pnlBang2.add(spBang2, java.awt.BorderLayout.CENTER);
@@ -500,7 +584,10 @@ public class TrangChuPanel extends javax.swing.JPanel {
         lblPhai1.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 14, 8, 14));
         pnlPhai1.add(lblPhai1, java.awt.BorderLayout.NORTH);
 
+        spPhai1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
         lstPhai1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lstPhai1.setFixedCellHeight(34);
         spPhai1.setViewportView(lstPhai1);
 
         pnlPhai1.add(spPhai1, java.awt.BorderLayout.CENTER);

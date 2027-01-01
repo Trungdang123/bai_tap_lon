@@ -11,9 +11,6 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import util.UIHelper;
 
-/**
- * Dialog Lên lịch & Cập nhật kết quả phỏng vấn (có .form kéo-thả NetBeans).
- */
 public class PhongVanDialog extends javax.swing.JDialog {
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");

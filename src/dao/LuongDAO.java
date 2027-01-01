@@ -8,7 +8,6 @@ import util.DBConnection;
 
 public class LuongDAO {
 
-    // maNV = null thì lấy tất cả
     public void laydanhsach(DefaultTableModel model, String maNV) throws SQLException {
         String sql = "SELECT b.id, b.manv, n.hoten, b.thang, b.nam, b.luongcoban, b.songaycong, "
                 + "b.phucap, b.thuong, b.khautru, b.tongluong "
@@ -37,12 +36,11 @@ public class LuongDAO {
         }
     }
 
-    // d: manv, thang, nam, luongcoban, songaycong, phucap, thuong, khautru, tongluong
     public int them(String[] d, String hoTen) throws SQLException {
         String sqlLuong = "INSERT INTO bangluong(manv,thang,nam,luongcoban,songaycong,"
                 + "phucap,thuong,khautru,tongluong) VALUES(?,?,?,?,?,?,?,?,?)";
         try (Connection c = DBConnection.getConnection()) {
-            c.setAutoCommit(false); // lưu cả hai bảng, hoặc không lưu gì
+            c.setAutoCommit(false);
             try {
                 boolean daCo;
                 try (PreparedStatement ps = c.prepareStatement(

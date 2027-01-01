@@ -8,36 +8,15 @@ import util.UIHelper;
 import com.formdev.flatlaf.FlatLightLaf;
 import dao.ThongKeDAO;
 import java.awt.CardLayout;
-import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Dimension;
-import java.awt.Font;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.Map;
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import util.BaoCaoHelper;
-import util.BieuDoHelper;
 
-/**
- * Bản sao từ ThongKePanel.form (giữ nguyên kéo-thả NetBeans) nhưng dùng FlatLaf + BieuDoHelper.
- * Có thể mở tab Design trong NetBeans và chạy trực tiếp (Shift+F6) để so sánh.
- */
 public class ThongKePanel extends javax.swing.JPanel {
-
-    private static final Map<String, String> VIET_TAT_PHONG = Map.of(
-            "Phòng Nhân sự", "NS",
-            "Phòng Kế toán", "KT",
-            "Phòng Kỹ thuật", "KTH",
-            "Phòng Kinh doanh", "KD",
-            "Phòng Marketing", "MKT"
-    );
 
     private final ThongKeDAO dao = new ThongKeDAO();
     private String cardDangChon = "cardNhanSu";
@@ -63,7 +42,7 @@ public class ThongKePanel extends javax.swing.JPanel {
         JButton[] dsTab = {btnTabNhanSu, btnTabLuong, btnTabChamCong, btnTabKTKL};
         UIHelper.chonTab(btnChon, dsTab);
 
-        // Chuyển bảng tương ứng trong CardLayout
+        
         this.cardDangChon = tenCard;
         CardLayout cl = (CardLayout) pnlNoiDungTab.getLayout();
         cl.show(pnlNoiDungTab, tenCard);
@@ -100,7 +79,6 @@ public class ThongKePanel extends javax.swing.JPanel {
         java.text.DecimalFormat df = new java.text.DecimalFormat("#,###");
 
         try {
-            // 1. 4 thẻ KPI
             lblSo.setText(String.valueOf(dao.demTongNhanVien()));
             lblChuThich.setText("Đang làm: " + dao.demNhanVienDangLam() + " | Đã nghỉ: " + dao.demNhanVienDaNghi());
 
@@ -112,16 +90,6 @@ public class ThongKePanel extends javax.swing.JPanel {
 
             lblSo3.setText(dao.demUngVien() + " ứng viên");
             lblChuThich3.setText(dao.demTinDangTuyen() + " vị trí đang tuyển");
-
-            // 2. 3 biểu đồ (gọi dùng chung từ BieuDoHelper)
-            BieuDoHelper.veBieuDoCot(jPanel1, dao.nhanSuTheoPhongBan(), "Người",
-                    ten -> VIET_TAT_PHONG.getOrDefault(ten, ten), 400, 135);
-            BieuDoHelper.veBieuDoTron(jPanel2, dao.tyLeGioiTinh(),
-                    Map.of("Nam", new Color(37, 99, 235), "Nữ", new Color(147, 197, 253)), 400, 115);
-            BieuDoHelper.veBieuDoCot(jPanel3, dao.thongKeKhenThuongKyLuat(thang, nam), "VNĐ",
-                    null, 400, 125);
-
-            // 3. 4 bảng báo cáo
             doBang(tblNhanSu, new String[]{"Mã NV", "Họ tên", "Giới tính", "Phòng ban", "Chức vụ", "Trạng thái"},
                    dao.bangNhanSu(phong));
             doBang(tblLuong, new String[]{"Mã NV", "Họ tên", "Ngày công", "Lương CB", "Phụ cấp", "Thưởng", "Khấu trừ", "Tổng lương"},
@@ -145,31 +113,11 @@ public class ThongKePanel extends javax.swing.JPanel {
     }
 
     private void trangTriGiaoDien() {
-        Color vienNhat = new Color(226, 232, 240); // #E2E8F0
-
-        // FlatLaf đã tự làm phẳng JButton và JComboBox, chỉ cần chỉnh thêm con trỏ & font chữ nút
         for (JButton btn : new JButton[]{btnXem, btnXuatExcel, btnIn}) {
             btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            btn.setFont(new Font("Segoe UI", Font.BOLD, 13));
         }
         btnIn.addActionListener(e -> BaoCaoHelper.xuatPDF(
                 this, bangDangChon(), tieuDeBaoCao(), thongTinBoLoc(), tenFileMacDinh()));
-
-        // Chỉnh khoảng dòng & đường kẻ cho 4 bảng (FlatLaf tự làm phẳng header)
-        for (JScrollPane sp : new JScrollPane[]{cardNhanSu, cardLuong, cardChamCong, cardKTKL}) {
-            sp.getViewport().setBackground(Color.WHITE);
-            sp.setBorder(BorderFactory.createLineBorder(vienNhat));
-        }
-        for (JTable tbl : new JTable[]{tblNhanSu, tblLuong, tblChamCong, tblKTKL}) {
-            tbl.setRowHeight(32);
-            tbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-            tbl.setGridColor(vienNhat);
-            tbl.setShowVerticalLines(false);
-            tbl.setSelectionBackground(new Color(219, 234, 254));
-            tbl.setSelectionForeground(new Color(15, 23, 42));
-            tbl.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
-            tbl.getTableHeader().setPreferredSize(new Dimension(0, 36));
-        }
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -209,9 +157,6 @@ public class ThongKePanel extends javax.swing.JPanel {
         lblTieuDe3 = new javax.swing.JLabel();
         lblSo3 = new javax.swing.JLabel();
         lblChuThich3 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
         pnlBaoCao = new javax.swing.JPanel();
         pnlTabBar = new javax.swing.JPanel();
         btnTabNhanSu = new javax.swing.JButton();
@@ -501,27 +446,6 @@ public class ThongKePanel extends javax.swing.JPanel {
 
         pnlKPI.add(pnlTuyenDung);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CƠ CẤU NHÂN SỰ THEO PHÒNG BAN", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
-        jPanel1.setMaximumSize(new java.awt.Dimension(350, 180));
-        jPanel1.setMinimumSize(new java.awt.Dimension(350, 180));
-        jPanel1.setPreferredSize(new java.awt.Dimension(350, 180));
-        jPanel1.setLayout(new java.awt.BorderLayout());
-
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "TỶ LỆ GIỚI TÍNH", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
-        jPanel2.setMaximumSize(new java.awt.Dimension(350, 150));
-        jPanel2.setMinimumSize(new java.awt.Dimension(350, 150));
-        jPanel2.setPreferredSize(new java.awt.Dimension(350, 150));
-        jPanel2.setLayout(new java.awt.BorderLayout());
-
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "THỐNG KÊ KHEN THƯỞNG", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
-        jPanel3.setMaximumSize(new java.awt.Dimension(350, 150));
-        jPanel3.setMinimumSize(new java.awt.Dimension(350, 150));
-        jPanel3.setPreferredSize(new java.awt.Dimension(350, 150));
-        jPanel3.setLayout(new java.awt.BorderLayout());
-
         pnlBaoCao.setBackground(new java.awt.Color(255, 255, 255));
         pnlBaoCao.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
 
@@ -530,7 +454,9 @@ public class ThongKePanel extends javax.swing.JPanel {
         pnlTabBar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 0));
 
         btnTabNhanSu.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnTabNhanSu.setForeground(new java.awt.Color(37, 99, 235));
         btnTabNhanSu.setText("Báo cáo Tổng hợp Nhân sự");
+        btnTabNhanSu.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(37, 99, 235)));
         btnTabNhanSu.setContentAreaFilled(false);
         btnTabNhanSu.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabNhanSu.setFocusPainted(false);
@@ -541,7 +467,9 @@ public class ThongKePanel extends javax.swing.JPanel {
         pnlTabBar.add(btnTabNhanSu);
 
         btnTabLuong.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnTabLuong.setForeground(new java.awt.Color(100, 116, 139));
         btnTabLuong.setText("Thống kê Lương");
+        btnTabLuong.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 2, 0));
         btnTabLuong.setContentAreaFilled(false);
         btnTabLuong.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabLuong.setFocusPainted(false);
@@ -552,7 +480,9 @@ public class ThongKePanel extends javax.swing.JPanel {
         pnlTabBar.add(btnTabLuong);
 
         btnTabChamCong.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnTabChamCong.setForeground(new java.awt.Color(100, 116, 139));
         btnTabChamCong.setText("Thống kê Chấm công");
+        btnTabChamCong.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 2, 0));
         btnTabChamCong.setContentAreaFilled(false);
         btnTabChamCong.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabChamCong.setFocusPainted(false);
@@ -563,7 +493,9 @@ public class ThongKePanel extends javax.swing.JPanel {
         pnlTabBar.add(btnTabChamCong);
 
         btnTabKTKL.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        btnTabKTKL.setForeground(new java.awt.Color(100, 116, 139));
         btnTabKTKL.setText("Khen thưởng & Kỷ luật");
+        btnTabKTKL.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 2, 0));
         btnTabKTKL.setContentAreaFilled(false);
         btnTabKTKL.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabKTKL.setFocusPainted(false);
@@ -576,6 +508,10 @@ public class ThongKePanel extends javax.swing.JPanel {
         pnlNoiDungTab.setBackground(new java.awt.Color(255, 255, 255));
         pnlNoiDungTab.setLayout(new java.awt.CardLayout());
 
+        cardNhanSu.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblNhanSu.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblNhanSu.setForeground(new java.awt.Color(15, 23, 42));
         tblNhanSu.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -587,10 +523,19 @@ public class ThongKePanel extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblNhanSu.setGridColor(new java.awt.Color(226, 232, 240));
+        tblNhanSu.setRowHeight(32);
+        tblNhanSu.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblNhanSu.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblNhanSu.setShowVerticalLines(false);
         cardNhanSu.setViewportView(tblNhanSu);
 
         pnlNoiDungTab.add(cardNhanSu, "cardNhanSu");
 
+        cardLuong.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblLuong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblLuong.setForeground(new java.awt.Color(15, 23, 42));
         tblLuong.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -602,10 +547,19 @@ public class ThongKePanel extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblLuong.setGridColor(new java.awt.Color(226, 232, 240));
+        tblLuong.setRowHeight(32);
+        tblLuong.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblLuong.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblLuong.setShowVerticalLines(false);
         cardLuong.setViewportView(tblLuong);
 
         pnlNoiDungTab.add(cardLuong, "cardLuong");
 
+        cardChamCong.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblChamCong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblChamCong.setForeground(new java.awt.Color(15, 23, 42));
         tblChamCong.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -617,10 +571,19 @@ public class ThongKePanel extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblChamCong.setGridColor(new java.awt.Color(226, 232, 240));
+        tblChamCong.setRowHeight(32);
+        tblChamCong.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblChamCong.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblChamCong.setShowVerticalLines(false);
         cardChamCong.setViewportView(tblChamCong);
 
         pnlNoiDungTab.add(cardChamCong, "cardChamCong");
 
+        cardKTKL.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
+        tblKTKL.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblKTKL.setForeground(new java.awt.Color(15, 23, 42));
         tblKTKL.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -632,6 +595,11 @@ public class ThongKePanel extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblKTKL.setGridColor(new java.awt.Color(226, 232, 240));
+        tblKTKL.setRowHeight(32);
+        tblKTKL.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblKTKL.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblKTKL.setShowVerticalLines(false);
         cardKTKL.setViewportView(tblKTKL);
 
         pnlNoiDungTab.add(cardKTKL, "cardKTKL");
@@ -658,16 +626,10 @@ public class ThongKePanel extends javax.swing.JPanel {
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlKPI, javax.swing.GroupLayout.PREFERRED_SIZE, 1070, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlBaoCao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlKPI, javax.swing.GroupLayout.DEFAULT_SIZE, 1070, Short.MAX_VALUE)
+                    .addComponent(pnlBaoCao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(16, 16, 16))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -675,15 +637,8 @@ public class ThongKePanel extends javax.swing.JPanel {
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlKPI, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(pnlBaoCao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlBaoCao, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -774,9 +729,6 @@ public class ThongKePanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblChuThich;
     private javax.swing.JLabel lblChuThich1;
     private javax.swing.JLabel lblChuThich2;

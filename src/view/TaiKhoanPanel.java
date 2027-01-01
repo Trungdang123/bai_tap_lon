@@ -7,8 +7,8 @@ package view;
 import dao.TaiKhoanDAO;
 import java.awt.*;
 import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -22,7 +22,7 @@ import util.UIHelper;
 public class TaiKhoanPanel extends javax.swing.JPanel {
 
     private final TaiKhoanDAO dao = new TaiKhoanDAO();
-    private final Map<String, String> mapTenNV = new HashMap<>();
+    private final List<String> dsTenNV = new ArrayList<>();
 
     /**
      * Creates new form TaiKhoanPanel
@@ -64,10 +64,10 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
                 if (!isSelected) {
                     if ("Hoạt động".equals(value)) {
                         c.setForeground(UIHelper.MAU_THANH_CONG);
-                        c.setBackground(new Color(220, 252, 231));
+                        c.setBackground(UIHelper.MAU_NEN_THANH_CONG);
                     } else {
                         c.setForeground(UIHelper.MAU_NGUY_HIEM);
-                        c.setBackground(new Color(254, 226, 226));
+                        c.setBackground(UIHelper.MAU_NEN_NGUY_HIEM);
                     }
                 }
                 return c;
@@ -91,17 +91,15 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
             toMauCotTrangThai();
             lblTongSo.setText("Danh sách tài khoản (" + m.getRowCount() + " tài khoản)");
 
-            mapTenNV.clear();
-            for (String item : dao.layDanhSachNhanVien()) {
-                int idx = item.indexOf(" - ");
-                String ma = idx >= 0 ? item.substring(0, idx).trim() : item.trim();
-                mapTenNV.put(ma, item);
+            dsTenNV.clear();
+            for (String[] nv : dao.layDanhSachNhanVien()) {
+                dsTenNV.add(dinhDangNhanVien(nv));
             }
 
             cboMaNV.removeAllItems();
-            cboMaNV.addItem("");   // rỗng = không gắn nhân viên
-            for (String item : dao.layDanhSachNhanVienChuaCoTK()) {
-                cboMaNV.addItem(item);
+            cboMaNV.addItem("");   
+            for (String[] nv : dao.layDanhSachNhanVienChuaCoTK()) {
+                cboMaNV.addItem(dinhDangNhanVien(nv));
             }
             cboMaNV.setEnabled(true);
             txtTen.setText("");
@@ -110,6 +108,21 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
         } catch (SQLException e) {
             baoLoi(e.getMessage());
         }
+    }
+
+    private String dinhDangNhanVien(String[] nv) {
+        String ma = nv[0];
+        String ten = nv[1];
+        return (ten == null || ten.trim().isEmpty()) ? ma : ma + " - " + ten;
+    }
+
+    private String timTenNV(String ma) {
+        for (String item : dsTenNV) {
+            if (item.equals(ma) || item.startsWith(ma + " - ")) {
+                return item;
+            }
+        }
+        return ma;
     }
 
     private void baoLoi(String s) {
@@ -277,7 +290,10 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
         lblTongSo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTongSo.setText("Danh sách tài khoản (0 tài khoản)");
 
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+
         tblTaiKhoan.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblTaiKhoan.setForeground(new java.awt.Color(15, 23, 42));
         tblTaiKhoan.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -294,6 +310,11 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        tblTaiKhoan.setGridColor(new java.awt.Color(226, 232, 240));
+        tblTaiKhoan.setRowHeight(32);
+        tblTaiKhoan.setSelectionBackground(new java.awt.Color(219, 234, 254));
+        tblTaiKhoan.setSelectionForeground(new java.awt.Color(15, 23, 42));
+        tblTaiKhoan.setShowVerticalLines(false);
         tblTaiKhoan.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblTaiKhoanMouseClicked(evt);
@@ -401,7 +422,7 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
             return;
         }
         txtTen.setText((String) tblTaiKhoan.getValueAt(r, 0));
-        txtTen.setEditable(false);   // khóa chính không cho sửa
+        txtTen.setEditable(false);
         txtMatKhau.setText("");
         cboQuyen.setSelectedItem(tblTaiKhoan.getValueAt(r, 1));
         Object ma = tblTaiKhoan.getValueAt(r, 2);
@@ -410,10 +431,10 @@ public class TaiKhoanPanel extends javax.swing.JPanel {
         if (maStr.isEmpty()) {
             cboMaNV.addItem("");
         } else {
-            cboMaNV.addItem(mapTenNV.getOrDefault(maStr, maStr));
+            cboMaNV.addItem(timTenNV(maStr));
         }
         cboMaNV.setSelectedIndex(0);
-        cboMaNV.setEnabled(false);   // không cho đổi mã NV khi sửa tài khoản
+        cboMaNV.setEnabled(false);
         cboTrangThai.setSelectedItem(tblTaiKhoan.getValueAt(r, 3));
     }//GEN-LAST:event_tblTaiKhoanMouseClicked
 

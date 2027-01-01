@@ -40,11 +40,7 @@ public class TaiKhoanTongPanel extends javax.swing.JPanel {
     private void moTabThongTin() {
         lblBreadcrumb.setText("Tài khoản / Thông tin của tôi");
         lblTieuDe.setText("THÔNG TIN CỦA TÔI");
-        if (Session.laQuanTri()) {
-            UIHelper.chonTab(btnTabThongTin, btnTabThongTin, btnTabQuanLy);
-        } else {
-            UIHelper.chonTab(btnTabThongTin, btnTabThongTin);
-        }
+        UIHelper.chonTab(btnTabThongTin, btnTabThongTin, btnTabQuanLy);
         ((CardLayout) pnlNoiDung.getLayout()).show(pnlNoiDung, "THONGTIN");
     }
 
@@ -87,15 +83,21 @@ public class TaiKhoanTongPanel extends javax.swing.JPanel {
         pnlTabs.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 0));
 
         btnTabThongTin.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnTabThongTin.setForeground(new java.awt.Color(37, 99, 235));
         btnTabThongTin.setText("Thông tin của tôi");
+        btnTabThongTin.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 2, 0, new java.awt.Color(37, 99, 235)));
         btnTabThongTin.setContentAreaFilled(false);
+        btnTabThongTin.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabThongTin.setFocusPainted(false);
         btnTabThongTin.addActionListener(this::btnTabThongTinActionPerformed);
         pnlTabs.add(btnTabThongTin);
 
         btnTabQuanLy.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnTabQuanLy.setForeground(new java.awt.Color(100, 116, 139));
         btnTabQuanLy.setText("Quản lý tài khoản");
+        btnTabQuanLy.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 2, 0));
         btnTabQuanLy.setContentAreaFilled(false);
+        btnTabQuanLy.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnTabQuanLy.setFocusPainted(false);
         btnTabQuanLy.addActionListener(this::btnTabQuanLyActionPerformed);
         pnlTabs.add(btnTabQuanLy);

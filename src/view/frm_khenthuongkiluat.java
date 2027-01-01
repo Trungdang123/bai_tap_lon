@@ -28,7 +28,7 @@ public class frm_khenthuongkiluat extends javax.swing.JPanel {
     public frm_khenthuongkiluat() {
         initComponents();
         cauHinhGiaoDien();
-        txtMaqd.setEditable(false); // id tự tăng
+        txtMaqd.setEditable(false);
         ((DefaultTableModel) tblKhen.getModel()).setColumnIdentifiers(new String[]{
             "Mã quyết định", "Mã nhân viên", "Họ tên", "Loại", "Ngày quyết định",
             "Lí do", "Hình thức", "Số tiền"});

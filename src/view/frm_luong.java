@@ -29,7 +29,6 @@ public class frm_luong extends javax.swing.JPanel {
         cauHinhGiaoDien();
         txtTongluong.setEditable(false);
         txtBangluong.setEditable(false); 
-        // Các mức phụ cấp: sửa theo quy định của bạn
         cboPhucap.setModel(new javax.swing.DefaultComboBoxModel<>(
                 new String[]{"0", "500000", "1500000", "3000000", "5000000"}));
         ((DefaultTableModel) tblTongluong.getModel()).setColumnIdentifiers(new String[]{
@@ -93,7 +92,7 @@ public class frm_luong extends javax.swing.JPanel {
         txtSongaycong.setText(giaTri(r, 6));
         String phuCap = giaTri(r, 7);
         cboPhucap.setSelectedItem(phuCap);
-        if (!phuCap.equals(cboPhucap.getSelectedItem())) { // mức chưa có trong danh sách
+        if (!phuCap.equals(cboPhucap.getSelectedItem())) {
             cboPhucap.addItem(phuCap);
             cboPhucap.setSelectedItem(phuCap);
         }
@@ -113,7 +112,6 @@ public class frm_luong extends javax.swing.JPanel {
         return v == null ? "0" : v.toString();
     }
 
-    // Ô tiền: bỏ dấu chấm, phẩy, khoảng trắng; để trống = 0
     private String tien(JTextField t) {
         String s = t.getText().replaceAll("[.,\\s]", "");
         if (s.isEmpty()) return "0";
@@ -128,7 +126,6 @@ public class frm_luong extends javax.swing.JPanel {
         return s;
     }
 
-    // Tổng = lương cơ bản + phụ cấp + thưởng - khấu trừ (giống dữ liệu đang có)
     private boolean tinhLuong() {
         try {
             if (txtLuongcoban.getText().trim().isEmpty()) throw new NumberFormatException();

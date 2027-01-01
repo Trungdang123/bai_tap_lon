@@ -4,11 +4,12 @@
  */
 package view;
 import javax.swing.table.DefaultTableModel;
-import dao.nhavienDao;
+import dao.*;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-import model.nhanvien;
+import model.*;
 import util.UIHelper;
+import java.util.*;
 /**
  *
  * @author LENOVO
@@ -22,6 +23,7 @@ private frmnhanvien parent;
         initComponents();
         cauHinhGiaoDien();
         loadTable();
+        load_cbo_phongban();
     }
 
     private void cauHinhGiaoDien() {
@@ -33,16 +35,27 @@ private frmnhanvien parent;
         jTextField1.setForeground(UIHelper.MAU_CHU);
         UIHelper.placeholder(jTextField1, "Tìm kiếm nhân viên...");
         UIHelper.boTronText(8, jTextField1);
-        UIHelper.boTronO(8, jComboBox1);
+        UIHelper.boTronO(8, cboTimkiemPhongban);
         UIHelper.nutChinh(btnthemnhanvien);
         UIHelper.nutVien(jButton1, UIHelper.MAU_CHINH);
         UIHelper.boTronNut(8, btnthemnhanvien, jButton1);
         UIHelper.dinhDangBang(jScrollPane1, tblnhanvien);
     }
     
+        public void load_cbo_phongban(){
+        try{
+            List<String> ds = new PhongbanDAO().timkiemphongban();
+            for(int i =0 ; i < ds.size(); i++){
+                //String ten = ds.get(i);
+                cboTimkiemPhongban.addItem(ds.get(i));
+            }
+        }catch (SQLException e ){
+            JOptionPane.showMessageDialog(this,"loi hien thi" + e);
+        }
+    }
     public void loadTable(){
         DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
-        model.setRowCount(0);//dem dong ve 0
+        model.setRowCount(0);
         
         try{
             new nhavienDao().laydanhsach(model);
@@ -65,7 +78,7 @@ private frmnhanvien parent;
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cboTimkiemPhongban = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         btnthemnhanvien = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
@@ -78,8 +91,8 @@ private frmnhanvien parent;
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setText("Nhân viên");
         jLabel1.setForeground(new java.awt.Color(15, 23, 42));
+        jLabel1.setText("Nhân viên");
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(204, 204, 204));
@@ -91,9 +104,10 @@ private frmnhanvien parent;
         jButton1.setPreferredSize(new java.awt.Dimension(100, 34));
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
-        jComboBox1.setPreferredSize(new java.awt.Dimension(120, 34));
-        jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cboTimkiemPhongban.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cboTimkiemPhongban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Tất cả phòng ban" }));
+        cboTimkiemPhongban.setPreferredSize(new java.awt.Dimension(120, 34));
+        cboTimkiemPhongban.addActionListener(this::cboTimkiemPhongbanActionPerformed);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -131,7 +145,7 @@ private frmnhanvien parent;
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cboTimkiemPhongban, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -142,7 +156,7 @@ private frmnhanvien parent;
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cboTimkiemPhongban, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -220,7 +234,7 @@ private frmnhanvien parent;
     private void btnthemnhanvienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnthemnhanvienActionPerformed
         // TODO add your handling code here:
         frm_themnhanvien ftnv = new frm_themnhanvien(this);
-        ftnv.setLocationRelativeTo(null); // hiện giữa màn hình
+        ftnv.setLocationRelativeTo(null);
         ftnv.setVisible(true);
         loadTable();
     }//GEN-LAST:event_btnthemnhanvienActionPerformed
@@ -228,7 +242,7 @@ private frmnhanvien parent;
     private void tblnhanvienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblnhanvienMouseClicked
         int row = tblnhanvien.getSelectedRow();
         int col = tblnhanvien.getSelectedColumn();
-        if (row >= 0 && (col == 7 || col == 8)) { // cột 7 = Xem, cột 8 = Sửa
+        if (row >= 0 && (col == 7 || col == 8)) { 
             try {
                 String manv = tblnhanvien.getValueAt(row, 0).toString();
                 nhanvien nv = new nhavienDao().layTheoMa(manv);
@@ -270,15 +284,33 @@ private frmnhanvien parent;
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
+        
+        
+    
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
+    private void cboTimkiemPhongbanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboTimkiemPhongbanActionPerformed
+        String tenphong = cboTimkiemPhongban.getSelectedItem().toString();
+        if(tenphong.equals("Tất cả phòng ban")){
+            loadTable();
+        }else{
+            DefaultTableModel model = (DefaultTableModel) tblnhanvien.getModel();
+            model.setRowCount(0);
+            try{
+                new PhongbanDAO().layNhanVienTheoPhong(tenphong, model);
+            }catch (SQLException e){
+                JOptionPane.showMessageDialog(this,"Loi hien thi" + e);
+            }
+        }
+    }//GEN-LAST:event_cboTimkiemPhongbanActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnthemnhanvien;
+    private javax.swing.JComboBox<String> cboTimkiemPhongban;
     private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

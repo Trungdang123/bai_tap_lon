@@ -10,12 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import util.DBConnection;
 
-/**
- * DAO quản lý 3 bảng: tuyendung, ungvien, phongvan và các số liệu KPI tuyển dụng.
- */
 public class TuyenDungDAO {
 
-    // ---- 1. Thống kê 4 thẻ KPI ----
+    
 
     public int demTinTuyenDung(String trangThai) throws SQLException {
         String sql = trangThai == null
@@ -33,12 +30,22 @@ public class TuyenDungDAO {
     }
 
     public int demTongUngVien() throws SQLException {
-        return demDonGian("SELECT COUNT(*) FROM ungvien");
+        String sql = "SELECT COUNT(*) FROM ungvien";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        }
     }
 
     public int demUngVienTrongThang() throws SQLException {
-        return demDonGian("SELECT COUNT(*) FROM ungvien "
-                + "WHERE MONTH(ngaynophoso) = MONTH(CURDATE()) AND YEAR(ngaynophoso) = YEAR(CURDATE())");
+        String sql = "SELECT COUNT(*) FROM ungvien "
+                + "WHERE MONTH(ngaynophoso) = MONTH(CURDATE()) AND YEAR(ngaynophoso) = YEAR(CURDATE())";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        }
     }
 
     public int demKetQuaPhongVan(String ketQua) throws SQLException {
@@ -53,10 +60,7 @@ public class TuyenDungDAO {
     }
 
     public int demTongPhongVan() throws SQLException {
-        return demDonGian("SELECT COUNT(*) FROM phongvan");
-    }
-
-    private int demDonGian(String sql) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM phongvan";
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -64,7 +68,7 @@ public class TuyenDungDAO {
         }
     }
 
-    // ---- 2. Dữ liệu nạp ComboBox & Danh sách nhanh ----
+    
 
     public List<String[]> layDsPhongBan() throws SQLException {
         List<String[]> ds = new ArrayList<>();
@@ -105,23 +109,6 @@ public class TuyenDungDAO {
         return ds;
     }
 
-    public List<String> dsUngVienMoiNop(int gioiHan) throws SQLException {
-        List<String> ds = new ArrayList<>();
-        String sql = "SELECT mauv, hoten FROM ungvien ORDER BY ngaynophoso DESC, mauv DESC LIMIT ?";
-        try (Connection c = DBConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, gioiHan);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    ds.add(rs.getString("mauv") + " - " + rs.getString("hoten"));
-                }
-            }
-        }
-        return ds;
-    }
-
-    // ---- 3. Dữ liệu 4 bảng (hỗ trợ lọc phòng ban, trạng thái, tìm kiếm) ----
-
     public List<Object[]> bangTuyenDung(String tenPhong, String trangThai, String tuKhoa) throws SQLException {
         StringBuilder sql = new StringBuilder(
                 "SELECT t.matuyendung, t.tenvitri, p.tenphong, t.soluong, "
@@ -149,7 +136,23 @@ public class TuyenDungDAO {
         sql.append("GROUP BY t.matuyendung, t.tenvitri, p.tenphong, t.soluong, "
                 + "t.ngaybatdau, t.ngayketthuc, t.trangthai "
                 + "ORDER BY t.matuyendung");
-        return truyVanBang(sql.toString(), params, 8);
+
+        List<Object[]> ds = new ArrayList<>();
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ds.add(new Object[]{
+                        rs.getObject(1), rs.getObject(2), rs.getObject(3), rs.getObject(4),
+                        rs.getObject(5), rs.getObject(6), rs.getObject(7), rs.getObject(8)
+                    });
+                }
+            }
+        }
+        return ds;
     }
 
     public List<Object[]> bangUngVien(String tenPhong, String tuKhoa) throws SQLException {
@@ -173,7 +176,23 @@ public class TuyenDungDAO {
             params.add(kw);
         }
         sql.append("ORDER BY u.mauv");
-        return truyVanBang(sql.toString(), params, 7);
+
+        List<Object[]> ds = new ArrayList<>();
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ds.add(new Object[]{
+                        rs.getObject(1), rs.getObject(2), rs.getObject(3), rs.getObject(4),
+                        rs.getObject(5), rs.getObject(6), rs.getObject(7)
+                    });
+                }
+            }
+        }
+        return ds;
     }
 
     public List<Object[]> bangLichPV(String tenPhong, String tuKhoa) throws SQLException {
@@ -199,7 +218,23 @@ public class TuyenDungDAO {
             params.add(kw);
         }
         sql.append("ORDER BY pv.ngayphongvan DESC");
-        return truyVanBang(sql.toString(), params, 8);
+
+        List<Object[]> ds = new ArrayList<>();
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ds.add(new Object[]{
+                        rs.getObject(1), rs.getObject(2), rs.getObject(3), rs.getObject(4),
+                        rs.getObject(5), rs.getObject(6), rs.getObject(7), rs.getObject(8)
+                    });
+                }
+            }
+        }
+        return ds;
     }
 
     public List<Object[]> bangKetQuaPV(String tenPhong, String tuKhoa) throws SQLException {
@@ -224,30 +259,26 @@ public class TuyenDungDAO {
             params.add(kw);
         }
         sql.append("ORDER BY pv.ngayphongvan DESC");
-        return truyVanBang(sql.toString(), params, 7);
-    }
 
-    private List<Object[]> truyVanBang(String sql, List<Object> params, int soCot) throws SQLException {
         List<Object[]> ds = new ArrayList<>();
         try (Connection c = DBConnection.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+             PreparedStatement ps = c.prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {
                 ps.setObject(i + 1, params.get(i));
             }
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Object[] row = new Object[soCot];
-                    for (int i = 0; i < soCot; i++) {
-                        row[i] = rs.getObject(i + 1);
-                    }
-                    ds.add(row);
+                    ds.add(new Object[]{
+                        rs.getObject(1), rs.getObject(2), rs.getObject(3), rs.getObject(4),
+                        rs.getObject(5), rs.getObject(6), rs.getObject(7)
+                    });
                 }
             }
         }
         return ds;
     }
 
-    // ---- 4. CRUD Tin tuyển dụng ----
+    
 
     public Object[] layTinTheoMa(String maTD) throws SQLException {
         String sql = "SELECT matuyendung, tenvitri, maphong, soluong, ngaybatdau, ngayketthuc, mota, trangthai "
@@ -324,7 +355,7 @@ public class TuyenDungDAO {
         }
     }
 
-    // ---- 5. CRUD Ứng viên ----
+    
 
     public Object[] layUngVienTheoMa(String maUV) throws SQLException {
         String sql = "SELECT mauv, matuyendung, hoten, gioitinh, ngaysinh, sdt, email, diachi, ngaynophoso, ghichu "
@@ -399,7 +430,7 @@ public class TuyenDungDAO {
         }
     }
 
-    // ---- 6. CRUD Lịch & Kết quả phỏng vấn ----
+    
 
     public Object[] layPhongVanTheoId(int id) throws SQLException {
         String sql = "SELECT id, mauv, ngayphongvan, diadiem, nguoiphongvan, ketqua, nhanxet "

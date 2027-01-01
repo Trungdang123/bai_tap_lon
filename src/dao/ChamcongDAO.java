@@ -6,7 +6,6 @@ import util.DBConnection;
 
 public class ChamcongDAO {
 
-    // maNV = null thì lấy tất cả
     public void laydanhsach(DefaultTableModel model, String maNV) throws SQLException {
         String sql = "SELECT c.id, c.manv, n.hoten, c.ngay, c.giovao, c.giora, "
                 + "c.trangthai, c.ghichu FROM chamcong c "
@@ -26,7 +25,6 @@ public class ChamcongDAO {
         }
     }
 
-    // d: manv, ngay, giovao, giora, trangthai, ghichu (giờ có thể null)
     public int them(String[] d, String hoTen) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
@@ -39,7 +37,7 @@ public class ChamcongDAO {
                         daCo = rs.next();
                     }
                 }
-                if (!daCo) { // nhân viên mới thì tạo trước
+                if (!daCo) {
                     if (hoTen.isEmpty()) {
                         throw new SQLException("Nhân viên mới, hãy nhập họ tên.");
                     }

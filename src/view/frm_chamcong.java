@@ -29,7 +29,7 @@ public class frm_chamcong extends javax.swing.JPanel {
     public frm_chamcong() {
         initComponents();
         cauHinhGiaoDien();
-        txtMachamcong.setEditable(false); // id tự tăng
+        txtMachamcong.setEditable(false);
         ((DefaultTableModel) tblChamcong.getModel()).setColumnIdentifiers(new String[]{
             "Mã chấm công", "Mã nhân viên", "Họ tên", "Ngày", "Giờ vào",
             "Giờ ra", "Trạng thái", "Ghi chú"});
@@ -82,7 +82,6 @@ public class frm_chamcong extends javax.swing.JPanel {
         }
     }
 
-    // Để trống = không có giờ (dùng cho ngày nghỉ)
     private String gio(JTextField t) {
         String s = t.getText().trim();
         if (s.isEmpty()) return null;

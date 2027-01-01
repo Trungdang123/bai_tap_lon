@@ -7,7 +7,6 @@ package view;
 import dao.TaiKhoanDAO;
 import java.awt.*;
 import java.sql.SQLException;
-import java.util.Map;
 import javax.swing.*;
 import util.Session;
 import util.UIHelper;
@@ -45,20 +44,20 @@ public class ThongTinPanel extends javax.swing.JPanel {
 
     private void taiThongTin() {
         try {
-            Map<String, String> info = dao.layThongTinChiTiet(Session.tenDangNhap);
-            if (info.isEmpty()) {
+            String[] info = dao.layThongTinChiTiet(Session.tenDangNhap);
+            if (info == null) {
                 lblHoTenCard.setText("Không tìm thấy tài khoản");
                 return;
             }
-            String tenDN = giaTri(info.get("tendangnhap"));
-            String quyen = giaTri(info.get("quyen"));
-            String trangThai = giaTri(info.get("trangthai"));
-            String maNV = giaTri(info.get("manv"));
-            String hoTen = giaTri(info.get("hoten"));
-            String phongBan = giaTri(info.get("tenphong"));
-            String chucVu = giaTri(info.get("tenchucvu"));
-            String sdt = giaTri(info.get("sdt"));
-            String email = giaTri(info.get("email"));
+            String tenDN = giaTri(info[0]);
+            String quyen = giaTri(info[1]);
+            String trangThai = giaTri(info[2]);
+            String maNV = giaTri(info[3]);
+            String hoTen = giaTri(info[4]);
+            String phongBan = giaTri(info[5]);
+            String chucVu = giaTri(info[6]);
+            String sdt = giaTri(info[7]);
+            String email = giaTri(info[8]);
 
             String tenHienThi = "-".equals(hoTen) ? tenDN : hoTen;
             lblAvatar.setText(layChuVietTat(hoTen, tenDN));
@@ -78,10 +77,10 @@ public class ThongTinPanel extends javax.swing.JPanel {
             lblValTrangThai.setText(trangThai);
             if ("Hoạt động".equals(trangThai)) {
                 lblValTrangThai.setForeground(UIHelper.MAU_THANH_CONG);
-                lblValTrangThai.setBackground(new Color(220, 252, 231));
+                lblValTrangThai.setBackground(UIHelper.MAU_NEN_THANH_CONG);
             } else {
                 lblValTrangThai.setForeground(UIHelper.MAU_NGUY_HIEM);
-                lblValTrangThai.setBackground(new Color(254, 226, 226));
+                lblValTrangThai.setBackground(UIHelper.MAU_NEN_NGUY_HIEM);
             }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải thông tin: " + e.getMessage());
